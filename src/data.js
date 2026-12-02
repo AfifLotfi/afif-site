@@ -24,7 +24,7 @@ export const HAIR = '#17120f'
 //   outfit = baby | kinder | primary | secondary | casual (striped tee) | ns (adds uniform details), pacifier, facepaint (NS camo face), bag = [width, height, depth scale, y] of the backpack, watch, wide, boots, fringe = [height, top y, depth], hairW = hair width, sleeve = sleeve colour, sleeveLen = 1.6 short to 3.2 long, socks, lace = shoelace colour
 //   scale = body size, head = head size, hair = [width, height, depth] of the top hair block,
 //   hairBack / hairSides = extra hair blocks, shorts = bare lower legs, accessories = bag, hood, beret, prop = hotwheels | kendama | floorball | multimeter | laptop | rifle
-export const stages = [
+const stageList = [
   {
     id: 'baby',
     title: "Baby 'Afif",
@@ -103,6 +103,11 @@ export const stages = [
     },
   },
 ]
+
+// Photos get a version tag so browsers fetch a replaced photo instead of showing a cached old one.
+// Bump PHOTO_VERSION whenever a photo is swapped for a new image with the same file name.
+const PHOTO_VERSION = 3
+export const stages = stageList.map((s) => ({ ...s, photos: s.photos.map((p) => `${p}?v=${PHOTO_VERSION}`) }))
 
 // Swap the "#" links for real repo or demo URLs when you have them.
 export const projects = [
