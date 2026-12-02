@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { profile, stages, projects, featuredProject, notes, links } from './data'
+import { profile, stages, featuredProject, sideProjects, schoolWork, notes, links } from './data'
 import Character3D from './Character3D'
 import Arcade from './Arcade'
 import MoonSplit from './MoonSplit'
@@ -197,28 +197,42 @@ function Featured() {
 function Projects() {
   return (
     <section id="projects">
-      <h2>Projects</h2>
+      <h2>Things I've made</h2>
       <Featured />
+      <h3 className="sub">On the side</h3>
       <div className="grid">
-        {projects.map((p, idx) => (
-          <a
-            className="card project"
-            key={p.title}
-            href={p.href}
-            style={{ '--c': p.color, '--r': `${idx % 2 ? 1 : -1}deg` }}
-            target={p.href.startsWith('http') ? '_blank' : undefined}
-            rel="noreferrer"
-          >
-            <h3>{p.title}</h3>
-            <p>{p.blurb}</p>
-            <div className="tags">
-              {p.tags.map((t) => (
-                <span key={t}>{t}</span>
-              ))}
-            </div>
-          </a>
-        ))}
+        {sideProjects.map((p, idx) => {
+          const Tag = p.href ? 'a' : 'div'
+          return (
+            <Tag
+              className="card project"
+              key={p.title}
+              href={p.href || undefined}
+              style={{ '--c': p.color, '--r': `${idx % 2 ? 1 : -1}deg` }}
+              target={p.href ? '_blank' : undefined}
+              rel="noreferrer"
+            >
+              <h3>{p.title}</h3>
+              <p>{p.blurb}</p>
+              <div className="tags">
+                {p.tags.map((t) => (
+                  <span key={t}>{t}</span>
+                ))}
+              </div>
+            </Tag>
+          )
+        })}
       </div>
+      <details className="school">
+        <summary>School stuff (it was homework, so no flexing)</summary>
+        <ul>
+          {schoolWork.map((s) => (
+            <li key={s.title}>
+              <b>{s.title}</b> <span>{s.what}</span> <em>{s.tags}</em>
+            </li>
+          ))}
+        </ul>
+      </details>
     </section>
   )
 }

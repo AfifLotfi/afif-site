@@ -138,35 +138,41 @@ export const featuredProject = {
 }
 
 // Swap the "#" links for real repo or demo URLs when you have them.
-export const projects = [
+// Own side work, shown as cards. Keep these honest: only things Afif made because he wanted to.
+export const sideProjects = [
   {
-    title: 'SpeakRead AI',
-    blurb: 'Team project that helps people practise reading and speaking with AI feedback.',
-    tags: ['AI', 'Team project', 'UI/UX'],
+    title: 'This website',
+    blurb: 'A life timeline with a voxel pixel Afif that changes per stage, plus a tiny sports arcade. Built for fun.',
+    tags: ['React', 'Three.js', 'Vite'],
     color: '#ffd23f',
-    href: '#',
+    href: 'https://github.com/AfifLotfi/afif-site',
   },
   {
-    title: 'Robo Wheeler',
-    blurb: 'A robot car built on the Raspberry Pi Pico W. Wheels, sensors and a lot of debugging.',
-    tags: ['Embedded', 'Pico W', 'C'],
-    color: '#7ae7c7',
-    href: '#',
-  },
-  {
-    title: 'E-commerce Platform',
-    blurb: 'Full-stack online store built with a group. Catalogue, cart and checkout flow.',
-    tags: ['Full-stack', 'Group project'],
+    title: 'UI drafts for friends',
+    blurb: 'I like drafting UI designs for people on the side. Mostly Figma, mostly because it is fun.',
+    tags: ['UI/UX', 'Figma', 'Branding'],
     color: '#ff8fab',
-    href: '#',
+    href: null,
   },
-  {
-    title: 'Late-night AV Study',
-    blurb: 'HCI project exploring how autonomous vehicles could make late-night transport in Singapore feel safer.',
-    tags: ['HCI', 'Research', 'Design'],
-    color: '#a5b4fc',
-    href: '#',
-  },
+]
+
+// School projects, downplayed on purpose: they were coursework, so they live in a collapsed list.
+export const schoolWork = [
+  { title: 'NightLink', what: 'Late-night shuttle booking prototype', tags: 'HCI, UI/UX, Playwright' },
+  { title: 'Late-night AV study', what: 'HCI project on autonomous vehicles for late-night transport', tags: 'HCI, Research' },
+  { title: 'SpeakRead AI', what: 'Reading and speaking practice with AI feedback', tags: 'AI, UI/UX, Team' },
+  { title: 'Robo Wheeler', what: 'Robot car on the RP2040 with FreeRTOS', tags: 'Embedded, C' },
+  { title: 'USB File Transfer Monitor', what: 'Linux kernel module plus Python watchdog on a Pi 4', tags: 'Linux kernel, C, Python' },
+  { title: 'Clinic Management System', what: 'Clinic web app with patient timelines and billing', tags: 'Rust, Actix Web, SQLite' },
+  { title: "A' Mhòine Air Ambulance Station", what: 'Scotland OIP project, computing and network stack', tags: 'FastAPI, PostgreSQL, MQTT' },
+  { title: 'FuturAir / NEXUS Airport', what: 'Underground airport concept with WebAR wayfinding', tags: 'Design, Team' },
+  { title: 'Smart Office Energy Automation', what: 'Three-node Pi IoT prototype, plenty of sensor debugging', tags: 'IoT, MQTT, Redis' },
+  { title: 'Life Simulator', what: 'Sims-style simulator built around design patterns', tags: 'Java, OOP, Team' },
+  { title: 'Airline Flight System', what: 'Flight management with fast search over large data', tags: 'Python, DSA' },
+  { title: 'E-commerce Platform', what: 'Full-stack online store built with a group', tags: 'Full-stack, Group' },
+  { title: 'Sports Product Review Platform', what: 'Accounts and CRUD for products and reviews', tags: 'C#, Full-stack, Group' },
+  { title: 'SIT IT Helpdesk Modernization', what: 'ITIL-aligned proposal for campus helpdesk workflows', tags: 'ITIL, Proposal' },
+  { title: 'Tic-Tac-Toe', what: 'C and Raylib game for an IoT tablet, with Minimax AI', tags: 'C, Raylib' },
 ]
 
 export const notes = [
