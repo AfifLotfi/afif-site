@@ -150,8 +150,9 @@ export const notes = [
 // Fill in the real URLs. Anything left as '#' still renders but goes nowhere.
 export const links = [
   { label: 'GitHub', handle: '@AfifLotfi', href: 'https://github.com/AfifLotfi', emoji: '🐙' },
-  { label: 'LinkedIn', handle: 'Afif', href: '#', emoji: '💼' },
-  { label: 'Instagram', handle: 'add handle', href: '#', emoji: '📸' },
-  { label: 'TikTok', handle: 'add handle', href: '#', emoji: '🎵' },
-  { label: 'Email', handle: 'add email', href: '#', emoji: '✉️' },
+  { label: 'LinkedIn', handle: 'muhammad-afif-jarhom', href: 'https://www.linkedin.com/in/muhammad-afif-jarhom', emoji: '💼' },
+  { label: 'Instagram', handle: '@afif.jarhom', href: 'https://www.instagram.com/afif.jarhom/', emoji: '📸' },
+  { label: 'X', handle: '@its_afiffff', href: 'https://twitter.com/its_afiffff', emoji: '🍃' },
+  { label: 'Spotify', handle: 'what I am listening to', href: 'https://open.spotify.com/user/t8dz00baqpzd9fe7iyz125rlf', emoji: '🎼' },
+  { label: 'Linktree', handle: 'linktr.ee/itsafif', href: 'https://linktr.ee/itsafif', emoji: '🌳' },
 ]
