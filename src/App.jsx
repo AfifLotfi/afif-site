@@ -151,6 +151,7 @@ function Featured() {
       <h3>{f.title}</h3>
       <p className="where">{f.where}</p>
       <p>{f.blurb}</p>
+      <p>{f.helps}</p>
       <figure className="team-photo">
         <img src={f.team.src} alt={f.team.alt} loading="lazy" />
         <figcaption>{f.team.caption}</figcaption>
@@ -165,6 +166,12 @@ function Featured() {
               </li>
             ))}
           </ol>
+          <h4>Key features</h4>
+          <ul className="role">
+            {f.features.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
           <h4>My part</h4>
           <ul className="role">
             {f.role.map((r) => (

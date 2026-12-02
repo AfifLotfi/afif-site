@@ -39,8 +39,8 @@ const stageList = [
   {
     id: 'kindergarten',
     title: 'Iman Kindergarten',
-    years: '2008 to 2010 (ages 4 to 6)',
-    text: 'My first taste of school, from ages 4 to 6.',
+    years: '2008 to 2010',
+    text: 'My first taste of school.',
     photos: ['./photos/kinder-1.jpg', './photos/kinder-2.jpg', './photos/kinder-3.jpg'],
     look: {
       outfit: 'kinder', bg: '#f6ffc9', platform: '#d0f25c', top: '#dff030', bottom: '#1f9a9a', shoe: '#212529', extra: '#212529',
@@ -116,9 +116,16 @@ export const featuredProject = {
   award: 'Merit Award, Design Category, ARTSIC 2023',
   blurb:
     'A breathing trainer that goes after two health problems at once: respiratory issues and stress. You breathe out into the device to play a mobile game, an aromatherapy spray helps you relax, and a website lets doctors and caregivers track progress.',
+  helps: 'Made for people with respiratory conditions, post-COVID symptoms, or stress and anxiety, so they can recover and relax at home.',
+  features: [
+    'Convenient: no trip to the hospital for the test',
+    'Engaging: the breathing exercise is a mobile game starring a flying fish',
+    'Low cost and a decent size',
+    'Easy to use',
+  ],
   path: [
     { year: '2022', text: 'Entered ARTSIC as a team of two and earned a Certificate of Participation. No award, but the judges gave useful feedback.' },
-    { year: '2023', text: 'Reworked the idea from that feedback and entered again with one more teammate. This time it won the Merit Award in the Design Category.' },
+    { year: '2023', text: 'Reworked the idea from that feedback and entered again with one more teammate, Harsh. This time it won the Merit Award in the Design Category.' },
   ],
   role: [
     'Built the mobile game in Android Studio.',
@@ -134,7 +141,7 @@ export const featuredProject = {
   photos: [
     { src: './photos/sanative-2.jpg', alt: 'The ARTSIC 2023 Merit Award trophy, Design Category' },
   ].map((p) => ({ ...p, src: `${p.src}?v=${PHOTO_VERSION}` })),
-  link: { label: 'Poster and demo video', href: 'https://drive.google.com/drive/folders/1z5UaGTqj0M8BPkwyypxNw_Qtfy-qkT-S' },
+  link: null,
 }
 
 // Swap the "#" links for real repo or demo URLs when you have them.
