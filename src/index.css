@@ -278,3 +278,9 @@ main.wide { max-width: 1040px; }
   .ms-left, .ms-right { animation: none; }
   .hl { transition: none; }
 }
+
+/* three polaroids stay in one row on phones */
+@media (max-width: 560px) {
+  .polaroids { flex-wrap: nowrap; gap: 0.5rem; }
+  .polaroid { flex: 1 1 0; min-width: 0; max-width: none; padding: 0.3rem 0.3rem 0.8rem; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+}

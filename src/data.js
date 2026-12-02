@@ -19,7 +19,7 @@ export const HAIR = '#17120f'
 
 // One entry per life stage, top to bottom.
 // - years / text are placeholders: replace them with the real ones.
-// - photos: list of images in /public/photos, e.g. ['./photos/baby-1.jpg'] (up to 2 look best)
+// - photos: list of images in /public/photos, e.g. ['./photos/baby-1.jpg'] (3 per stage)
 // - look: how the pixel character looks at this stage.
 //   outfit = baby | kinder | primary | secondary | casual | ns (adds uniform details), glasses, watch, wide, boots, fringe = [height, top y, depth], hairW = hair width, sleeve = sleeve colour, sleeveLen = 1.6 short to 3.2 long, socks, lace = shoelace colour
 //   scale = body size, head = head size, hair = [width, height, depth] of the top hair block,
@@ -30,7 +30,7 @@ export const stages = [
     title: "Baby 'Afif",
     years: '2003 to 2007',
     text: 'Where the story starts. The first few years, before school.',
-    photos: ['./photos/baby-1.jpg', './photos/baby-2.jpg'],
+    photos: ['./photos/baby-1.jpg', './photos/baby-2.jpg', './photos/baby-3.jpg'],
     look: {
       outfit: 'baby', bg: '#ffe3ec', platform: '#ffc2d4', top: '#f6f1e7', bottom: '#f6f1e7', shoe: '#ffffff', extra: '#f6f1e7',
       scale: 0.55, head: 1.3, hair: [0.95, 0.8, 0.95], hairBack: true, hairSides: true, fringe: [0.9, 2.7, 1.0], shorts: false, accessories: ['hood'],
