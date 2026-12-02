@@ -41,7 +41,7 @@ export const stages = [
     title: 'Iman Kindergarten',
     years: '2008 to 2010 (ages 4 to 6)',
     text: 'My first taste of school, from ages 4 to 6.',
-    photos: [],
+    photos: ['./photos/kinder-1.jpg', './photos/kinder-2.jpg', './photos/kinder-3.jpg'],
     look: {
       outfit: 'kinder', bg: '#f6ffc9', platform: '#d0f25c', top: '#dff030', bottom: '#1f9a9a', shoe: '#212529', extra: '#212529',
       scale: 0.62, head: 1.25, hair: [0.95, 0.8, 0.95], hairBack: true, hairSides: true, fringe: [0.9, 2.7, 1.0], shorts: false, prop: 'hotwheels', propScale: 1.9, accessories: [],
