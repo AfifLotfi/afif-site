@@ -4,12 +4,12 @@ export const profile = {
   name: "'Afif",
   taglines: [
     'Computing Science @ SIT',
-    'builds things for fun',
-    'sports fanatic',
-    'both nonchalant and chalant',
-    'certified larper',
+    'Builds things for fun',
+    'Sports fanatic',
+    'Both nonchalant and chalant',
+    'Certified larper',
     'only competitive if I know I can win',
-    'got a sweet tooth',
+    'Got a sweet tooth',
   ],
 }
 
