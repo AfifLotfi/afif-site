@@ -85,7 +85,7 @@ export const stages = [
     title: 'National Service',
     years: '2023 to 2025',
     text: 'Two years of National Service, and a whole new kind of discipline.',
-    photos: ['./photos/ns-1.jpg', './photos/ns-2.jpg'],
+    photos: ['./photos/ns-1.jpg', './photos/ns-2.jpg', './photos/ns-3.jpg'],
     look: {
       outfit: 'ns', bg: '#e3f0d3', platform: '#8fbf5a', top: '#5b6b3b', bottom: '#5b6b3b', shoe: '#1b1b1b', extra: '#6e7d4f',
       scale: 1, head: 1, hair: [1, 0.25, 1], hairBack: false, hairSides: false, boots: true, prop: 'rifle', shorts: false, accessories: ['beret'],
