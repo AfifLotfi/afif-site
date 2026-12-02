@@ -149,7 +149,7 @@ export const featuredProject = {
 export const sideProjects = [
   {
     title: 'This website',
-    blurb: 'A life timeline with a voxel pixel Afif that changes per stage, plus a tiny sports arcade. Built for fun.',
+    blurb: 'Another avenue for myself, a little corner to have some fun and let my creativity show.',
     tags: ['React', 'Three.js', 'Vite'],
     color: '#ffd23f',
     href: 'https://github.com/AfifLotfi/afif-site',

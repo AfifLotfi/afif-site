@@ -204,7 +204,7 @@ function Featured() {
 function Projects() {
   return (
     <section id="projects">
-      <h2>Things I've made</h2>
+      <h2>Projects</h2>
       <Featured />
       <h3 className="sub">On the side</h3>
       <div className="grid">
@@ -231,7 +231,7 @@ function Projects() {
         })}
       </div>
       <details className="school">
-        <summary>School stuff (it was homework, so no flexing)</summary>
+        <summary>School Projects</summary>
         <ul>
           {schoolWork.map((s) => (
             <li key={s.title}>
