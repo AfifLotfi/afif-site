@@ -74,7 +74,7 @@ export const stages = [
     title: 'Temasek Polytechnic',
     years: '2021 to 2023',
     text: 'Studied Computer Engineering, my first proper taste of building things and of an internship.',
-    photos: ['./photos/poly-1.jpg', './photos/poly-2.jpg'],
+    photos: ['./photos/poly-1.jpg', './photos/poly-2.jpg', './photos/poly-3.jpg'],
     look: {
       outfit: 'casual', bg: '#e0e7ff', platform: '#a5b4fc', top: '#2f6bd6', bottom: '#343a40', shoe: '#ffffff', extra: '#1b1b1b',
       scale: 1, head: 1, hair: [1.1, 1.8, 1.1], hairW: 1.12, hairBack: true, hairSides: true, fringe: [1.7, 2.7, 1.2], shorts: false, sleeveLen: 1.8, prop: 'multimeter', accessories: ['bag'],
