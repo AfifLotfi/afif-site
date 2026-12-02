@@ -27,7 +27,7 @@ export const stages = [
     id: 'baby',
     title: "Baby 'Afif",
     years: '2003 to 2007',
-    text: 'Chubby cheeks, a full head of hair and a hooded onesie with a bunny on it.',
+    text: 'Where the story starts. The first few years, before school.',
     photos: ['./photos/baby-1.jpg', './photos/baby-2.jpg'],
     look: {
       outfit: 'baby', bg: '#ffe3ec', platform: '#ffc2d4', top: '#f6f1e7', bottom: '#f6f1e7', shoe: '#ffffff', extra: '#f6f1e7',
@@ -38,7 +38,7 @@ export const stages = [
     id: 'kindergarten',
     title: 'Iman Kindergarten',
     years: '2008 to 2010 (ages 4 to 6)',
-    text: 'Same cheeky face, now in a matching checkered vest and trousers, with a Hot Wheels car in hand.',
+    text: 'My first taste of school, from ages 4 to 6.',
     photos: [],
     look: {
       outfit: 'kinder', bg: '#f6ffc9', platform: '#d0f25c', top: '#dff030', bottom: '#1f9a9a', shoe: '#212529', extra: '#212529',
@@ -49,7 +49,7 @@ export const stages = [
     id: 'primary',
     title: 'Anchor Green Primary School',
     years: '2011 to 2016',
-    text: 'Short hair, light blue shirt, white socks and black shoes, plus a kendama that never left my hand.',
+    text: 'Six years of primary school. Floorball started here in Primary 3, and the kendama phase was very real.',
     photos: [],
     look: {
       outfit: 'primary', bg: '#e3fafc', platform: '#8ce99a', top: '#a9c9ee', bottom: '#4a5a6e', shoe: '#1b1b1b', extra: '#e03131',
@@ -60,7 +60,7 @@ export const stages = [
     id: 'secondary',
     title: 'Greendale Secondary School',
     years: '2017 to 2020',
-    text: 'Round glasses, a waxed quiff, a green and white polo, black shoes with yellow laces and a floorball stick.',
+    text: 'Four years of secondary school, with floorball a big part of it.',
     photos: ['./photos/secondary-1.jpg'],
     look: {
       outfit: 'secondary', bg: '#e6fcf5', platform: '#69db7c', top: '#ffffff', sleeve: '#0b5d3a', bottom: '#868e96', shoe: '#1b1b1b', lace: '#ffd43b', extra: '#212529',
@@ -71,7 +71,7 @@ export const stages = [
     id: 'poly',
     title: 'Temasek Polytechnic',
     years: '2021 to 2023',
-    text: 'Big curly hair era, casual fits and Computer Engineering, multimeter in hand. The start of building real things.',
+    text: 'Studied Computer Engineering, my first proper taste of building things. Floorball wrapped up in year 1.',
     photos: ['./photos/poly-1.jpg', './photos/poly-2.jpg'],
     look: {
       outfit: 'casual', bg: '#e0e7ff', platform: '#a5b4fc', top: '#25252b', bottom: '#343a40', shoe: '#ffffff', extra: '#1b1b1b',
@@ -82,7 +82,7 @@ export const stages = [
     id: 'ns',
     title: 'National Service',
     years: '2023 to 2025',
-    text: 'Camo, boots, a beret and a SAR 21 in hand. A whole new kind of discipline.',
+    text: 'Two years of National Service, and a whole new kind of discipline.',
     photos: ['./photos/ns-1.jpg', './photos/ns-2.jpg'],
     look: {
       outfit: 'ns', bg: '#e3f0d3', platform: '#8fbf5a', top: '#5b6b3b', bottom: '#5b6b3b', shoe: '#1b1b1b', extra: '#6e7d4f',
@@ -93,7 +93,7 @@ export const stages = [
     id: 'uni',
     title: 'SIT x University of Glasgow',
     years: '2025 to 2028 (current)',
-    text: 'Short hair again, free flow this time. All black everything, laptop in hand, Computing Science and SITTA.',
+    text: 'Computing Science at SIT in a joint programme with the University of Glasgow, plus serving as PRO of SITTA.',
     photos: ['./photos/uni-1.jpg', './photos/uni-2.jpg'],
     look: {
       outfit: 'plain', bg: '#ffe8cc', platform: '#ffa94d', top: '#25252b', bottom: '#1f1f24', shoe: '#f1f3f5', extra: '#adb5bd',
