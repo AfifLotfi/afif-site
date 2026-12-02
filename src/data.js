@@ -63,7 +63,7 @@ export const stages = [
     title: 'Greendale Secondary School',
     years: '2017 to 2020',
     text: 'Four years of secondary school, with floorball a big part of it.',
-    photos: ['./photos/secondary-1.jpg'],
+    photos: ['./photos/secondary-1.jpg', './photos/secondary-2.jpg', './photos/secondary-3.jpg'],
     look: {
       outfit: 'secondary', bg: '#e6fcf5', platform: '#69db7c', top: '#ffffff', sleeve: '#0b5d3a', bottom: '#868e96', shoe: '#1b1b1b', lace: '#ffd43b', extra: '#2b4c7e',
       scale: 0.92, head: 1.05, hair: [1, 0.9, 1], hairBack: true, hairSides: true, fringe: [1.3, 3.7, 1.2], bag: [1.5, 1.35, 1.9, 6.9], shorts: false, sleeveLen: 1.8, prop: 'floorball', propScale: 1.1, accessories: ['bag'],
