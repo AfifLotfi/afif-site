@@ -174,7 +174,7 @@ function buildRig(tartan, facePaintMaterial) {
   const hairGroup = group(hairTop, hairBack, hairSideL, hairSideR, hairFront)
 
   // NS camo face paint: the whole head is painted (front, both sides, back) in blotchy green, with
-  // three black stripes slanting from the wearer's top left to bottom right (so "/" as we see it).
+  // three black stripes on the face only, slanting from the wearer's top left to bottom right ("/" on screen).
   // Each stripe is broken at the eyes so the eyes stay readable.
   const SL = -0.45
   const tanS = Math.tan(-SL)
@@ -183,17 +183,11 @@ function buildRig(tartan, facePaintMaterial) {
     b.rotation.z = SL
     return b
   }
-  const side = (sx, z0) => {
-    const b = box(0.05, 3.4, 0.5, '#141a12', sx * 2.56, 0.0, z0)
-    b.rotation.x = -0.45 * sx
-    return b
-  }
   const paintWrap = box(5.06, 5.06, 5.06, '#fff', 0, 0, 0)
   paintWrap.material = facePaintMaterial
   const facepaint = group(
     paintWrap,
     ...[-1.2, 0, 1.2].flatMap((x0) => [front(x0, 1.68, 1.8), front(x0, -1.45, 2.2)]),
-    ...[-1, 1].flatMap((sx) => [-1.3, 0, 1.3].map((z0) => side(sx, z0))),
   )
   facepaint.visible = false
 
