@@ -8,7 +8,7 @@ export const profile = {
     'Sports fanatic',
     'Both nonchalant and chalant',
     'Certified larper',
-    'only competitive if I know I can win',
+    'Only competitive if I know I can win',
     'Got a sweet tooth',
   ],
 }
