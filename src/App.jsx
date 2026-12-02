@@ -151,6 +151,10 @@ function Featured() {
       <h3>{f.title}</h3>
       <p className="where">{f.where}</p>
       <p>{f.blurb}</p>
+      <figure className="team-photo">
+        <img src={f.team.src} alt={f.team.alt} loading="lazy" />
+        <figcaption>{f.team.caption}</figcaption>
+      </figure>
       <div className="featured-cols">
         <div>
           <h4>The story</h4>

@@ -109,7 +109,7 @@ const stageList = [
 const PHOTO_VERSION = 3
 export const stages = stageList.map((s) => ({ ...s, photos: s.photos.map((p) => `${p}?v=${PHOTO_VERSION}`) }))
 
-// The lead project. Teammates stay unnamed and their faces stay hidden in the photos.
+// The lead project. The team is credited by name in the photo caption, with their consent via Afif.
 export const featuredProject = {
   title: 'Sanative Care Device',
   where: 'Temasek Polytechnic, 2022 to 2023',
@@ -126,12 +126,15 @@ export const featuredProject = {
     'Brought the hardware, circuit and 3D-printed body together into one working device.',
   ],
   tags: ['Android Studio', 'PHP', 'MySQL', 'Hardware', '3D printing', 'Award winner'],
+  team: {
+    src: `./photos/sanative-team.jpg?v=${PHOTO_VERSION}`,
+    alt: 'The Sanative Care Device team with the device, giving thumbs up',
+    caption: "Left to right: Muhammad 'Afif Bin Muhd Lotfi Jarhom, John Romeo Brian Lateo Argana, Harsh Kunal",
+  },
   photos: [
-    { src: './photos/sanative-1.jpg', alt: 'Afif with the Sanative Care Device and a teammate' },
     { src: './photos/sanative-2.jpg', alt: 'The ARTSIC 2023 Merit Award trophy, Design Category' },
   ].map((p) => ({ ...p, src: `${p.src}?v=${PHOTO_VERSION}` })),
-  // link: { label: 'Poster and demo video', href: '<drive folder url>' },  // held back: the video and poster show teammates
-  link: null,
+  link: { label: 'Poster and demo video', href: 'https://drive.google.com/drive/folders/1z5UaGTqj0M8BPkwyypxNw_Qtfy-qkT-S' },
 }
 
 // Swap the "#" links for real repo or demo URLs when you have them.
