@@ -152,7 +152,9 @@ export const links = [
   { label: 'GitHub', handle: '@AfifLotfi', href: 'https://github.com/AfifLotfi', emoji: '🐙' },
   { label: 'LinkedIn', handle: 'muhammad-afif-jarhom', href: 'https://www.linkedin.com/in/muhammad-afif-jarhom', emoji: '💼' },
   { label: 'Instagram', handle: '@afif.jarhom', href: 'https://www.instagram.com/afif.jarhom/', emoji: '📸' },
+  { label: 'TikTok', handle: '@hickbubs', href: 'https://www.tiktok.com/@hickbubs', emoji: '🎵' },
   { label: 'X', handle: '@its_afiffff', href: 'https://twitter.com/its_afiffff', emoji: '🍃' },
   { label: 'Spotify', handle: 'what I am listening to', href: 'https://open.spotify.com/user/t8dz00baqpzd9fe7iyz125rlf', emoji: '🎼' },
+  { label: 'Email', handle: 'afif.jarhom@gmail.com', href: 'mailto:afif.jarhom@gmail.com', emoji: '✉️' },
   { label: 'Linktree', handle: 'linktr.ee/itsafif', href: 'https://linktr.ee/itsafif', emoji: '🌳' },
 ]
