@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { profile, stages, projects, notes, links } from './data'
 import Character3D from './Character3D'
 import Arcade from './Arcade'
+import MoonSplit from './MoonSplit'
 
 function useTypewriter(words, speed = 70, pause = 1400) {
   const [i, setI] = useState(0)
@@ -29,14 +30,42 @@ function useTypewriter(words, speed = 70, pause = 1400) {
   return text
 }
 
+const PURPLE = 4
+
 function Hero() {
   const typed = useTypewriter(profile.taglines)
+  const [ci, setCi] = useState(0)
+  const [egg, setEgg] = useState(false)
+  const endEgg = useCallback(() => setEgg(false), [])
+
+  useEffect(() => {
+    const id = setInterval(() => setCi((n) => (n + 1) % 5), 2500)
+    return () => clearInterval(id)
+  }, [])
+
+  const purple = ci === PURPLE
+  const poke = () => {
+    if (purple && !egg) setEgg(true)
+  }
+
   return (
     <header className="hero">
       <span className="wip">🚧 work in progress</span>
       <h1>
-        Hey, I'm <span className="hl">{profile.name}</span>
+        Hey, I'm{' '}
+        <span
+          className="hl"
+          data-c={ci}
+          onClick={poke}
+          onKeyDown={(e) => e.key === 'Enter' && poke()}
+          role={purple ? 'button' : undefined}
+          tabIndex={purple ? 0 : -1}
+        >
+          {profile.name}
+          {purple && <span className="spark">✦</span>}
+        </span>
       </h1>
+      {egg && <MoonSplit onDone={endEgg} />}
       <p className="typed">
         {typed}
         <span className="caret" />
