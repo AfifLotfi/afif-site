@@ -156,6 +156,20 @@ function buildRig(tartan) {
   const hairFront = box(5.4, 1, 1, HAIR, 0, 2.2, 2.55)
   const hairGroup = group(hairTop, hairBack, hairSideL, hairSideR, hairFront)
 
+  // NS face paint: green face with three diagonal black stripes (top left to bottom right)
+  const stripe3 = (x) => {
+    const b = box(0.5, 1.9, 0.06, '#141a12', x, -1.45, 2.6)
+    b.rotation.z = 0.55
+    return b
+  }
+  const facepaint = group(
+    box(5.04, 4.8, 0.08, '#5c8a3c', 0, 0.05, 2.52),
+    box(0.08, 4.8, 4.6, '#5c8a3c', -2.52, 0.05, 0),
+    box(0.08, 4.8, 4.6, '#5c8a3c', 2.52, 0.05, 0),
+    stripe3(-1.5), stripe3(0), stripe3(1.5),
+  )
+  facepaint.visible = false
+
   // Baby pacifier: nipple, shield, and a ring handle
   const pacifier = group(
     box(0.8, 0.8, 0.7, '#ffcf9f', 0, -1.3, 2.9),
@@ -167,7 +181,7 @@ function buildRig(tartan) {
   )
   pacifier.visible = false
 
-  head.add(skull, eyeL, eyeR, mouth, hairGroup, pacifier)
+  head.add(skull, eyeL, eyeR, mouth, hairGroup, pacifier, facepaint)
 
   // Accessories
   const bag = box(3.8, 4.2, 1.7, '#e03131', 0, 6.6, -2.0)
@@ -298,7 +312,7 @@ function buildRig(tartan) {
   const rim = box(13.8, 0.7, 9.8, '#1b1b1b', 0, -1.15, 0)
   root.add(platform, rim)
 
-  return { root, body, head, torso, props, kendamaBall, legs: [legL, legR], arms: [armL, armR], skull, hairGroup, hairTop, hairBack, hairFront, hairSides: [hairSideL, hairSideR], pacifier, acc, deco, platform }
+  return { root, body, head, torso, props, kendamaBall, legs: [legL, legR], arms: [armL, armR], skull, hairGroup, hairTop, hairBack, hairFront, hairSides: [hairSideL, hairSideR], pacifier, facepaint, acc, deco, platform }
 }
 
 export default function Character3D({ stages, index }) {
@@ -359,6 +373,7 @@ export default function Character3D({ stages, index }) {
         rig.hairFront.visible = false
       }
       rig.pacifier.visible = !!L.pacifier
+      rig.facepaint.visible = !!L.facepaint
 
       Object.entries(rig.acc).forEach(([k, m]) => (m.visible = L.accessories.includes(k)))
       Object.entries(rig.props).forEach(([k, g]) => (g.visible = k === L.prop))

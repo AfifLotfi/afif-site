@@ -21,7 +21,7 @@ export const HAIR = '#17120f'
 // - years / text are placeholders: replace them with the real ones.
 // - photos: list of images in /public/photos, e.g. ['./photos/baby-1.jpg'] (3 per stage)
 // - look: how the pixel character looks at this stage.
-//   outfit = baby | kinder | primary | secondary | casual (striped tee) | ns (adds uniform details), pacifier, bag = [width, height, depth scale, y] of the backpack, watch, wide, boots, fringe = [height, top y, depth], hairW = hair width, sleeve = sleeve colour, sleeveLen = 1.6 short to 3.2 long, socks, lace = shoelace colour
+//   outfit = baby | kinder | primary | secondary | casual (striped tee) | ns (adds uniform details), pacifier, facepaint (NS camo face), bag = [width, height, depth scale, y] of the backpack, watch, wide, boots, fringe = [height, top y, depth], hairW = hair width, sleeve = sleeve colour, sleeveLen = 1.6 short to 3.2 long, socks, lace = shoelace colour
 //   scale = body size, head = head size, hair = [width, height, depth] of the top hair block,
 //   hairBack / hairSides = extra hair blocks, shorts = bare lower legs, accessories = bag, hood, beret, prop = hotwheels | kendama | floorball | multimeter | laptop | rifle
 export const stages = [
@@ -88,7 +88,7 @@ export const stages = [
     photos: ['./photos/ns-1.jpg', './photos/ns-2.jpg', './photos/ns-3.jpg'],
     look: {
       outfit: 'ns', bg: '#e3f0d3', platform: '#8fbf5a', top: '#5b6b3b', bottom: '#5b6b3b', shoe: '#1b1b1b', extra: '#6e7d4f',
-      scale: 1, head: 1, hair: [1, 0.25, 1], hairBack: false, hairSides: false, boots: true, prop: 'rifle', shorts: false, accessories: ['beret'],
+      scale: 1, head: 1, hair: [1, 0.25, 1], hairBack: false, hairSides: false, facepaint: true, boots: true, prop: 'rifle', shorts: false, accessories: ['beret'],
     },
   },
   {
