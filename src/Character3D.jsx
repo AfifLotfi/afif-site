@@ -1,0 +1,500 @@
+import { useEffect, useRef, useState } from 'react'
+import * as THREE from 'three'
+import { SKIN, HAIR } from './data'
+
+function webglOk() {
+  try {
+    const c = document.createElement('canvas')
+    return !!(c.getContext('webgl2') || c.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
+// Arm poses per prop: [left arm, right arm] as [x, y, z] rotations. null = keep swinging.
+const POSES = {
+  rifle: [[-1.15, 0, 0.55], [-1.25, 0, -0.55]],
+  laptop: [[-1.1, 0, 0.3], [-1.15, 0, -0.3]],
+  hotwheels: [[-1.0, 0, 0.1], null],
+  kendama: [[-0.75, 0, 0.1], null],
+  floorball: [[-0.5, 0, 0.2], null],
+  multimeter: [[-1.0, 0, 0.15], null],
+}
+
+const PIX = 4 // screen pixels per rendered pixel (bigger = chunkier)
+
+const mat = (c) => new THREE.MeshLambertMaterial({ color: c })
+function box(w, h, d, color, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color))
+  m.position.set(x, y, z)
+  return m
+}
+function group(...children) {
+  const g = new THREE.Group()
+  g.add(...children)
+  return g
+}
+
+function pixelMaterial(draw) {
+  const c = document.createElement('canvas')
+  c.width = c.height = 16
+  draw(c.getContext('2d'))
+  const t = new THREE.CanvasTexture(c)
+  t.magFilter = THREE.NearestFilter
+  t.minFilter = THREE.NearestFilter
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  t.repeat.set(2, 2)
+  t.colorSpace = THREE.SRGBColorSpace
+  return new THREE.MeshLambertMaterial({ map: t })
+}
+
+// teal base, navy bands, thin red lines
+const tartanMaterial = () =>
+  pixelMaterial((g) => {
+    g.fillStyle = '#1f9a9a'
+    g.fillRect(0, 0, 16, 16)
+    g.fillStyle = 'rgba(46,32,110,0.9)'
+    g.fillRect(0, 0, 5, 16)
+    g.fillRect(0, 0, 16, 5)
+    g.fillStyle = '#c0392b'
+    g.fillRect(9, 0, 1, 16)
+    g.fillRect(0, 9, 16, 1)
+    g.fillStyle = 'rgba(255,255,255,0.35)'
+    g.fillRect(13, 0, 1, 16)
+    g.fillRect(0, 13, 16, 1)
+  })
+
+// pixelated green/brown/black camouflage (fixed seed so it never changes between loads)
+const camoMaterial = () =>
+  pixelMaterial((g) => {
+    g.fillStyle = '#5b6b3b'
+    g.fillRect(0, 0, 16, 16)
+    const cols = ['#46562d', '#8b9158', '#2f3b20', '#7a6a44', '#46562d', '#8b9158']
+    let seed = 7
+    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280)
+    for (let i = 0; i < 34; i++) {
+      g.fillStyle = cols[Math.floor(rnd() * cols.length)]
+      g.fillRect(Math.floor(rnd() * 16), Math.floor(rnd() * 16), 2 + Math.floor(rnd() * 3), 1 + Math.floor(rnd() * 2))
+    }
+  })
+
+function buildRig(tartan) {
+  const root = new THREE.Group()
+  const body = new THREE.Group()
+  root.add(body)
+
+  const torso = box(4.4, 5, 2.4, '#fff', 0, 6.5, 0)
+  torso.userData.base = torso.material
+  body.add(torso)
+
+  const mkLeg = (x) => {
+    const pivot = new THREE.Group()
+    pivot.position.set(x, 4, 0)
+    const upper = box(1.9, 2.4, 2, '#fff', 0, -1.2, 0)
+    const lower = box(1.9, 1.2, 2, '#fff', 0, -3, 0)
+    const sock = box(2.0, 0.8, 2.1, '#ffffff', 0, -3.2, 0)
+    const shoe = box(2.1, 0.5, 2.7, '#fff', 0, -3.75, 0.3)
+    const lace = box(1.2, 0.12, 1.1, '#ffd43b', 0, 0.27, 0.7)
+    shoe.add(lace)
+    upper.userData.base = upper.material
+    lower.userData.base = lower.material
+    pivot.add(upper, lower, sock, shoe)
+    pivot.userData = { upper, lower, sock, shoe, lace }
+    body.add(pivot)
+    return pivot
+  }
+  const mkArm = (x, withWatch) => {
+    const pivot = new THREE.Group()
+    pivot.position.set(x, 8.7, 0)
+    const skinArm = box(1.5, 3.2, 1.7, SKIN, 0, -1.6, 0)
+    const sleeve = box(1.6, 3.2, 1.8, '#fff', 0, -1.6, 0)
+    sleeve.userData.base = sleeve.material
+    const pipe = box(1.7, 0.25, 1.9, '#1c2b4a', 0, -3.1, 0)
+    const hand = box(1.5, 1.1, 1.7, SKIN, 0, -3.75, 0)
+    const watch = box(1.7, 0.5, 1.9, '#222', 0, -3.3, 0)
+    watch.visible = false
+    pivot.add(skinArm, sleeve, pipe, hand)
+    if (withWatch) pivot.add(watch)
+    // Anchor at the hand that stays upright whatever the arm does, so props are built in body axes
+    const anchor = new THREE.Group()
+    anchor.position.set(0, -3.9, 0)
+    anchor.rotation.order = 'ZYX'
+    pivot.add(anchor)
+    pivot.userData = { sleeve, pipe, watch, anchor }
+    body.add(pivot)
+    return pivot
+  }
+  const legL = mkLeg(-1.1)
+  const legR = mkLeg(1.1)
+  const armL = mkArm(-3.0, false)
+  const armR = mkArm(3.0, true) // wearer's left wrist (+x) carries the watch
+
+  // Head
+  const head = new THREE.Group()
+  root.add(head)
+  const skull = box(5, 5, 5, SKIN)
+  const eyeL = box(0.8, 1, 0.3, '#1b1b1b', -1.2, 0.3, 2.55)
+  const eyeR = box(0.8, 1, 0.3, '#1b1b1b', 1.2, 0.3, 2.55)
+  const mouth = box(1.5, 0.35, 0.3, '#a1404a', 0, -1.3, 2.55)
+  const hairTop = box(5.4, 1.4, 5.4, HAIR, 0, 2.8, 0)
+  const hairBack = box(5.4, 4.4, 0.8, HAIR, 0, 0.5, -2.4)
+  const hairSideL = box(0.8, 2.4, 3.8, HAIR, -2.55, 1.2, -0.4)
+  const hairSideR = box(0.8, 2.4, 3.8, HAIR, 2.55, 1.2, -0.4)
+  const hairFront = box(5.4, 1, 1, HAIR, 0, 2.2, 2.55)
+  const hairGroup = group(hairTop, hairBack, hairSideL, hairSideR, hairFront)
+
+  const gc = '#a8873a'
+  const lens = (x) => [
+    box(1.9, 0.22, 0.2, gc, x, 1.0, 2.62),
+    box(1.9, 0.22, 0.2, gc, x, -0.5, 2.62),
+    box(0.22, 1.5, 0.2, gc, x - 0.85, 0.25, 2.62),
+    box(0.22, 1.5, 0.2, gc, x + 0.85, 0.25, 2.62),
+  ]
+  const glasses = group(
+    ...lens(-1.2), ...lens(1.2),
+    box(0.6, 0.22, 0.2, gc, 0, 0.7, 2.62),
+    box(0.2, 0.2, 2.3, gc, -2.6, 0.8, 1.4),
+    box(0.2, 0.2, 2.3, gc, 2.6, 0.8, 1.4),
+  )
+  glasses.visible = false
+
+  head.add(skull, eyeL, eyeR, mouth, hairGroup, glasses)
+
+  // Accessories
+  const bag = box(3.8, 4.2, 1.7, '#e03131', 0, 6.6, -2.0)
+  const hood = box(4, 1.8, 1.5, '#fff', 0, 8.6, -1.8)
+  const beret = group(
+    box(5.9, 1.0, 5.9, '#6e7d4f', 0.35, 2.9, 0.2),
+    box(0.9, 0.9, 0.2, '#d8d8d8', -1.0, 2.9, 3.2),
+  )
+  beret.rotation.z = -0.13
+  // Stylised blocky bullpup rifle (silhouette only), carried across the chest
+  const rc = '#5b5e68'
+  const rd = '#34353c'
+  const rifle = group(
+    box(0.9, 1.3, 3.0, rc, 0, 0, -0.8),
+    box(0.9, 1.5, 0.6, rd, 0, -0.1, -2.5),
+    box(0.7, 0.7, 1.8, rc, 0, 0.05, 1.5),
+    box(0.35, 0.35, 2.4, rd, 0, 0.15, 3.0),
+    box(0.5, 0.5, 0.4, rd, 0, 0.15, 4.3),
+    box(0.45, 0.5, 2.6, rd, 0, 0.9, -0.5),
+    box(0.7, 1.5, 0.9, rd, 0, -1.2, -1.6),
+    box(0.6, 1.0, 0.6, rd, 0, -0.9, 0.6),
+  )
+  rifle.position.set(0, 7.0, 3.4)
+  rifle.rotation.set(0, 0.6, -0.25)
+  rifle.scale.setScalar(1.15)
+  body.add(bag, hood, rifle)
+  head.add(beret)
+  const acc = { bag, hood, beret }
+
+  // Hand-held props (built upright, origin at the hand)
+  const hotwheels = group(
+    box(1.2, 0.5, 2.4, '#e03131', 0, 0.5, 0.4),
+    box(0.9, 0.4, 1.1, '#ffa8a8', 0, 0.95, 0.2),
+    box(0.35, 0.1, 2.3, '#ffd43b', 0, 0.78, 0.4),
+    box(0.35, 0.5, 0.5, '#1b1b1b', -0.7, 0.3, 1.2),
+    box(0.35, 0.5, 0.5, '#1b1b1b', 0.7, 0.3, 1.2),
+    box(0.35, 0.5, 0.5, '#1b1b1b', -0.7, 0.3, -0.4),
+    box(0.35, 0.5, 0.5, '#1b1b1b', 0.7, 0.3, -0.4),
+  )
+  const kendamaBall = new THREE.Group()
+  kendamaBall.position.set(0, 3.1, 0)
+  kendamaBall.add(box(0.1, 2.2, 0.1, '#f1f3f5', 0, -1.1, 0), box(0.9, 0.9, 0.9, '#e03131', 0, -2.4, 0))
+  const kendama = group(
+    box(0.5, 3.0, 0.5, '#d9a066', 0, 1.5, 0),
+    box(1.8, 0.45, 0.8, '#c98a4b', 0, 3.1, 0),
+    box(1.3, 0.4, 0.7, '#c98a4b', 0, 1.7, 0),
+    kendamaBall,
+  )
+  const floorballStick = group(
+    box(0.35, 9.5, 0.35, '#212529', 0, -0.25, 0),
+    box(0.42, 2.5, 0.42, '#e03131', 0, 3.2, 0),
+    box(0.4, 1.2, 2.4, '#e8590c', 0, -5.2, 0.9),
+  )
+  floorballStick.rotation.x = -0.45
+  const floorball = group(floorballStick)
+  const multimeter = group(
+    box(2.2, 3.4, 0.9, '#f2c94c', 0, 1.8, 0.2),
+    box(1.5, 0.9, 0.12, '#b2f2bb', 0, 2.8, 0.72),
+    box(1.0, 1.0, 0.14, '#212529', 0, 1.5, 0.72),
+    box(0.12, 0.5, 0.16, '#e03131', 0, 1.7, 0.82),
+    box(0.15, 3.0, 0.15, '#e03131', -0.7, -1.4, 0.6),
+    box(0.15, 3.0, 0.15, '#212529', 0.7, -1.4, 0.6),
+  )
+  const props = { hotwheels, kendama, floorball, multimeter }
+  armL.userData.anchor.add(hotwheels, kendama, floorball, multimeter)
+
+  // Two-handed: open laptop held in front of the chest
+  const lid = new THREE.Group()
+  lid.position.set(0, 5.5, 2.2)
+  lid.rotation.x = -0.25
+  lid.add(box(3.6, 2.5, 0.18, '#868e96', 0, 1.25, 0), box(0.8, 0.8, 0.1, '#f8f9fa', 0, 1.3, 0.12))
+  const laptop = group(box(3.6, 0.25, 2.6, '#adb5bd', 0, 5.4, 3.4), lid)
+  body.add(laptop)
+  props.laptop = laptop
+  props.rifle = rifle
+
+  // Outfit details, one group per outfit (wearer's left chest is +x)
+  const baby = group(box(0.5, 1.5, 0.14, '#adb5bd', 0.7, 7.2, 1.22), box(0.5, 1.5, 0.14, '#adb5bd', 1.5, 7.2, 1.22), box(1.5, 0.9, 0.14, '#adb5bd', 1.1, 6.4, 1.22))
+  const kinder = group(
+    (() => { const v = box(4.6, 4.0, 2.6, '#fff', 0, 6.3, 0); v.material = tartan; return v })(),
+    box(1.3, 1.0, 0.25, '#dff030', -1.0, 8.7, 1.35),
+    box(1.3, 1.0, 0.25, '#dff030', 1.0, 8.7, 1.35),
+    box(0.4, 0.4, 0.15, '#1f7a3a', 0.5, 7.7, 1.38),
+    box(0.4, 0.4, 0.15, '#1f7a3a', 0.5, 6.8, 1.38),
+    box(0.4, 0.4, 0.15, '#1f7a3a', 0.5, 5.9, 1.38),
+    box(0.9, 0.5, 0.15, '#ffffff', 1.4, 7.6, 1.38),
+  )
+  const primary = group(
+    box(3.4, 0.5, 2.7, '#d0e4fa', 0, 9.0, 0),
+    box(4.5, 0.25, 2.5, '#1c2b4a', 0, 4.12, 0),
+    box(0.3, 3.4, 0.1, '#8fb4e3', 0, 7.0, 1.22),
+    box(1.0, 1.0, 0.15, '#ffffff', 1.2, 7.8, 1.25),
+    box(0.5, 0.5, 0.2, '#2b59c3', 1.2, 7.8, 1.3),
+  )
+  const secondary = group(
+    box(0.9, 4.6, 2.5, '#0b5d3a', -1.78, 6.5, 0),
+    box(0.9, 4.6, 2.5, '#0b5d3a', 1.78, 6.5, 0),
+    box(3.6, 0.9, 2.7, '#0b5d3a', 0, 8.95, 0),
+    box(3.7, 0.14, 2.75, '#ffffff', 0, 8.78, 0),
+    box(3.7, 0.14, 2.75, '#ffffff', 0, 8.55, 0),
+    box(0.9, 2.2, 0.12, '#f1f3f5', 0, 7.9, 1.22),
+    box(0.3, 0.3, 0.15, '#adb5bd', 0, 8.4, 1.3),
+    box(0.3, 0.3, 0.15, '#adb5bd', 0, 7.9, 1.3),
+    box(0.3, 0.3, 0.15, '#adb5bd', 0, 7.4, 1.3),
+    box(0.95, 0.95, 0.15, '#ffffff', 1.2, 7.0, 1.25),
+    box(0.5, 0.5, 0.2, '#2f9e44', 1.2, 7.0, 1.3),
+  )
+  // black tee with an orange print and backpack straps
+  const casual = group(
+    box(2.3, 1.7, 0.12, '#e8590c', 0, 6.4, 1.22),
+    box(0.5, 4.2, 0.14, '#111114', -1.4, 6.9, 1.27),
+    box(0.5, 4.2, 0.14, '#111114', 1.4, 6.9, 1.27),
+  )
+  // webbing vest, pouches and belt over camo
+  const ns = group(
+    box(4.7, 3.0, 2.7, '#4a5a33', 0, 6.9, 0),
+    box(1.2, 1.0, 0.5, '#3a4727', -1.3, 6.1, 1.5),
+    box(1.2, 1.0, 0.5, '#3a4727', 0, 6.1, 1.5),
+    box(1.2, 1.0, 0.5, '#3a4727', 1.3, 6.1, 1.5),
+    box(4.6, 0.4, 2.6, '#1b1b1b', 0, 4.3, 0),
+    box(1.1, 0.5, 0.15, '#e9ecef', 1.2, 8.1, 1.4),
+  )
+  const deco = { baby, kinder, primary, secondary, casual, ns }
+  body.add(baby, kinder, primary, secondary, casual, ns)
+
+  const platform = box(13, 1, 9, '#fff', 0, -0.5, 0)
+  const rim = box(13.8, 0.7, 9.8, '#1b1b1b', 0, -1.15, 0)
+  root.add(platform, rim)
+
+  return { root, body, head, torso, props, kendamaBall, legs: [legL, legR], arms: [armL, armR], skull, hairGroup, hairTop, hairBack, hairFront, hairSides: [hairSideL, hairSideR], glasses, acc, deco, platform }
+}
+
+export default function Character3D({ stages, index }) {
+  const canvasRef = useRef(null)
+  const apiRef = useRef(null)
+  const [failed] = useState(() => !webglOk())
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false })
+    renderer.setPixelRatio(1)
+
+    const scene = new THREE.Scene()
+    scene.background = new THREE.Color(stages[0].look.bg)
+    scene.add(new THREE.AmbientLight('#ffffff', 1.5))
+    const sun = new THREE.DirectionalLight('#ffffff', 2.2)
+    sun.position.set(6, 14, 12)
+    scene.add(sun)
+
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200)
+    camera.position.set(0, 9, 47)
+    camera.lookAt(0, 6.6, 0)
+
+    const tartan = tartanMaterial()
+    const camo = camoMaterial()
+    const rig = buildRig(tartan)
+    scene.add(rig.root)
+
+    const L0 = stages[0].look
+    const cur = {
+      s: L0.scale, h: L0.head,
+      bg: new THREE.Color(L0.bg), platform: new THREE.Color(L0.platform),
+      top: new THREE.Color(L0.top), sleeve: new THREE.Color(L0.sleeve ?? L0.top),
+      bottom: new THREE.Color(L0.bottom), shoe: new THREE.Color(L0.shoe),
+      hair: new THREE.Vector3(...L0.hair),
+    }
+    let tgt = L0
+    let pop = 0
+
+    const applyFlags = (L) => {
+      const outfit = L.outfit ?? 'plain'
+      const tartanOn = outfit === 'kinder'
+      const camoOn = outfit === 'ns'
+
+      rig.hairBack.visible = !!L.hairBack
+      rig.hairSides.forEach((m) => (m.visible = !!L.hairSides))
+      rig.hairGroup.scale.set(L.hairW ?? 1, 1, L.hairW ?? 1)
+      if (L.fringe) {
+        const [fh, topY, depth] = L.fringe
+        rig.hairFront.visible = true
+        rig.hairFront.scale.set(1, fh, depth)
+        rig.hairFront.position.set(0, topY - fh / 2, 2.05 + depth / 2)
+      } else {
+        rig.hairFront.visible = false
+      }
+      rig.glasses.visible = !!L.glasses
+
+      Object.entries(rig.acc).forEach(([k, m]) => (m.visible = L.accessories.includes(k)))
+      Object.entries(rig.props).forEach(([k, g]) => (g.visible = k === L.prop))
+      rig.arms[0].userData.anchor.scale.setScalar(L.propScale ?? 1)
+      rig.acc.bag.material.color.set(L.extra)
+      rig.acc.beret.children.slice(0, 1).forEach((c) => c.material.color.set(L.extra))
+
+      Object.entries(rig.deco).forEach(([k, g]) => (g.visible = k === outfit))
+      rig.torso.material = camoOn ? camo : rig.torso.userData.base
+      rig.legs.forEach((leg) => {
+        const { upper, lower, sock, lace } = leg.userData
+        upper.material = tartanOn ? tartan : camoOn ? camo : upper.userData.base
+        lower.material = tartanOn ? tartan : camoOn && !L.boots ? camo : lower.userData.base
+        lower.userData.skin = !!L.shorts
+        lower.userData.boots = !!L.boots
+        const wx = L.wide ? 1.3 : 1
+        const wz = L.wide ? 1.15 : 1
+        upper.scale.set(wx, 1, wz)
+        lower.scale.set(wx, 1, wz)
+        sock.visible = !!L.socks
+        lace.visible = !!L.lace
+        if (L.lace) lace.material.color.set(L.lace)
+      })
+      const sl = L.sleeveLen ?? 3.2
+      rig.arms.forEach((a) => {
+        const { sleeve, pipe, watch } = a.userData
+        sleeve.material = camoOn ? camo : sleeve.userData.base
+        sleeve.scale.y = sl / 3.2
+        sleeve.position.y = -sl / 2
+        pipe.position.y = -sl + 0.12
+        pipe.visible = outfit === 'primary'
+        watch.visible = !!L.watch
+      })
+    }
+    applyFlags(L0)
+
+    const setStage = (i) => {
+      const L = stages[i].look
+      if (L === tgt) return
+      tgt = L
+      applyFlags(L)
+      pop = 1
+    }
+    apiRef.current = { setStage }
+
+    const resize = () => {
+      const w = canvas.clientWidth || 300
+      const h = canvas.clientHeight || 360
+      renderer.setSize(Math.max(1, Math.floor(w / PIX)), Math.max(1, Math.floor(h / PIX)), false)
+      camera.aspect = w / h
+      camera.updateProjectionMatrix()
+    }
+    resize()
+    const ro = new ResizeObserver(resize)
+    ro.observe(canvas)
+
+    const clock = new THREE.Clock()
+    let raf
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const tmp = new THREE.Color()
+    const tick = () => {
+      raf = requestAnimationFrame(tick)
+      const dt = Math.min(clock.getDelta(), 0.05)
+      const t = clock.elapsedTime
+      const k = 1 - Math.exp(-dt * 7)
+
+      cur.s += (tgt.scale - cur.s) * k
+      cur.h += (tgt.head - cur.h) * k
+      cur.bg.lerp(tmp.set(tgt.bg), k)
+      cur.platform.lerp(tmp.set(tgt.platform), k)
+      cur.top.lerp(tmp.set(tgt.top), k)
+      cur.sleeve.lerp(tmp.set(tgt.sleeve ?? tgt.top), k)
+      cur.bottom.lerp(tmp.set(tgt.bottom), k)
+      cur.shoe.lerp(tmp.set(tgt.shoe), k)
+      cur.hair.lerp(new THREE.Vector3(...tgt.hair), k)
+
+      scene.background.copy(cur.bg)
+      rig.platform.material.color.copy(cur.platform)
+      rig.torso.userData.base.color.copy(cur.top)
+      rig.arms.forEach((a) => a.userData.sleeve.userData.base.color.copy(cur.sleeve))
+      rig.acc.hood.material.color.copy(cur.top)
+      rig.legs.forEach((leg) => {
+        const { upper, lower, shoe } = leg.userData
+        upper.userData.base.color.copy(cur.bottom)
+        lower.userData.base.color.set(lower.userData.skin ? SKIN : lower.userData.boots ? cur.shoe : cur.bottom)
+        shoe.material.color.copy(cur.shoe)
+      })
+
+      rig.body.scale.setScalar(cur.s)
+      rig.head.scale.setScalar(cur.h)
+      rig.head.position.y = 9 * cur.s + 2.5 * cur.h
+      rig.hairTop.scale.set(cur.hair.x, cur.hair.y, cur.hair.z)
+      rig.hairTop.position.y = 2.5 + 0.7 * cur.hair.y
+
+      const swing = reduce ? 0 : Math.sin(t * 5) * 0.6
+      rig.legs[0].rotation.x = swing
+      rig.legs[1].rotation.x = -swing
+      const pose = POSES[tgt.prop]
+      rig.arms.forEach((arm, i) => {
+        const p = pose?.[i]
+        if (p) arm.rotation.set(p[0], p[1], p[2])
+        else arm.rotation.set(i === 0 ? -swing : swing, 0, 0)
+      })
+      const an = rig.arms[0].userData.anchor
+      an.rotation.set(-rig.arms[0].rotation.x, 0, -rig.arms[0].rotation.z)
+      rig.kendamaBall.rotation.z = reduce ? 0.2 : Math.sin(t * 3.2) * 0.55
+      const bob = reduce ? 0 : Math.abs(Math.sin(t * 5)) * 0.25
+      rig.body.position.y = bob
+      rig.head.position.y += bob
+      rig.root.rotation.y = reduce ? 0.3 : Math.sin(t * 0.7) * 0.5
+
+      pop = Math.max(0, pop - dt * 2.2)
+      const bounce = Math.sin(pop * Math.PI)
+      rig.root.scale.setScalar(1 + bounce * 0.15)
+      rig.root.position.y = bounce * 1.6
+
+      renderer.render(scene, camera)
+    }
+    tick()
+
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+      scene.traverse((o) => {
+        if (o.geometry) o.geometry.dispose()
+        if (o.material) o.material.dispose()
+        o.userData?.base?.dispose?.()
+      })
+      ;[tartan, camo].forEach((m) => {
+        m.map?.dispose()
+        m.dispose()
+      })
+      renderer.dispose()
+      apiRef.current = null
+    }
+  }, [stages])
+
+  useEffect(() => {
+    apiRef.current?.setStage(index)
+  }, [index])
+
+  return (
+    <div className="viewer">
+      {failed ? (
+        <div className="viewer-fallback">Your browser can't do WebGL, so the pixel me is on a break.</div>
+      ) : (
+        <canvas ref={canvasRef} className="pixel-canvas" aria-label={`Pixel 'Afif at the ${stages[index].title} stage`} />
+      )}
+      <div className="viewer-label">{stages[index].title}</div>
+    </div>
+  )
+}

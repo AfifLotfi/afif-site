@@ -1,0 +1,157 @@
+// Edit this file to change the content of the site. No component code needed.
+
+export const profile = {
+  name: "'Afif",
+  taglines: [
+    'builds things for fun',
+    'UI/UX nerd',
+    'Computing Science @ SIT',
+    'PRO by day, coder by night',
+    'tries to ship before the deadline',
+  ],
+}
+
+// Colours used by the pixel character. Tweak these to match you.
+export const SKIN = '#b57c55'
+export const HAIR = '#17120f'
+
+// One entry per life stage, top to bottom.
+// - years / text are placeholders: replace them with the real ones.
+// - photos: list of images in /public/photos, e.g. ['./photos/baby-1.jpg'] (up to 2 look best)
+// - look: how the pixel character looks at this stage.
+//   outfit = baby | kinder | primary | secondary | casual | ns (adds uniform details), glasses, watch, wide, boots, fringe = [height, top y, depth], hairW = hair width, sleeve = sleeve colour, sleeveLen = 1.6 short to 3.2 long, socks, lace = shoelace colour
+//   scale = body size, head = head size, hair = [width, height, depth] of the top hair block,
+//   hairBack / hairSides = extra hair blocks, shorts = bare lower legs, accessories = bag, hood, beret, prop = hotwheels | kendama | floorball | multimeter | laptop | rifle
+export const stages = [
+  {
+    id: 'baby',
+    title: "Baby 'Afif",
+    years: '2003 to 2007',
+    text: 'Chubby cheeks, a full head of hair and a hooded onesie with a bunny on it.',
+    photos: ['./photos/baby-1.jpg', './photos/baby-2.jpg'],
+    look: {
+      outfit: 'baby', bg: '#ffe3ec', platform: '#ffc2d4', top: '#f6f1e7', bottom: '#f6f1e7', shoe: '#ffffff', extra: '#f6f1e7',
+      scale: 0.55, head: 1.3, hair: [0.95, 0.8, 0.95], hairBack: true, hairSides: true, fringe: [0.9, 2.7, 1.0], shorts: false, accessories: ['hood'],
+    },
+  },
+  {
+    id: 'kindergarten',
+    title: 'Iman Kindergarten',
+    years: '2008 to 2010 (ages 4 to 6)',
+    text: 'Same cheeky face, now in a matching checkered vest and trousers, with a Hot Wheels car in hand.',
+    photos: [],
+    look: {
+      outfit: 'kinder', bg: '#f6ffc9', platform: '#d0f25c', top: '#dff030', bottom: '#1f9a9a', shoe: '#212529', extra: '#212529',
+      scale: 0.62, head: 1.25, hair: [0.95, 0.8, 0.95], hairBack: true, hairSides: true, fringe: [0.9, 2.7, 1.0], shorts: false, prop: 'hotwheels', propScale: 1.9, accessories: [],
+    },
+  },
+  {
+    id: 'primary',
+    title: 'Anchor Green Primary School',
+    years: '2011 to 2016',
+    text: 'Short hair, light blue shirt, white socks and black shoes, plus a kendama that never left my hand.',
+    photos: [],
+    look: {
+      outfit: 'primary', bg: '#e3fafc', platform: '#8ce99a', top: '#a9c9ee', bottom: '#4a5a6e', shoe: '#1b1b1b', extra: '#e03131',
+      scale: 0.76, head: 1.15, hair: [1, 0.6, 1], hairBack: true, hairSides: true, fringe: [0.7, 2.7, 1.0], shorts: true, socks: true, sleeveLen: 1.6, prop: 'kendama', propScale: 1.6, accessories: ['bag'],
+    },
+  },
+  {
+    id: 'secondary',
+    title: 'Greendale Secondary School',
+    years: '2017 to 2020',
+    text: 'Round glasses, a waxed quiff, a green and white polo, black shoes with yellow laces and a floorball stick.',
+    photos: ['./photos/secondary-1.jpg'],
+    look: {
+      outfit: 'secondary', bg: '#e6fcf5', platform: '#69db7c', top: '#ffffff', sleeve: '#0b5d3a', bottom: '#868e96', shoe: '#1b1b1b', lace: '#ffd43b', extra: '#212529',
+      scale: 0.92, head: 1.05, hair: [1, 0.9, 1], hairBack: true, hairSides: true, fringe: [1.3, 3.7, 1.2], glasses: true, shorts: false, sleeveLen: 1.8, prop: 'floorball', propScale: 1.1, accessories: ['bag'],
+    },
+  },
+  {
+    id: 'poly',
+    title: 'Temasek Polytechnic',
+    years: '2021 to 2023',
+    text: 'Big curly hair era, casual fits and Computer Engineering, multimeter in hand. The start of building real things.',
+    photos: ['./photos/poly-1.jpg', './photos/poly-2.jpg'],
+    look: {
+      outfit: 'casual', bg: '#e0e7ff', platform: '#a5b4fc', top: '#25252b', bottom: '#343a40', shoe: '#ffffff', extra: '#1b1b1b',
+      scale: 1, head: 1, hair: [1.1, 1.8, 1.1], hairW: 1.12, hairBack: true, hairSides: true, fringe: [1.7, 2.7, 1.2], shorts: false, sleeveLen: 1.8, prop: 'multimeter', accessories: ['bag'],
+    },
+  },
+  {
+    id: 'ns',
+    title: 'National Service',
+    years: '2023 to 2025',
+    text: 'Camo, boots, a beret and a SAR 21 in hand. A whole new kind of discipline.',
+    photos: ['./photos/ns-1.jpg', './photos/ns-2.jpg'],
+    look: {
+      outfit: 'ns', bg: '#e3f0d3', platform: '#8fbf5a', top: '#5b6b3b', bottom: '#5b6b3b', shoe: '#1b1b1b', extra: '#6e7d4f',
+      scale: 1, head: 1, hair: [1, 0.25, 1], hairBack: false, hairSides: false, boots: true, prop: 'rifle', shorts: false, accessories: ['beret'],
+    },
+  },
+  {
+    id: 'uni',
+    title: 'SIT x University of Glasgow',
+    years: '2025 to 2028 (current)',
+    text: 'Short hair again, free flow this time. All black everything, laptop in hand, Computing Science and SITTA.',
+    photos: ['./photos/uni-1.jpg', './photos/uni-2.jpg'],
+    look: {
+      outfit: 'plain', bg: '#ffe8cc', platform: '#ffa94d', top: '#25252b', bottom: '#1f1f24', shoe: '#f1f3f5', extra: '#adb5bd',
+      scale: 1, head: 1, hair: [1, 0.9, 1], hairBack: true, hairSides: true, fringe: [0.9, 2.7, 1.0], wide: true, watch: true, shorts: false, sleeveLen: 1.8, prop: 'laptop', accessories: [],
+    },
+  },
+]
+
+// Swap the "#" links for real repo or demo URLs when you have them.
+export const projects = [
+  {
+    title: 'SpeakRead AI',
+    blurb: 'Team project that helps people practise reading and speaking with AI feedback.',
+    tags: ['AI', 'Team project', 'UI/UX'],
+    color: '#ffd23f',
+    href: '#',
+  },
+  {
+    title: 'Robo Wheeler',
+    blurb: 'A robot car built on the Raspberry Pi Pico W. Wheels, sensors and a lot of debugging.',
+    tags: ['Embedded', 'Pico W', 'C'],
+    color: '#7ae7c7',
+    href: '#',
+  },
+  {
+    title: 'E-commerce Platform',
+    blurb: 'Full-stack online store built with a group. Catalogue, cart and checkout flow.',
+    tags: ['Full-stack', 'Group project'],
+    color: '#ff8fab',
+    href: '#',
+  },
+  {
+    title: 'Late-night AV Study',
+    blurb: 'HCI project exploring how autonomous vehicles could make late-night transport in Singapore feel safer.',
+    tags: ['HCI', 'Research', 'Design'],
+    color: '#a5b4fc',
+    href: '#',
+  },
+]
+
+export const notes = [
+  {
+    date: '2026-12',
+    title: 'Why this site exists',
+    body: 'Mostly because I wanted a corner of the internet that is not a LinkedIn post. It is for fun, it will be a bit messy, and I will keep adding to it.',
+  },
+  {
+    date: '2026-12',
+    title: 'Notes to self',
+    body: 'Ship small. Write things down. Make the thing work first, then make it pretty. Then make it work again.',
+  },
+]
+
+// Fill in the real URLs. Anything left as '#' still renders but goes nowhere.
+export const links = [
+  { label: 'GitHub', handle: '@AfifLotfi', href: 'https://github.com/AfifLotfi', emoji: '🐙' },
+  { label: 'LinkedIn', handle: 'Afif', href: '#', emoji: '💼' },
+  { label: 'Instagram', handle: 'add handle', href: '#', emoji: '📸' },
+  { label: 'TikTok', handle: 'add handle', href: '#', emoji: '🎵' },
+  { label: 'Email', handle: 'add email', href: '#', emoji: '✉️' },
+]

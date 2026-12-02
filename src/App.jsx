@@ -1,0 +1,215 @@
+import { useEffect, useRef, useState } from 'react'
+import { profile, stages, projects, notes, links } from './data'
+import Character3D from './Character3D'
+import Arcade from './Arcade'
+
+function useTypewriter(words, speed = 70, pause = 1400) {
+  const [i, setI] = useState(0)
+  const [text, setText] = useState('')
+  const [deleting, setDeleting] = useState(false)
+
+  useEffect(() => {
+    const word = words[i % words.length]
+    const done = !deleting && text === word
+    const empty = deleting && text === ''
+    const delay = done ? pause : deleting ? speed / 2 : speed
+
+    const t = setTimeout(() => {
+      if (done) setDeleting(true)
+      else if (empty) {
+        setDeleting(false)
+        setI((n) => n + 1)
+      } else {
+        setText(deleting ? word.slice(0, text.length - 1) : word.slice(0, text.length + 1))
+      }
+    }, delay)
+    return () => clearTimeout(t)
+  }, [text, deleting, i, words, speed, pause])
+
+  return text
+}
+
+function Hero() {
+  const typed = useTypewriter(profile.taglines)
+  return (
+    <header className="hero">
+      <span className="wip">🚧 work in progress</span>
+      <h1>
+        Hey, I'm <span className="hl">{profile.name}</span>
+      </h1>
+      <p className="typed">
+        {typed}
+        <span className="caret" />
+      </p>
+      <p className="hint">Scroll down to watch me grow up ↓</p>
+      <nav className="chips">
+        <a href="#story">my story</a>
+        <a href="#arcade">arcade</a>
+        <a href="#projects">projects</a>
+        <a href="#notes">notes</a>
+        <a href="#links">say hi</a>
+      </nav>
+    </header>
+  )
+}
+
+function Photo({ stage }) {
+  if (stage.photos?.length) {
+    return (
+      <div className="polaroids">
+        {stage.photos.map((src, i) => (
+          <figure className="polaroid" key={src} style={{ '--r': `${i % 2 ? 2 : -2}deg` }}>
+            <img src={src} alt={`${stage.title}, photo ${i + 1}`} loading="lazy" />
+          </figure>
+        ))}
+      </div>
+    )
+  }
+  return <div className="photo-slot">📷 photo goes here</div>
+}
+
+function Story() {
+  const [active, setActive] = useState(0)
+  const refs = useRef([])
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number(e.target.dataset.idx))
+        })
+      },
+      { rootMargin: '-42% 0px -42% 0px', threshold: 0 },
+    )
+    refs.current.forEach((el) => el && obs.observe(el))
+    return () => obs.disconnect()
+  }, [])
+
+  return (
+    <section id="story" className="story">
+      <h2>My story so far</h2>
+      <div className="life">
+        <Character3D stages={stages} index={active} />
+        <ol className="timeline">
+          {stages.map((s, idx) => (
+            <li
+              key={s.id}
+              id={`stage-${s.id}`}
+              data-idx={idx}
+              ref={(el) => (refs.current[idx] = el)}
+              className={`stage ${active === idx ? 'on' : ''}`}
+            >
+              <span className="node" aria-hidden="true" />
+              <div className="card">
+                <span className="years">{s.years}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <Photo stage={s} />
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function Projects() {
+  return (
+    <section id="projects">
+      <h2>Projects</h2>
+      <div className="grid">
+        {projects.map((p, idx) => (
+          <a
+            className="card project"
+            key={p.title}
+            href={p.href}
+            style={{ '--c': p.color, '--r': `${idx % 2 ? 1 : -1}deg` }}
+            target={p.href.startsWith('http') ? '_blank' : undefined}
+            rel="noreferrer"
+          >
+            <h3>{p.title}</h3>
+            <p>{p.blurb}</p>
+            <div className="tags">
+              {p.tags.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Notes() {
+  const [open, setOpen] = useState(0)
+  return (
+    <section id="notes">
+      <h2>Notes</h2>
+      <div className="notes">
+        {notes.map((n, idx) => (
+          <article className={`card note ${open === idx ? 'open' : ''}`} key={n.title}>
+            <button onClick={() => setOpen(open === idx ? -1 : idx)} aria-expanded={open === idx}>
+              <span className="date">{n.date}</span>
+              <span className="title">{n.title}</span>
+              <span className="plus">{open === idx ? '−' : '+'}</span>
+            </button>
+            {open === idx && <p>{n.body}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Links() {
+  return (
+    <section id="links">
+      <h2>Say hi</h2>
+      <div className="links">
+        {links.map((l) => (
+          <a
+            key={l.label}
+            className="card link"
+            href={l.href}
+            target={l.href.startsWith('http') ? '_blank' : undefined}
+            rel="noreferrer"
+          >
+            <span className="emoji">{l.emoji}</span>
+            <strong>{l.label}</strong>
+            <small>{l.handle}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+const YEAR = new Date().getFullYear()
+
+export default function App() {
+  const [dark, setDark] = useState(
+    () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
+  )
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  }, [dark])
+
+  return (
+    <>
+      <button className="theme" onClick={() => setDark((d) => !d)} aria-label="Toggle theme">
+        {dark ? '☀️' : '🌙'}
+      </button>
+      <main className="wide">
+        <Hero />
+        <Story />
+        <Arcade />
+        <Projects />
+        <Notes />
+        <Links />
+      </main>
+      <footer>Made by &apos;Afif, mostly for fun. {YEAR}</footer>
+    </>
+  )
+}
