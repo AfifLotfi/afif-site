@@ -77,6 +77,23 @@ const stripeMaterial = (ry) => {
   return m
 }
 
+// blotchy green face paint (fixed seed)
+const facePaintTexture = () => {
+  const m = pixelMaterial((g) => {
+    g.fillStyle = '#5c8a3c'
+    g.fillRect(0, 0, 16, 16)
+    const cols = ['#4a7330', '#6f9c48', '#3f6428', '#4a7330', '#6f9c48']
+    let seed = 11
+    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280)
+    for (let i = 0; i < 16; i++) {
+      g.fillStyle = cols[Math.floor(rnd() * cols.length)]
+      g.fillRect(Math.floor(rnd() * 16), Math.floor(rnd() * 16), 2 + Math.floor(rnd() * 3), 1 + Math.floor(rnd() * 3))
+    }
+  })
+  m.map.repeat.set(1, 1)
+  return m
+}
+
 // pixelated green/brown/black camouflage (fixed seed so it never changes between loads)
 const camoMaterial = () =>
   pixelMaterial((g) => {
@@ -91,7 +108,7 @@ const camoMaterial = () =>
     }
   })
 
-function buildRig(tartan) {
+function buildRig(tartan, facePaintMaterial) {
   const root = new THREE.Group()
   const body = new THREE.Group()
   root.add(body)
@@ -156,17 +173,27 @@ function buildRig(tartan) {
   const hairFront = box(5.4, 1, 1, HAIR, 0, 2.2, 2.55)
   const hairGroup = group(hairTop, hairBack, hairSideL, hairSideR, hairFront)
 
-  // NS face paint: green face with three diagonal black stripes (top left to bottom right)
-  const stripe3 = (x) => {
-    const b = box(0.5, 1.9, 0.06, '#141a12', x, -1.45, 2.6)
-    b.rotation.z = 0.55
+  // NS camo face paint: the whole head is painted (front, both sides, back) in blotchy green, with
+  // three black stripes slanting from the wearer's top left to bottom right (so "/" as we see it).
+  // Each stripe is broken at the eyes so the eyes stay readable.
+  const SL = -0.45
+  const tanS = Math.tan(-SL)
+  const front = (x0, yc, len) => {
+    const b = box(0.5, len, 0.05, '#141a12', x0 + yc * tanS, yc, 2.56)
+    b.rotation.z = SL
     return b
   }
+  const side = (sx, z0) => {
+    const b = box(0.05, 3.4, 0.5, '#141a12', sx * 2.56, 0.0, z0)
+    b.rotation.x = -0.45 * sx
+    return b
+  }
+  const paintWrap = box(5.06, 5.06, 5.06, '#fff', 0, 0, 0)
+  paintWrap.material = facePaintMaterial
   const facepaint = group(
-    box(5.04, 4.8, 0.08, '#5c8a3c', 0, 0.05, 2.52),
-    box(0.08, 4.8, 4.6, '#5c8a3c', -2.52, 0.05, 0),
-    box(0.08, 4.8, 4.6, '#5c8a3c', 2.52, 0.05, 0),
-    stripe3(-1.5), stripe3(0), stripe3(1.5),
+    paintWrap,
+    ...[-1.2, 0, 1.2].flatMap((x0) => [front(x0, 1.68, 1.8), front(x0, -1.45, 2.2)]),
+    ...[-1, 1].flatMap((sx) => [-1.3, 0, 1.3].map((z0) => side(sx, z0))),
   )
   facepaint.visible = false
 
@@ -341,7 +368,8 @@ export default function Character3D({ stages, index }) {
     const camo = camoMaterial()
     const stripe = stripeMaterial(1.5)
     const stripeSleeve = stripeMaterial(1)
-    const rig = buildRig(tartan)
+    const facePaint = facePaintTexture()
+    const rig = buildRig(tartan, facePaint)
     scene.add(rig.root)
 
     const L0 = stages[0].look
@@ -502,10 +530,13 @@ export default function Character3D({ stages, index }) {
       ro.disconnect()
       scene.traverse((o) => {
         if (o.geometry) o.geometry.dispose()
-        if (o.material) o.material.dispose()
+        ;(Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => {
+          m?.map?.dispose()
+          m?.dispose()
+        })
         o.userData?.base?.dispose?.()
       })
-      ;[tartan, camo, stripe, stripeSleeve].forEach((m) => {
+      ;[tartan, camo, stripe, stripeSleeve, facePaint].forEach((m) => {
         m.map?.dispose()
         m.dispose()
       })
