@@ -166,19 +166,17 @@ export const sideProjects = [
 // School projects, downplayed on purpose: they were coursework, so they live in a collapsed list.
 export const schoolWork = [
   { title: 'NightLink', what: 'Late-night shuttle booking prototype', tags: 'HCI, UI/UX, Playwright' },
-  { title: 'Late-night AV study', what: 'HCI project on autonomous vehicles for late-night transport', tags: 'HCI, Research' },
   { title: 'SpeakRead AI', what: 'Reading and speaking practice with AI feedback', tags: 'AI, UI/UX, Team' },
   { title: 'Robo Wheeler', what: 'Robot car on the RP2040 with FreeRTOS', tags: 'Embedded, C' },
   { title: 'USB File Transfer Monitor', what: 'Linux kernel module plus Python watchdog on a Pi 4', tags: 'Linux kernel, C, Python' },
   { title: 'Clinic Management System', what: 'Clinic web app with patient timelines and billing', tags: 'Rust, Actix Web, SQLite' },
-  { title: "A' Mhòine Air Ambulance Station", what: 'Scotland OIP project, computing and network stack', tags: 'FastAPI, PostgreSQL, MQTT' },
-  { title: 'FuturAir / NEXUS Airport', what: 'Underground airport concept with WebAR wayfinding', tags: 'Design, Team' },
+  { title: "A' Mhòine Air Ambulance Station / FuturAir NEXUS Airport", what: 'Scotland OIP project, computing and network stack plus an underground airport concept with WebAR wayfinding', tags: 'FastAPI, PostgreSQL, MQTT, Design, Team' },
   { title: 'Smart Office Energy Automation', what: 'Three-node Pi IoT prototype, plenty of sensor debugging', tags: 'IoT, MQTT, Redis' },
   { title: 'Life Simulator', what: 'Sims-style simulator built around design patterns', tags: 'Java, OOP, Team' },
   { title: 'Airline Flight System', what: 'Flight management with fast search over large data', tags: 'Python, DSA' },
   { title: 'E-commerce Platform', what: 'Full-stack online store built with a group', tags: 'Full-stack, Group' },
   { title: 'Sports Product Review Platform', what: 'Accounts and CRUD for products and reviews', tags: 'C#, Full-stack, Group' },
-  { title: 'SIT IT Helpdesk Modernization', what: 'ITIL-aligned proposal for campus helpdesk workflows', tags: 'ITIL, Proposal' },
+  { title: 'SIT IT Helpdesk Modernisation', what: 'ITIL-aligned proposal for campus helpdesk workflows', tags: 'ITIL, Proposal' },
   { title: 'Tic-Tac-Toe', what: 'C and Raylib game for an IoT tablet, with Minimax AI', tags: 'C, Raylib' },
 ]
 
