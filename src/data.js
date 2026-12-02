@@ -3,11 +3,13 @@
 export const profile = {
   name: "'Afif",
   taglines: [
-    'builds things for fun',
-    'UI/UX nerd',
     'Computing Science @ SIT',
-    'PRO by day, coder by night',
-    'tries to ship before the deadline',
+    'builds things for fun',
+    'sports fanatic',
+    'both nonchalant and chalant',
+    'certified larper',
+    'only competitive if I know I can win',
+    'got a sweet tooth',
   ],
 }
 
