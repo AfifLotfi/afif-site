@@ -170,7 +170,7 @@ export const schoolWork = [
   { title: 'Robo Wheeler', what: 'Robot car on the RP2040 with FreeRTOS', tags: 'Embedded, C' },
   { title: 'USB File Transfer Monitor', what: 'Linux kernel module plus Python watchdog on a Pi 4', tags: 'Linux kernel, C, Python' },
   { title: 'Clinic Management System', what: 'Clinic web app with patient timelines and billing', tags: 'Rust, Actix Web, SQLite' },
-  { title: "A' Mhòine Air Ambulance Station / FuturAir NEXUS Airport", what: 'Scotland OIP project, computing and network stack plus an underground airport concept with WebAR wayfinding', tags: 'FastAPI, PostgreSQL, MQTT, Design, Team' },
+  { title: 'Scotland OIP: Air Ambulance Station', what: 'Computing and network stack, plus an underground airport concept with WebAR wayfinding', tags: 'FastAPI, PostgreSQL, MQTT, Design, Team' },
   { title: 'Smart Office Energy Automation', what: 'Three-node Pi IoT prototype, plenty of sensor debugging', tags: 'IoT, MQTT, Redis' },
   { title: 'Life Simulator', what: 'Sims-style simulator built around design patterns', tags: 'Java, OOP, Team' },
   { title: 'Airline Flight System', what: 'Flight management with fast search over large data', tags: 'Python, DSA' },
