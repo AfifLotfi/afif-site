@@ -96,7 +96,7 @@ export const stages = [
     title: "Singapore Institute of Technology",
     years: '2025 to 2028 (current)',
     text: 'Computing Science in a joint degree programme with the University of Glasgow. Picked up silat and served in SITTA.',
-    photos: ['./photos/uni-1.jpg', './photos/uni-2.jpg'],
+    photos: ['./photos/uni-1.jpg', './photos/uni-2.jpg', './photos/uni-3.jpg'],
     look: {
       outfit: 'plain', bg: '#ffe8cc', platform: '#ffa94d', top: '#25252b', bottom: '#1f1f24', shoe: '#f1f3f5', extra: '#adb5bd',
       scale: 1, head: 1, hair: [1, 0.9, 1], hairBack: true, hairSides: true, fringe: [0.9, 2.7, 1.0], wide: true, watch: true, shorts: false, sleeveLen: 1.8, prop: 'laptop', accessories: [],
