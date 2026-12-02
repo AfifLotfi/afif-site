@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { profile, stages, projects, notes, links } from './data'
+import { profile, stages, projects, featuredProject, notes, links } from './data'
 import Character3D from './Character3D'
 import Arcade from './Arcade'
 import MoonSplit from './MoonSplit'
@@ -143,10 +143,58 @@ function Story() {
   )
 }
 
+function Featured() {
+  const f = featuredProject
+  return (
+    <article className="card featured">
+      <div className="award">🏆 {f.award}</div>
+      <h3>{f.title}</h3>
+      <p className="where">{f.where}</p>
+      <p>{f.blurb}</p>
+      <div className="featured-cols">
+        <div>
+          <h4>The story</h4>
+          <ol className="path">
+            {f.path.map((s) => (
+              <li key={s.year}>
+                <b>{s.year}</b> {s.text}
+              </li>
+            ))}
+          </ol>
+          <h4>My part</h4>
+          <ul className="role">
+            {f.role.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="polaroids feat-polaroids">
+          {f.photos.map((ph, i) => (
+            <figure className="polaroid" key={ph.src} style={{ '--r': `${i % 2 ? 2 : -2}deg` }}>
+              <img src={ph.src} alt={ph.alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      </div>
+      <div className="tags">
+        {f.tags.map((t) => (
+          <span key={t}>{t}</span>
+        ))}
+      </div>
+      {f.link && (
+        <a className="featured-link" href={f.link.href} target="_blank" rel="noreferrer">
+          {f.link.label} →
+        </a>
+      )}
+    </article>
+  )
+}
+
 function Projects() {
   return (
     <section id="projects">
       <h2>Projects</h2>
+      <Featured />
       <div className="grid">
         {projects.map((p, idx) => (
           <a

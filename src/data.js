@@ -109,6 +109,31 @@ const stageList = [
 const PHOTO_VERSION = 3
 export const stages = stageList.map((s) => ({ ...s, photos: s.photos.map((p) => `${p}?v=${PHOTO_VERSION}`) }))
 
+// The lead project. Teammates stay unnamed and their faces stay hidden in the photos.
+export const featuredProject = {
+  title: 'Sanative Care Device',
+  where: 'Temasek Polytechnic, 2022 to 2023',
+  award: 'Merit Award, Design Category, ARTSIC 2023',
+  blurb:
+    'A breathing trainer that goes after two health problems at once: respiratory issues and stress. You breathe out into the device to play a mobile game, an aromatherapy spray helps you relax, and a website lets doctors and caregivers track progress.',
+  path: [
+    { year: '2022', text: 'Entered ARTSIC as a team of two and earned a Certificate of Participation. No award, but the judges gave useful feedback.' },
+    { year: '2023', text: 'Reworked the idea from that feedback and entered again with one more teammate. This time it won the Merit Award in the Design Category.' },
+  ],
+  role: [
+    'Built the mobile game in Android Studio.',
+    'Built the PHP website with a MySQL database.',
+    'Brought the hardware, circuit and 3D-printed body together into one working device.',
+  ],
+  tags: ['Android Studio', 'PHP', 'MySQL', 'Hardware', '3D printing', 'Award winner'],
+  photos: [
+    { src: './photos/sanative-1.jpg', alt: 'Afif with the Sanative Care Device and a teammate' },
+    { src: './photos/sanative-2.jpg', alt: 'The ARTSIC 2023 Merit Award trophy, Design Category' },
+  ].map((p) => ({ ...p, src: `${p.src}?v=${PHOTO_VERSION}` })),
+  // link: { label: 'Poster and demo video', href: '<drive folder url>' },  // held back: the video and poster show teammates
+  link: null,
+}
+
 // Swap the "#" links for real repo or demo URLs when you have them.
 export const projects = [
   {
