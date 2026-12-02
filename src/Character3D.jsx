@@ -64,6 +64,19 @@ const tartanMaterial = () =>
     g.fillRect(0, 13, 16, 1)
   })
 
+// horizontal tee stripes: blue with thinner yellow bands (ry = how many repeats up the shape)
+const stripeMaterial = (ry) => {
+  const m = pixelMaterial((g) => {
+    g.fillStyle = '#2f6bd6'
+    g.fillRect(0, 0, 16, 16)
+    g.fillStyle = '#ffd43b'
+    g.fillRect(0, 2, 16, 3)
+    g.fillRect(0, 10, 16, 3)
+  })
+  m.map.repeat.set(1, ry)
+  return m
+}
+
 // pixelated green/brown/black camouflage (fixed seed so it never changes between loads)
 const camoMaterial = () =>
   pixelMaterial((g) => {
@@ -143,22 +156,18 @@ function buildRig(tartan) {
   const hairFront = box(5.4, 1, 1, HAIR, 0, 2.2, 2.55)
   const hairGroup = group(hairTop, hairBack, hairSideL, hairSideR, hairFront)
 
-  const gc = '#a8873a'
-  const lens = (x) => [
-    box(1.9, 0.22, 0.2, gc, x, 1.0, 2.62),
-    box(1.9, 0.22, 0.2, gc, x, -0.5, 2.62),
-    box(0.22, 1.5, 0.2, gc, x - 0.85, 0.25, 2.62),
-    box(0.22, 1.5, 0.2, gc, x + 0.85, 0.25, 2.62),
-  ]
-  const glasses = group(
-    ...lens(-1.2), ...lens(1.2),
-    box(0.6, 0.22, 0.2, gc, 0, 0.7, 2.62),
-    box(0.2, 0.2, 2.3, gc, -2.6, 0.8, 1.4),
-    box(0.2, 0.2, 2.3, gc, 2.6, 0.8, 1.4),
+  // Baby pacifier: nipple, shield, and a ring handle
+  const pacifier = group(
+    box(0.8, 0.8, 0.7, '#ffcf9f', 0, -1.3, 2.9),
+    box(2.4, 1.5, 0.2, '#74c0fc', 0, -1.35, 3.3),
+    box(1.5, 0.22, 0.22, '#339af0', 0, -0.8, 3.6),
+    box(1.5, 0.22, 0.22, '#339af0', 0, -1.9, 3.6),
+    box(0.22, 1.3, 0.22, '#339af0', -0.64, -1.35, 3.6),
+    box(0.22, 1.3, 0.22, '#339af0', 0.64, -1.35, 3.6),
   )
-  glasses.visible = false
+  pacifier.visible = false
 
-  head.add(skull, eyeL, eyeR, mouth, hairGroup, glasses)
+  head.add(skull, eyeL, eyeR, mouth, hairGroup, pacifier)
 
   // Accessories
   const bag = box(3.8, 4.2, 1.7, '#e03131', 0, 6.6, -2.0)
@@ -208,9 +217,9 @@ function buildRig(tartan) {
     kendamaBall,
   )
   const floorballStick = group(
-    box(0.35, 9.5, 0.35, '#212529', 0, -0.25, 0),
-    box(0.42, 2.5, 0.42, '#e03131', 0, 3.2, 0),
-    box(0.4, 1.2, 2.4, '#e8590c', 0, -5.2, 0.9),
+    box(0.35, 9.5, 0.35, '#3d4249', 0, -0.25, 0),
+    box(0.42, 2.5, 0.42, '#2b2f34', 0, 3.2, 0),
+    box(0.4, 1.2, 2.4, '#d2ff1a', 0, -5.2, 0.9),
   )
   floorballStick.rotation.x = -0.45
   const floorball = group(floorballStick)
@@ -263,12 +272,13 @@ function buildRig(tartan) {
     box(0.3, 0.3, 0.15, '#adb5bd', 0, 8.4, 1.3),
     box(0.3, 0.3, 0.15, '#adb5bd', 0, 7.9, 1.3),
     box(0.3, 0.3, 0.15, '#adb5bd', 0, 7.4, 1.3),
-    box(0.95, 0.95, 0.15, '#ffffff', 1.2, 7.0, 1.25),
-    box(0.5, 0.5, 0.2, '#2f9e44', 1.2, 7.0, 1.3),
+    box(0.7, 0.7, 0.15, '#ffffff', 0.85, 5.5, 1.25),
+    box(0.4, 0.4, 0.2, '#2f9e44', 0.85, 5.5, 1.3),
+    box(0.45, 3.2, 0.14, '#212529', -1.0, 7.2, 1.34),
+    box(0.45, 3.2, 0.14, '#212529', 1.0, 7.2, 1.34),
   )
-  // black tee with an orange print and backpack straps
+  // backpack straps (the striped tee itself is a texture on the torso)
   const casual = group(
-    box(2.3, 1.7, 0.12, '#e8590c', 0, 6.4, 1.22),
     box(0.5, 4.2, 0.14, '#111114', -1.4, 6.9, 1.27),
     box(0.5, 4.2, 0.14, '#111114', 1.4, 6.9, 1.27),
   )
@@ -288,7 +298,7 @@ function buildRig(tartan) {
   const rim = box(13.8, 0.7, 9.8, '#1b1b1b', 0, -1.15, 0)
   root.add(platform, rim)
 
-  return { root, body, head, torso, props, kendamaBall, legs: [legL, legR], arms: [armL, armR], skull, hairGroup, hairTop, hairBack, hairFront, hairSides: [hairSideL, hairSideR], glasses, acc, deco, platform }
+  return { root, body, head, torso, props, kendamaBall, legs: [legL, legR], arms: [armL, armR], skull, hairGroup, hairTop, hairBack, hairFront, hairSides: [hairSideL, hairSideR], pacifier, acc, deco, platform }
 }
 
 export default function Character3D({ stages, index }) {
@@ -315,6 +325,8 @@ export default function Character3D({ stages, index }) {
 
     const tartan = tartanMaterial()
     const camo = camoMaterial()
+    const stripe = stripeMaterial(1.5)
+    const stripeSleeve = stripeMaterial(1)
     const rig = buildRig(tartan)
     scene.add(rig.root)
 
@@ -333,6 +345,7 @@ export default function Character3D({ stages, index }) {
       const outfit = L.outfit ?? 'plain'
       const tartanOn = outfit === 'kinder'
       const camoOn = outfit === 'ns'
+      const stripeOn = outfit === 'casual'
 
       rig.hairBack.visible = !!L.hairBack
       rig.hairSides.forEach((m) => (m.visible = !!L.hairSides))
@@ -345,16 +358,19 @@ export default function Character3D({ stages, index }) {
       } else {
         rig.hairFront.visible = false
       }
-      rig.glasses.visible = !!L.glasses
+      rig.pacifier.visible = !!L.pacifier
 
       Object.entries(rig.acc).forEach(([k, m]) => (m.visible = L.accessories.includes(k)))
       Object.entries(rig.props).forEach(([k, g]) => (g.visible = k === L.prop))
       rig.arms[0].userData.anchor.scale.setScalar(L.propScale ?? 1)
       rig.acc.bag.material.color.set(L.extra)
+      const [bx, by, bz, bY] = L.bag ?? [1, 1, 1, 6.6]
+      rig.acc.bag.scale.set(bx, by, bz)
+      rig.acc.bag.position.y = bY
       rig.acc.beret.children.slice(0, 1).forEach((c) => c.material.color.set(L.extra))
 
       Object.entries(rig.deco).forEach(([k, g]) => (g.visible = k === outfit))
-      rig.torso.material = camoOn ? camo : rig.torso.userData.base
+      rig.torso.material = camoOn ? camo : stripeOn ? stripe : rig.torso.userData.base
       rig.legs.forEach((leg) => {
         const { upper, lower, sock, lace } = leg.userData
         upper.material = tartanOn ? tartan : camoOn ? camo : upper.userData.base
@@ -372,7 +388,7 @@ export default function Character3D({ stages, index }) {
       const sl = L.sleeveLen ?? 3.2
       rig.arms.forEach((a) => {
         const { sleeve, pipe, watch } = a.userData
-        sleeve.material = camoOn ? camo : sleeve.userData.base
+        sleeve.material = camoOn ? camo : stripeOn ? stripeSleeve : sleeve.userData.base
         sleeve.scale.y = sl / 3.2
         sleeve.position.y = -sl / 2
         pipe.position.y = -sl + 0.12
@@ -474,7 +490,7 @@ export default function Character3D({ stages, index }) {
         if (o.material) o.material.dispose()
         o.userData?.base?.dispose?.()
       })
-      ;[tartan, camo].forEach((m) => {
+      ;[tartan, camo, stripe, stripeSleeve].forEach((m) => {
         m.map?.dispose()
         m.dispose()
       })

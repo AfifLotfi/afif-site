@@ -21,7 +21,7 @@ export const HAIR = '#17120f'
 // - years / text are placeholders: replace them with the real ones.
 // - photos: list of images in /public/photos, e.g. ['./photos/baby-1.jpg'] (3 per stage)
 // - look: how the pixel character looks at this stage.
-//   outfit = baby | kinder | primary | secondary | casual | ns (adds uniform details), glasses, watch, wide, boots, fringe = [height, top y, depth], hairW = hair width, sleeve = sleeve colour, sleeveLen = 1.6 short to 3.2 long, socks, lace = shoelace colour
+//   outfit = baby | kinder | primary | secondary | casual (striped tee) | ns (adds uniform details), pacifier, bag = [width, height, depth scale, y] of the backpack, watch, wide, boots, fringe = [height, top y, depth], hairW = hair width, sleeve = sleeve colour, sleeveLen = 1.6 short to 3.2 long, socks, lace = shoelace colour
 //   scale = body size, head = head size, hair = [width, height, depth] of the top hair block,
 //   hairBack / hairSides = extra hair blocks, shorts = bare lower legs, accessories = bag, hood, beret, prop = hotwheels | kendama | floorball | multimeter | laptop | rifle
 export const stages = [
@@ -33,7 +33,7 @@ export const stages = [
     photos: ['./photos/baby-1.jpg', './photos/baby-2.jpg', './photos/baby-3.jpg'],
     look: {
       outfit: 'baby', bg: '#ffe3ec', platform: '#ffc2d4', top: '#f6f1e7', bottom: '#f6f1e7', shoe: '#ffffff', extra: '#f6f1e7',
-      scale: 0.55, head: 1.3, hair: [0.95, 0.8, 0.95], hairBack: true, hairSides: true, fringe: [0.9, 2.7, 1.0], shorts: false, accessories: ['hood'],
+      scale: 0.55, head: 1.3, hair: [0.95, 0.8, 0.95], hairBack: true, hairSides: true, fringe: [0.9, 2.7, 1.0], shorts: false, pacifier: true, accessories: ['hood'],
     },
   },
   {
@@ -65,8 +65,8 @@ export const stages = [
     text: 'Four years of secondary school, with floorball a big part of it.',
     photos: ['./photos/secondary-1.jpg'],
     look: {
-      outfit: 'secondary', bg: '#e6fcf5', platform: '#69db7c', top: '#ffffff', sleeve: '#0b5d3a', bottom: '#868e96', shoe: '#1b1b1b', lace: '#ffd43b', extra: '#212529',
-      scale: 0.92, head: 1.05, hair: [1, 0.9, 1], hairBack: true, hairSides: true, fringe: [1.3, 3.7, 1.2], glasses: true, shorts: false, sleeveLen: 1.8, prop: 'floorball', propScale: 1.1, accessories: ['bag'],
+      outfit: 'secondary', bg: '#e6fcf5', platform: '#69db7c', top: '#ffffff', sleeve: '#0b5d3a', bottom: '#868e96', shoe: '#1b1b1b', lace: '#ffd43b', extra: '#2b4c7e',
+      scale: 0.92, head: 1.05, hair: [1, 0.9, 1], hairBack: true, hairSides: true, fringe: [1.3, 3.7, 1.2], bag: [1.5, 1.35, 1.9, 6.9], shorts: false, sleeveLen: 1.8, prop: 'floorball', propScale: 1.1, accessories: ['bag'],
     },
   },
   {
@@ -76,7 +76,7 @@ export const stages = [
     text: 'Studied Computer Engineering, my first proper taste of building things and of an internship.',
     photos: ['./photos/poly-1.jpg', './photos/poly-2.jpg'],
     look: {
-      outfit: 'casual', bg: '#e0e7ff', platform: '#a5b4fc', top: '#25252b', bottom: '#343a40', shoe: '#ffffff', extra: '#1b1b1b',
+      outfit: 'casual', bg: '#e0e7ff', platform: '#a5b4fc', top: '#2f6bd6', bottom: '#343a40', shoe: '#ffffff', extra: '#1b1b1b',
       scale: 1, head: 1, hair: [1.1, 1.8, 1.1], hairW: 1.12, hairBack: true, hairSides: true, fringe: [1.7, 2.7, 1.2], shorts: false, sleeveLen: 1.8, prop: 'multimeter', accessories: ['bag'],
     },
   },
