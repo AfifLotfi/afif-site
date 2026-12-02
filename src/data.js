@@ -49,7 +49,7 @@ export const stages = [
     id: 'primary',
     title: 'Anchor Green Primary School',
     years: '2011 to 2016',
-    text: 'Six years of primary school. Floorball started here in Primary 3, and the kendama phase was very real.',
+    text: 'Six years of primary school. Floorball started here in Primary 3.',
     photos: [],
     look: {
       outfit: 'primary', bg: '#e3fafc', platform: '#8ce99a', top: '#a9c9ee', bottom: '#4a5a6e', shoe: '#1b1b1b', extra: '#e03131',
@@ -71,7 +71,7 @@ export const stages = [
     id: 'poly',
     title: 'Temasek Polytechnic',
     years: '2021 to 2023',
-    text: 'Studied Computer Engineering, my first proper taste of building things. Floorball wrapped up in year 1.',
+    text: 'Studied Computer Engineering, my first proper taste of building things and of an internship.',
     photos: ['./photos/poly-1.jpg', './photos/poly-2.jpg'],
     look: {
       outfit: 'casual', bg: '#e0e7ff', platform: '#a5b4fc', top: '#25252b', bottom: '#343a40', shoe: '#ffffff', extra: '#1b1b1b',
@@ -91,9 +91,9 @@ export const stages = [
   },
   {
     id: 'uni',
-    title: 'SIT x University of Glasgow',
+    title: "Singapore Institute of Technology",
     years: '2025 to 2028 (current)',
-    text: 'Computing Science at SIT in a joint programme with the University of Glasgow, plus serving as PRO of SITTA.',
+    text: 'Computing Science in a joint degree programme with the University of Glasgow. Picked up silat and served in SITTA.',
     photos: ['./photos/uni-1.jpg', './photos/uni-2.jpg'],
     look: {
       outfit: 'plain', bg: '#ffe8cc', platform: '#ffa94d', top: '#25252b', bottom: '#1f1f24', shoe: '#f1f3f5', extra: '#adb5bd',
