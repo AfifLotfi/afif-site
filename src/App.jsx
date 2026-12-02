@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { profile, stages, featuredProject, sideProjects, schoolWork, notes, links } from './data'
+import { profile, stages, featuredProject, sideProjects, schoolWork, community, notes, links } from './data'
 import Character3D from './Character3D'
 import Arcade from './Arcade'
 import MoonSplit from './MoonSplit'
@@ -73,6 +73,7 @@ function Hero() {
       <p className="hint">Scroll down to watch me grow up ↓</p>
       <nav className="chips">
         <a href="#story">my story</a>
+        <a href="#community">community</a>
         <a href="#arcade">arcade</a>
         <a href="#projects">projects</a>
         <a href="#notes">notes</a>
@@ -133,11 +134,54 @@ function Story() {
                 <span className="years">{s.years}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
+                {s.extras && (
+                  <ul className="extras">
+                    {s.extras.map((x) => (
+                      <li key={x.text}>
+                        <b>{x.tag}</b> {x.text}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <Photo stage={s} />
               </div>
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  )
+}
+
+function Community() {
+  return (
+    <section id="community">
+      <h2>Community</h2>
+      <div className="grid">
+        {community.map((c, idx) => (
+          <article className="card community" key={c.id} style={{ '--c': c.color, '--r': `${idx % 2 ? 1 : -1}deg` }}>
+            <h3>{c.title}</h3>
+            <p className="where">{c.where}</p>
+            <p>{c.blurb}</p>
+            <ol className="roles">
+              {c.roles.map((r) => (
+                <li key={r.what}>
+                  <b>{r.when}</b> {r.what}
+                </li>
+              ))}
+            </ol>
+            {c.extra && <p>{c.extra}</p>}
+            {c.photos.length > 0 && (
+              <div className="polaroids">
+                {c.photos.map((src, i) => (
+                  <figure className="polaroid" key={src} style={{ '--r': `${i % 2 ? 2 : -2}deg` }}>
+                    <img src={src} alt={`${c.title}, photo ${i + 1}`} loading="lazy" />
+                  </figure>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
       </div>
     </section>
   )
@@ -306,6 +350,7 @@ export default function App() {
       <main className="wide">
         <Hero />
         <Story />
+        <Community />
         <Arcade />
         <Projects />
         <Notes />

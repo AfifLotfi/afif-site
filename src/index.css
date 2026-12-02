@@ -312,3 +312,12 @@ main.wide { max-width: 1040px; }
 .school li { font-size: 0.9rem; line-height: 1.35; }
 .school li span { opacity: 0.8; }
 .school li em { display: inline-block; opacity: 0.6; font-size: 0.8rem; margin-left: 0.2rem; }
+
+/* timeline extras and community */
+.extras { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.88rem; line-height: 1.35; opacity: 0.85; }
+.extras b { display: inline-block; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 0.5rem; margin-right: 0.3rem; font-size: 0.75rem; }
+.community { background: var(--c); color: #1b1b1b; transform: rotate(var(--r)); }
+.community h3 { margin: 0 0 0.2rem; font-size: 1.35rem; }
+.community .where { margin: 0 0 0.6rem; font-weight: 700; opacity: 0.8; }
+.roles { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; gap: 0.4rem; }
+.roles b { display: inline-block; background: #fff; border: 2px solid #1b1b1b; border-radius: 6px; padding: 0 0.4rem; margin-right: 0.3rem; font-family: ui-monospace, monospace; font-size: 0.85rem; }

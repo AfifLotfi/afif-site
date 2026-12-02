@@ -63,6 +63,9 @@ const stageList = [
     title: 'Greendale Secondary School',
     years: '2017 to 2020',
     text: 'Four years of secondary school, with floorball a big part of it.',
+    extras: [
+      { tag: "Award", text: "Edusave Good Progress Award, 2019" },
+    ],
     photos: ['./photos/secondary-1.jpg', './photos/secondary-2.jpg', './photos/secondary-3.jpg'],
     look: {
       outfit: 'secondary', bg: '#e6fcf5', platform: '#69db7c', top: '#ffffff', sleeve: '#0b5d3a', bottom: '#868e96', shoe: '#1b1b1b', lace: '#ffd43b', extra: '#2b4c7e',
@@ -74,6 +77,11 @@ const stageList = [
     title: 'Temasek Polytechnic',
     years: '2021 to 2023',
     text: 'Studied Computer Engineering, my first proper taste of building things and of an internship.',
+    extras: [
+      { tag: "Before poly", text: "Part-time at SATS, helping with Jetstar Asia and Qantas airport operations (Jan to Apr 2020)." },
+      { tag: "Internship", text: "IT intern at GovTech, Apr 2022 to May 2023. Worked on a Ministry of Manpower tech refresh, making UX designs and mock-ups in Figma." },
+      { tag: "Awards", text: "Temasek Polytechnic Engineering Scholarship (2021), Director's List (AY2020/21) and Anugerah Mendaki (2023)." },
+    ],
     photos: ['./photos/poly-1.jpg', './photos/poly-2.jpg', './photos/poly-3.jpg'],
     look: {
       outfit: 'casual', bg: '#e0e7ff', platform: '#a5b4fc', top: '#2f6bd6', bottom: '#343a40', shoe: '#ffffff', extra: '#1b1b1b',
@@ -85,6 +93,9 @@ const stageList = [
     title: 'National Service',
     years: '2023 to 2025',
     text: 'Two years of National Service, and a whole new kind of discipline.',
+    extras: [
+      { tag: "Service", text: "Infantry trooper in 5 SIR. Private to Lance Corporal to Corporal, and appointed Section 3IC." },
+    ],
     photos: ['./photos/ns-1.jpg', './photos/ns-2.jpg', './photos/ns-3.jpg'],
     look: {
       outfit: 'ns', bg: '#e3f0d3', platform: '#8fbf5a', top: '#5b6b3b', bottom: '#5b6b3b', shoe: '#1b1b1b', extra: '#6e7d4f',
@@ -96,6 +107,9 @@ const stageList = [
     title: "Singapore Institute of Technology",
     years: '2025 to 2028 (current)',
     text: 'Computing Science in a joint degree programme with the University of Glasgow. Picked up silat and served in SITTA.',
+    extras: [
+      { tag: "Award", text: "SIT Scholarship, 2025" },
+    ],
     photos: ['./photos/uni-1.jpg', './photos/uni-2.jpg', './photos/uni-3.jpg'],
     look: {
       outfit: 'plain', bg: '#ffe8cc', platform: '#ffa94d', top: '#25252b', bottom: '#1f1f24', shoe: '#f1f3f5', extra: '#adb5bd',
@@ -203,4 +217,35 @@ export const links = [
   { label: 'Spotify', handle: 'what I am listening to', href: 'https://open.spotify.com/user/t8dz00baqpzd9fe7iyz125rlf', emoji: '🎼' },
   { label: 'Email', handle: 'afif.jarhom@gmail.com', href: 'mailto:afif.jarhom@gmail.com', emoji: '✉️' },
   { label: 'Linktree', handle: 'linktr.ee/itsafif', href: 'https://linktr.ee/itsafif', emoji: '🌳' },
+]
+
+// Community and leadership. Photos go in the photos array of each entry (public/photos/...).
+export const community = [
+  {
+    id: 'fitwah',
+    title: 'Fitwah Al-Mawaddah',
+    where: "Youth wing of Al-Mawaddah Mosque, 2021 to now",
+    blurb: 'Part of the EXCO since 2021, planning events for youths such as classes, camps and community engagement. I started on the ground and ended up leading it.',
+    roles: [
+      { when: '2021', what: 'Member of Operations' },
+      { when: '2022', what: 'Head of Programs' },
+      { when: '2023 to 2025', what: 'President' },
+      { when: '2026 to now', what: 'Advisor' },
+    ],
+    extra: 'Also a community volunteer at Al-Mawaddah Mosque since 2021, helping around the mosque and at events.',
+    color: '#b2f2bb',
+    photos: [],
+  },
+  {
+    id: 'sitta',
+    title: 'SITTA Society',
+    where: 'Singapore Institute of Technology, 2025 to now',
+    blurb: 'On the EXCO at SIT, first looking after members as Welfare Officer and now running the Public Relations side.',
+    roles: [
+      { when: 'Sep 2025 to Aug 2026', what: 'Welfare Officer' },
+      { when: 'Sep 2026 to now', what: 'Public Relations Officer' },
+    ],
+    color: '#ffc9de',
+    photos: [],
+  },
 ]
