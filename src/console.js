@@ -6,7 +6,7 @@ export function consoleEgg() {
   if (typeof console === 'undefined') return
   console.log('%c' + ART, 'font-family: monospace; color: #ff8fab; line-height: 1.1;')
   console.log(
-    '%cpsst, there are a few more secrets hiding on this page. try poking the little guy, flipping a photo, or typing my name.',
+    '%cpsst, there are a few more secrets hiding on this page. try poking the little guy, flipping a photo, clicking my name when it turns purple, or saying meow.',
     'font-family: monospace; color: #ffd23f; font-size: 12px;',
   )
 }

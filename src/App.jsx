@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { profile, stages, featuredProject, sideProjects, schoolWork, community, notes, links } from './data'
 import Character3D from './Character3D'
 import Arcade from './Arcade'
+import OffClock from './OffClock'
+import Eggs, { FooterCritters } from './Eggs'
 import MoonSplit from './MoonSplit'
 
 function useTypewriter(words, speed = 70, pause = 1400) {
@@ -72,10 +74,11 @@ function Hero() {
       </p>
       <p className="hint">Scroll down to watch me grow up ↓</p>
       <nav className="chips">
-        <a href="#story">my story</a>
+        <a href="#story">timeline</a>
+        <a href="#projects">projects</a>
         <a href="#community">community</a>
         <a href="#arcade">arcade</a>
-        <a href="#projects">projects</a>
+        <a href="#offclock">off the clock</a>
         <a href="#notes">notes</a>
         <a href="#links">say hi</a>
       </nav>
@@ -149,7 +152,7 @@ function Story() {
 
   return (
     <section id="story" className="story">
-      <h2>My story so far</h2>
+      <h2>Timeline</h2>
       <div className="life">
         <Character3D stages={stages} index={active} />
         <ol className="timeline">
@@ -385,10 +388,11 @@ function Links() {
 const YEAR = new Date().getFullYear()
 
 const NAV_SECTIONS = [
-  ['story', 'my story'],
+  ['story', 'timeline'],
+  ['projects', 'projects'],
   ['community', 'community'],
   ['arcade', 'arcade'],
-  ['projects', 'projects'],
+  ['offclock', 'off the clock'],
   ['notes', 'notes'],
   ['links', 'say hi'],
 ]
@@ -470,13 +474,18 @@ export default function App() {
       <main className="wide">
         <Hero />
         <Story />
+        <Projects />
         <Community />
         <Arcade />
-        <Projects />
+        <OffClock />
         <Notes />
         <Links />
       </main>
-      <footer>Made by &apos;Afif, mostly for fun. {YEAR}</footer>
+      <footer>
+        <FooterCritters />
+        Made by &apos;Afif, mostly for fun. {YEAR}
+      </footer>
+      <Eggs />
     </>
   )
 }

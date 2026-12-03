@@ -257,3 +257,44 @@ export const community = [
     photos: ['./photos/sitta-1.jpg', './photos/sitta-2.jpg', './photos/sitta-3.jpg', './photos/sitta-4.jpg'].map((p) => `${p}?v=${PHOTO_VERSION}`),
   },
 ]
+
+// Kit room: shirts, drawn in pixel style with colours and names only (no crests or sponsors).
+export const kits = [
+  {
+    id: 'city-home',
+    name: 'Sky Blue Home',
+    tag: 'football',
+    blurb: 'The only colour that matters. Number 7, same as the keepy-uppy game.',
+    body: '#6cabdd',
+    trim: '#ffffff',
+    print: { name: '', num: '7' },
+  },
+  {
+    id: 'luka-77',
+    name: 'Doncic 77',
+    tag: 'basketball',
+    blurb: 'Stepback threes and tricks on tricks. Favourite player, so obviously.',
+    body: '#1f2a5c',
+    trim: '#c0c7d6',
+    print: { name: 'LUKA', num: '77' },
+  },
+  {
+    id: 'custom',
+    name: 'Your name here',
+    tag: 'custom',
+    blurb: 'Print any name and number you like. Free, since nothing in this shop costs anything.',
+    body: '#ffd23f',
+    trim: '#1b1b1b',
+    print: { name: 'YOU', num: '10' },
+    custom: true,
+  },
+]
+
+// Music card. Fill in picks for a hand-picked "on repeat" list, or add a Last.fm user and
+// public API key to show what is actually playing. With neither, it links to Spotify.
+export const music = {
+  lastfmUser: '',
+  lastfmKey: '',
+  picks: [], // { title, artist, url }
+  spotify: 'https://open.spotify.com/user/t8dz00baqpzd9fe7iyz125rlf',
+}
