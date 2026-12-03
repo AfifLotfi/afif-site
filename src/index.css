@@ -321,3 +321,8 @@ main.wide { max-width: 1040px; }
 .community .where { margin: 0 0 0.6rem; font-weight: 700; opacity: 0.8; }
 .roles { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; gap: 0.4rem; }
 .roles b { display: inline-block; background: #fff; border: 2px solid #1b1b1b; border-radius: 6px; padding: 0 0.4rem; margin-right: 0.3rem; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+
+/* community photo wall: two per row so four photos sit in a tidy 2x2 */
+.community .polaroids { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+.community .polaroid { max-width: none; }
+#community .grid { align-items: start; }

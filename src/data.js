@@ -237,7 +237,7 @@ export const community = [
     ],
     extra: 'Also a community volunteer at Al-Mawaddah Mosque since 2021, helping around the mosque and at events.',
     color: '#b2f2bb',
-    photos: [],
+    photos: ['./photos/fitwah-1.jpg', './photos/fitwah-2.jpg', './photos/fitwah-3.jpg', './photos/fitwah-4.jpg'],
   },
   {
     id: 'sitta',
