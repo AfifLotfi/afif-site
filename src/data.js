@@ -123,7 +123,7 @@ const stageList = [
 
 // Photos get a version tag so browsers fetch a replaced photo instead of showing a cached old one.
 // Bump PHOTO_VERSION whenever a photo is swapped for a new image with the same file name.
-const PHOTO_VERSION = 3
+const PHOTO_VERSION = 4
 export const stages = stageList.map((s) => ({ ...s, photos: s.photos.map((p) => `${p}?v=${PHOTO_VERSION}`) }))
 
 // The lead project. The team is credited by name in the photo caption, with their consent via Afif.
@@ -237,7 +237,7 @@ export const community = [
     ],
     extra: 'Also a community volunteer at Al-Mawaddah Mosque since 2021, helping around the mosque and at events.',
     color: '#b2f2bb',
-    photos: ['./photos/fitwah-1.jpg', './photos/fitwah-2.jpg', './photos/fitwah-3.jpg', './photos/fitwah-4.jpg'],
+    photos: ['./photos/fitwah-1.jpg', './photos/fitwah-2.jpg', './photos/fitwah-3.jpg', './photos/fitwah-4.jpg'].map((p) => `${p}?v=${PHOTO_VERSION}`),
   },
   {
     id: 'sitta',
@@ -249,6 +249,6 @@ export const community = [
       { when: 'Sep 2026 to now', what: 'Public Relations Officer' },
     ],
     color: '#ffc9de',
-    photos: [],
+    photos: ['./photos/sitta-1.jpg', './photos/sitta-2.jpg', './photos/sitta-3.jpg', './photos/sitta-4.jpg'].map((p) => `${p}?v=${PHOTO_VERSION}`),
   },
 ]
