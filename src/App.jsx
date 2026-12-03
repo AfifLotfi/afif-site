@@ -5,6 +5,7 @@ import Arcade from './Arcade'
 import KitShop from './KitShop'
 import Links from './Links'
 import PageHead from './Music'
+import PlacesMap from './PlacesMap'
 import Eggs from './Eggs'
 import Pets from './Pets'
 import MoonSplit from './MoonSplit'
@@ -428,6 +429,7 @@ function Professional() {
     <>
       <Hero />
       <Story />
+      <PlacesMap />
       <Community />
       <Projects />
     </>

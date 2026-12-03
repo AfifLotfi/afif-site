@@ -121,6 +121,19 @@ const stageList = [
   },
 ]
 
+// Places on the Singapore map (Home). Coordinates are from Google Maps, building level. Schools and venues only, never a home.
+// stage = the timeline entry it opens (see stageList ids), or 'community' for the mosque.
+export const places = [
+  { id: 'iman', stage: 'kindergarten', name: 'IMAN Childcare & Kindergarten', kind: 'Kindergarten', years: '2008 to 2010', note: 'My first taste of school.', lat: 1.3450101733050472, lng: 103.94500215746353 },
+  { id: 'anchor', stage: 'primary', name: 'Anchor Green Primary School', kind: 'Primary school', years: '2011 to 2016', note: 'Where floorball started, in Primary 3.', lat: 1.391068086418166, lng: 103.88706385164546 },
+  { id: 'greendale', stage: 'secondary', name: 'Greendale Secondary School', kind: 'Secondary school', years: '2017 to 2020', note: 'Four years, with floorball a big part of it.', lat: 1.3975, lng: 103.91111 },
+  { id: 'tp', stage: 'poly', name: 'Temasek Polytechnic', kind: 'Polytechnic', years: '2021 to 2023', note: 'Computer Engineering, and my first proper taste of building things.', lat: 1.34543833155422, lng: 103.9339648093182 },
+  { id: 'mosque', stage: 'community', name: 'Al-Mawaddah Mosque', kind: 'Fitwah Al-Mawaddah', years: '2021 to now', note: 'Youth wing of the mosque, from the ground up to President.', lat: 1.3838765155828356, lng: 103.89052322651845 },
+  { id: 'tekong', stage: 'ns', name: 'Pulau Tekong', kind: 'National Service', years: '2023 to 2025', note: 'Two years of National Service, and a whole new kind of discipline.', lat: 1.408435457178435, lng: 104.02951989244144 },
+  { id: 'kranji', stage: 'ns', name: 'Kranji Camp III', kind: 'National Service', years: '2023 to 2025', note: 'The other half of National Service.', lat: 1.4034695415146792, lng: 103.74254723629956 },
+  { id: 'sit', stage: 'uni', name: 'Singapore Institute of Technology', kind: 'University', years: '2025 to 2028', note: 'Computing Science with Glasgow. Silat and SITTA happen here too.', lat: 1.414402061066513, lng: 103.91233018233658 },
+]
+
 // Photos get a version tag so browsers fetch a replaced photo instead of showing a cached old one.
 // Bump PHOTO_VERSION whenever a photo is swapped for a new image with the same file name.
 const PHOTO_VERSION = 6
