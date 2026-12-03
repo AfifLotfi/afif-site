@@ -528,8 +528,8 @@ main.wide { padding-top: calc(var(--nav-h, 56px) + 1.5rem); }
 
 /* links page */
 .tapes { position: relative; height: 7.5rem; margin: 0.6rem -1.25rem 1.6rem; overflow: hidden; }
-.tape { position: absolute; left: -5%; right: -5%; top: 1.6rem; overflow: hidden; border-block: 3px solid var(--ink); background: var(--paper); transform: rotate(-3deg); box-shadow: 0 4px 0 var(--ink); }
-.tape.back { top: 3.2rem; transform: rotate(2.5deg); }
+.tape { position: absolute; left: -5%; right: -5%; top: 1.6rem; overflow: hidden; border-block: 3px solid var(--ink); background: var(--accent); transform: rotate(-3deg); box-shadow: 0 4px 0 var(--ink); }
+.tape.back { background: #a5d8ff; top: 3.2rem; transform: rotate(2.5deg); }
 .tape-run { display: flex; width: max-content; animation: marquee 30s linear infinite; }
 .tape.back .tape-run { animation-direction: reverse; animation-duration: 36s; }
 .tapes:hover .tape-run { animation-play-state: paused; }
@@ -538,10 +538,10 @@ main.wide { padding-top: calc(var(--nav-h, 56px) + 1.5rem); }
 .tape-set i { font-style: normal; opacity: 0.8; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .link-wall { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.4rem; }
-.link-tile { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: #1b1b1b; background: var(--tint); border: 3px solid var(--ink); border-radius: 16px; padding: 1.1rem 1.2rem; box-shadow: 6px 6px 0 var(--ink); transform: rotate(var(--r)); transition: transform 0.15s, box-shadow 0.15s; animation: tileIn 0.35s ease-out backwards; animation-delay: var(--d); }
-.link-tile:hover { transform: translate(-3px, -3px) rotate(0deg) scale(1.03); box-shadow: 9px 9px 0 var(--ink); }
+.link-tile { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 1.1rem 1.2rem; box-shadow: 6px 6px 0 var(--ink); transform: rotate(var(--r)); transition: transform 0.15s, box-shadow 0.15s; animation: tileIn 0.35s ease-out backwards; animation-delay: var(--d); }
+.link-tile:hover { background: var(--tint); color: #1b1b1b; transform: translate(-3px, -3px) rotate(0deg) scale(1.03); box-shadow: 9px 9px 0 var(--ink); }
 .link-tile:hover .link-ico { transform: rotate(-12deg) scale(1.1); }
-.link-ico { flex: none; width: 58px; height: 58px; display: grid; place-items: center; background: #fff; border: 3px solid #1b1b1b; border-radius: 14px; transition: transform 0.2s; }
+.link-ico { flex: none; width: 58px; height: 58px; display: grid; place-items: center; background: var(--tint); color: #1b1b1b; border: 3px solid #1b1b1b; border-radius: 14px; transition: transform 0.2s; }
 .link-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .link-text strong { font-size: 1.25rem; }
 .link-text small { opacity: 0.75; overflow: hidden; text-overflow: ellipsis; }

@@ -76,8 +76,7 @@ function Icon({ name }) {
   )
 }
 
-// Two crossing strips of tape, each word on a different colour. They slide in opposite directions.
-const TAPE_COLOURS = ['#ffd23f', '#ff8fab', '#8ce99a', '#74c0fc', '#d0bfff']
+// Two crossing strips of tape, one yellow and one soft blue. They slide in opposite directions.
 
 function Tape({ words, back }) {
   const row = Array.from({ length: 12 }, (_, i) => words[i % words.length])
@@ -87,7 +86,7 @@ function Tape({ words, back }) {
         {[0, 1].map((k) => (
           <span key={k} className="tape-set">
             {row.map((w, i) => (
-              <b key={i} style={{ background: TAPE_COLOURS[(i + (back ? 2 : 0)) % TAPE_COLOURS.length] }}>
+              <b key={i}>
                 {w} <i>✦</i>
               </b>
             ))}
