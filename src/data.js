@@ -52,7 +52,10 @@ const stageList = [
     title: 'Anchor Green Primary School',
     years: '2011 to 2016',
     text: 'Six years of primary school. Floorball started here in Primary 3.',
-    photos: [],
+    extras: [
+      { tag: "Award", text: "Edusave Award for Achievement, Good Leadership and Service (EAGLES), 2015" },
+    ],
+    photos: ['./photos/primary-1.jpg', './photos/primary-2.jpg', './photos/primary-3.jpg'],
     look: {
       outfit: 'primary', bg: '#e3fafc', platform: '#8ce99a', top: '#a9c9ee', bottom: '#4a5a6e', shoe: '#1b1b1b', extra: '#e03131',
       scale: 0.76, head: 1.15, hair: [1, 0.6, 1], hairBack: true, hairSides: true, fringe: [0.7, 2.7, 1.0], shorts: true, socks: true, sleeveLen: 1.6, prop: 'kendama', propScale: 1.6, accessories: ['bag'],
