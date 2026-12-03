@@ -486,27 +486,29 @@ export const customInks = [
 ]
 
 // The music chip at the top of each page (except Home) opens a Spotify player with that page's playlists.
-// Each playlist is { name, id } where id is the bit after open.spotify.com/playlist/ in the share link.
-// Visitors who are not signed in to Spotify get 30 second previews, which then move on to the next track.
+// Each entry is { name, uri } using the Spotify URI (spotify:playlist:ID or spotify:track:ID, the ID is the bit
+// after open.spotify.com/playlist/ in a share link). Visitors who are not signed in to Spotify get 30 second previews.
+const pl = (id) => `spotify:playlist:${id}`
 export const music = {
   spotify: 'https://open.spotify.com/user/t8dz00baqpzd9fe7iyz125rlf',
   playlists: {
     arcade: [
-      { name: '1980s Retrogamer', id: '2oDqLRHlBAJ1QhR33HFZug' },
-      { name: 'Retro game tunes', id: '6Xm1bdPu56EErvBSDvYUly' },
+      { name: '1980s Retrogamer', uri: pl('2oDqLRHlBAJ1QhR33HFZug') },
+      { name: 'Retro game tunes', uri: pl('6Xm1bdPu56EErvBSDvYUly') },
     ],
     kits: [
-      { name: 'EA SPORTS FC 27', id: '37i9dQZF1DX4vgOVqe6BJn' },
-      { name: 'FIFA / FC classics', id: '37i9dQZF1DWTMWIpgAlsRJ' },
-      { name: 'NBA 2K26', id: '2X7EFe9u9O2V4dEdXTGvSe' },
+      { name: 'EA SPORTS FC 27', uri: pl('37i9dQZF1DX4vgOVqe6BJn') },
+      { name: 'EA SPORTS FC Ultimate Mix', uri: pl('37i9dQZF1DWTMWIpgAlsRJ') },
+      { name: 'NBA 2K26', uri: pl('2X7EFe9u9O2V4dEdXTGvSe') },
+      { name: 'Blue Moon (City anthem)', uri: 'spotify:track:42ojLX3UYsp4XhaX0sx29E', cityTrack: true },
     ],
     notes: [
-      { name: 'lofi beats', id: '37i9dQZF1DWWQRwui0ExPn' },
-      { name: 'chill lofi study', id: '37i9dQZF1DX8Uebhn9wzrS' },
+      { name: 'lofi beats', uri: pl('37i9dQZF1DWWQRwui0ExPn') },
+      { name: 'chill lofi study', uri: pl('37i9dQZF1DX8Uebhn9wzrS') },
     ],
     links: [
-      { name: 'Elevator music', id: '0NUtHPgeWm833NU14csQZi' },
-      { name: 'Easy listening and lounge', id: '7j11Ci9gxeSMEWJzVs6Hjh' },
+      { name: 'Elevator music', uri: pl('0NUtHPgeWm833NU14csQZi') },
+      { name: 'Easy listening and lounge', uri: pl('7j11Ci9gxeSMEWJzVs6Hjh') },
     ],
   },
 }
