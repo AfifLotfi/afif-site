@@ -28,7 +28,7 @@ const REACTS = {
   primary: { dur: 1.6, say: 'catch!' },
   secondary: { dur: 1.6, say: 'shoot!' },
   poly: { dur: 1.6, say: 'testing...' },
-  ns: { dur: 3.0, say: 'pew pew pew!' },
+  ns: { dur: 3.0, say: 'contacted!' },
   uni: { dur: 1.9, say: 'compiling...' },
 }
 
