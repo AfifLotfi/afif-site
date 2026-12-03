@@ -83,14 +83,46 @@ function Hero() {
   )
 }
 
+// Easter egg: tap a polaroid and it flips over to show a handwritten back.
+function Polaroid({ src, alt, r, back }) {
+  const [flipped, setFlipped] = useState(false)
+  const flip = () => setFlipped((f) => !f)
+  return (
+    <figure
+      className={`polaroid ${flipped ? 'is-flipped' : ''}`}
+      style={{ '--r': r }}
+      role="button"
+      tabIndex={0}
+      aria-pressed={flipped}
+      onClick={flip}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), flip())}
+    >
+      <div className="flip-inner">
+        <div className="face front">
+          <img src={src} alt={alt} loading="lazy" />
+        </div>
+        <div className="face back" aria-hidden={!flipped}>
+          <span className="hand big">{back.title}</span>
+          {back.line && <span className="hand">{back.line}</span>}
+          {back.note && <span className="hand tiny">{back.note}</span>}
+        </div>
+      </div>
+    </figure>
+  )
+}
+
 function Photo({ stage }) {
   if (stage.photos?.length) {
     return (
       <div className="polaroids">
         {stage.photos.map((src, i) => (
-          <figure className="polaroid" key={src} style={{ '--r': `${i % 2 ? 2 : -2}deg` }}>
-            <img src={src} alt={`${stage.title}, photo ${i + 1}`} loading="lazy" />
-          </figure>
+          <Polaroid
+            key={src}
+            src={src}
+            alt={`${stage.title}, photo ${i + 1}`}
+            r={`${i % 2 ? 2 : -2}deg`}
+            back={{ title: stage.title, line: stage.years, note: `${i + 1} of ${stage.photos.length}` }}
+          />
         ))}
       </div>
     )
@@ -174,9 +206,13 @@ function Community() {
             {c.photos.length > 0 && (
               <div className="polaroids">
                 {c.photos.map((src, i) => (
-                  <figure className="polaroid" key={src} style={{ '--r': `${i % 2 ? 2 : -2}deg` }}>
-                    <img src={src} alt={`${c.title}, photo ${i + 1}`} loading="lazy" />
-                  </figure>
+                  <Polaroid
+                    key={src}
+                    src={src}
+                    alt={`${c.title}, photo ${i + 1}`}
+                    r={`${i % 2 ? 2 : -2}deg`}
+                    back={{ title: c.title, line: c.years, note: `${i + 1} of ${c.photos.length}` }}
+                  />
                 ))}
               </div>
             )}
@@ -225,9 +261,13 @@ function Featured() {
         </div>
         <div className="polaroids feat-polaroids">
           {f.photos.map((ph, i) => (
-            <figure className="polaroid" key={ph.src} style={{ '--r': `${i % 2 ? 2 : -2}deg` }}>
-              <img src={ph.src} alt={ph.alt} loading="lazy" />
-            </figure>
+            <Polaroid
+              key={ph.src}
+              src={ph.src}
+              alt={ph.alt}
+              r={`${i % 2 ? 2 : -2}deg`}
+              back={{ title: 'ARTSIC 2023', line: 'Merit Award, Design Category', note: f.title }}
+            />
           ))}
         </div>
       </div>

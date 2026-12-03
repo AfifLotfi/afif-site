@@ -21,6 +21,17 @@ const POSES = {
   multimeter: [[-1.0, 0, 0.15], null],
 }
 
+// Easter egg: tap the pixel Afif and he reacts to the stage he is in.
+const REACTS = {
+  baby: { dur: 1.6, say: 'mmm...' },
+  kindergarten: { dur: 1.7, say: 'vroom vroom!' },
+  primary: { dur: 1.6, say: 'catch!' },
+  secondary: { dur: 1.6, say: 'shoot!' },
+  poly: { dur: 1.6, say: 'beep beep' },
+  ns: { dur: 1.9, say: 'sir, yes sir!' },
+  uni: { dur: 1.9, say: 'compiling...' },
+}
+
 const PIX = 4 // screen pixels per rendered pixel (bigger = chunkier)
 
 const mat = (c) => new THREE.MeshLambertMaterial({ color: c })
@@ -333,13 +344,29 @@ function buildRig(tartan, facePaintMaterial) {
   const rim = box(13.8, 0.7, 9.8, '#1b1b1b', 0, -1.15, 0)
   root.add(platform, rim)
 
-  return { root, body, head, torso, props, kendamaBall, legs: [legL, legR], arms: [armL, armR], skull, hairGroup, hairTop, hairBack, hairFront, hairSides: [hairSideL, hairSideR], pacifier, facepaint, acc, deco, platform }
+  // Floorball that flies off during the secondary-school reaction
+  const shotBall = box(0.9, 0.9, 0.9, '#f8f9fa', 0, 0.6, 5)
+  shotBall.visible = false
+  root.add(shotBall)
+
+  return { root, body, head, torso, props, kendamaBall, shotBall, legs: [legL, legR], arms: [armL, armR], skull, hairGroup, hairTop, hairBack, hairFront, hairSides: [hairSideL, hairSideR], pacifier, facepaint, acc, deco, platform }
 }
 
 export default function Character3D({ stages, index }) {
   const canvasRef = useRef(null)
   const apiRef = useRef(null)
   const [failed] = useState(() => !webglOk())
+  const [bubble, setBubble] = useState(null)
+  const bubbleTimer = useRef(0)
+
+  const poke = () => {
+    const say = apiRef.current?.react()
+    if (!say) return
+    setBubble({ say, key: Date.now() })
+    clearTimeout(bubbleTimer.current)
+    bubbleTimer.current = setTimeout(() => setBubble(null), 1900)
+  }
+  useEffect(() => () => clearTimeout(bubbleTimer.current), [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -376,6 +403,9 @@ export default function Character3D({ stages, index }) {
     }
     let tgt = L0
     let pop = 0
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    let curId = stages[0].id
+    let react = null
 
     const applyFlags = (L) => {
       const outfit = L.outfit ?? 'plain'
@@ -439,10 +469,27 @@ export default function Character3D({ stages, index }) {
       const L = stages[i].look
       if (L === tgt) return
       tgt = L
+      curId = stages[i].id
+      endReact()
       applyFlags(L)
       pop = 1
     }
-    apiRef.current = { setStage }
+    const endReact = () => {
+      if (!react) return
+      react = null
+      rig.pacifier.scale.setScalar(1)
+      rig.body.rotation.y = 0
+      rig.head.rotation.set(0, 0, 0)
+      rig.shotBall.visible = false
+      rig.props.rifle.visible = tgt.prop === 'rifle'
+    }
+    const startReact = () => {
+      const r = REACTS[curId]
+      if (!r || react) return null
+      if (!reduce) react = { id: curId, age: 0, dur: r.dur }
+      return r.say
+    }
+    apiRef.current = { setStage, react: startReact }
 
     const resize = () => {
       const w = canvas.clientWidth || 300
@@ -457,7 +504,6 @@ export default function Character3D({ stages, index }) {
 
     const clock = new THREE.Clock()
     let raf
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     const tmp = new THREE.Color()
     const tick = () => {
       raf = requestAnimationFrame(tick)
@@ -502,9 +548,53 @@ export default function Character3D({ stages, index }) {
         if (p) arm.rotation.set(p[0], p[1], p[2])
         else arm.rotation.set(i === 0 ? -swing : swing, 0, 0)
       })
+      if (react) {
+        react.age += dt
+        const a = react.age
+        const d = react.dur
+        const e = Math.max(0, Math.min(1, a / 0.18, (d - a) / 0.22))
+        const aim = (arm, x, y, z) => arm.rotation.set(arm.rotation.x + (x - arm.rotation.x) * e, y, arm.rotation.z + (z - arm.rotation.z) * e)
+        const [armL, armR] = rig.arms
+        if (react.id === 'baby') {
+          rig.pacifier.scale.setScalar(1 + 0.35 * Math.abs(Math.sin(a * 16)) * e)
+          rig.head.scale.y *= 1 - 0.07 * Math.sin(a * 16) * e
+          aim(armL, -0.4, 0, 0.6 + Math.sin(a * 14) * 0.3)
+          aim(armR, -0.4, 0, -(0.6 + Math.sin(a * 14 + 1) * 0.3))
+        } else if (react.id === 'kindergarten') {
+          aim(armL, -1.3 + Math.sin(a * 12) * 0.9, 0, 0.1 + Math.cos(a * 12) * 0.6)
+        } else if (react.id === 'primary') {
+          aim(armL, -1.3 + Math.sin(a * 9) * 0.5, 0, 0.1)
+        } else if (react.id === 'secondary') {
+          // wind up, snap through, follow through, and the ball flies off
+          const w = Math.min(1, a / 0.5)
+          const s = Math.max(0, Math.min(1, (a - 0.5) / 0.2))
+          const f = Math.max(0, (a - 0.7) / (d - 0.7))
+          const twist = a < 0.5 ? -0.9 * w : a < 0.7 ? -0.9 + 1.9 * s : 1 - f
+          const swingX = a < 0.5 ? -0.5 + 0.8 * w : a < 0.7 ? 0.3 - 1.5 * s : -1.2 + 0.7 * f
+          rig.body.rotation.y = twist * e
+          aim(armL, swingX, 0, 0.2)
+          const t2 = a - 0.62
+          rig.shotBall.visible = t2 > 0 && t2 < 0.95
+          if (rig.shotBall.visible) {
+            rig.shotBall.position.set(-1 + t2 * 3, 0.6 + Math.sin(Math.min(1, t2 * 1.4) * Math.PI) * 3.5, 5 + t2 * 22)
+          }
+        } else if (react.id === 'poly') {
+          aim(armL, -2.0 + Math.sin(a * 18) * 0.08, 0, 0.15)
+          rig.head.rotation.z = Math.sin(a * 10) * 0.18 * e
+        } else if (react.id === 'ns') {
+          rig.props.rifle.visible = false
+          aim(armL, -2.2, 0, 0.5)
+          aim(armR, 0, 0, -0.1)
+        } else if (react.id === 'uni') {
+          aim(armL, -1.1 + Math.sin(a * 30) * 0.22, 0, 0.3)
+          aim(armR, -1.15 + Math.sin(a * 30 + Math.PI) * 0.22, 0, -0.3)
+          rig.head.rotation.x = 0.12 * Math.sin(a * 6) * e
+        }
+        if (a >= d) endReact()
+      }
       const an = rig.arms[0].userData.anchor
       an.rotation.set(-rig.arms[0].rotation.x, 0, -rig.arms[0].rotation.z)
-      rig.kendamaBall.rotation.z = reduce ? 0.2 : Math.sin(t * 3.2) * 0.55
+      rig.kendamaBall.rotation.z = react?.id === 'primary' ? Math.sin(react.age * 13) * 1.5 : reduce ? 0.2 : Math.sin(t * 3.2) * 0.55
       const bob = reduce ? 0 : Math.abs(Math.sin(t * 5)) * 0.25
       rig.body.position.y = bob
       rig.head.position.y += bob
@@ -548,7 +638,19 @@ export default function Character3D({ stages, index }) {
       {failed ? (
         <div className="viewer-fallback">Your browser can't do WebGL, so the pixel me is on a break.</div>
       ) : (
-        <canvas ref={canvasRef} className="pixel-canvas" aria-label={`Pixel 'Afif at the ${stages[index].title} stage`} />
+        <canvas
+          ref={canvasRef}
+          className="pixel-canvas"
+          aria-label={`Pixel 'Afif at the ${stages[index].title} stage`}
+          onClick={poke}
+          tabIndex={0}
+          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && poke()}
+        />
+      )}
+      {bubble && (
+        <div className="speech" key={bubble.key} aria-live="polite">
+          {bubble.say}
+        </div>
       )}
       <div className="viewer-label">{stages[index].title}</div>
     </div>

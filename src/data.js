@@ -228,6 +228,7 @@ export const community = [
     id: 'fitwah',
     title: 'Fitwah Al-Mawaddah',
     where: "Youth wing of Al-Mawaddah Mosque, 2021 to now",
+    years: '2021 to now',
     blurb: 'Part of the EXCO since 2021, planning events for youths such as classes, camps and community engagement. I started on the ground and ended up leading it.',
     roles: [
       { when: '2021', what: 'Member of Operations' },
@@ -243,6 +244,7 @@ export const community = [
     id: 'sitta',
     title: 'SITTA Society',
     where: 'Singapore Institute of Technology, 2025 to now',
+    years: '2025 to now',
     blurb: 'On the EXCO at SIT, first looking after members as Welfare Officer and now running the Public Relations side.',
     roles: [
       { when: 'Sep 2025 to Aug 2026', what: 'Welfare Officer' },

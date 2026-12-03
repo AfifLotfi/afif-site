@@ -195,7 +195,16 @@ main.wide { max-width: 1040px; }
 .stage h3 { margin-bottom: 0.5rem; font-size: 1.5rem; }
 .photo-slot { margin-top: 1rem; padding: 1.6rem 1rem; text-align: center; border: 3px dashed var(--ink); border-radius: 10px; opacity: 0.6; font-weight: 700; }
 .polaroids { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
-.polaroid { margin: 0; background: #fff; padding: 0.5rem 0.5rem 1.4rem; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(var(--r, -2deg)); flex: 1 1 130px; max-width: 200px; }
+.polaroid { margin: 0; transform: rotate(var(--r, -2deg)); flex: 1 1 130px; max-width: 200px; perspective: 800px; cursor: pointer; transition: transform 0.2s; }
+.polaroid:hover { transform: rotate(var(--r, -2deg)) translateY(-3px); }
+.polaroid:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
+.flip-inner { position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.polaroid.is-flipped .flip-inner { transform: rotateY(180deg); }
+.face { background: #fff; padding: 0.5rem 0.5rem 1.4rem; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.back { position: absolute; inset: 0; transform: rotateY(180deg); background: #fffaf0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.45rem; text-align: center; padding: 0.6rem; }
+.hand { font-family: 'Bradley Hand', 'Segoe Print', 'Segoe Script', 'Chalkboard SE', 'Comic Sans MS', cursive; color: #2b3a67; font-size: 1rem; line-height: 1.15; transform: rotate(-3deg); }
+.hand.big { font-size: 1.15rem; font-weight: 700; }
+.hand.tiny { font-size: 0.8rem; opacity: 0.7; }
 .polaroid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
 
 @media (min-width: 820px) {
@@ -301,7 +310,11 @@ main.wide { max-width: 1040px; }
 /* three polaroids stay in one row on phones */
 @media (max-width: 560px) {
   .polaroids { flex-wrap: nowrap; gap: 0.5rem; }
-  .polaroid { flex: 1 1 0; min-width: 0; max-width: none; padding: 0.3rem 0.3rem 0.8rem; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+  .polaroid { flex: 1 1 0; min-width: 0; max-width: none; }
+  .face { padding: 0.3rem 0.3rem 0.8rem; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+  .hand { font-size: 0.7rem; }
+  .hand.big { font-size: 0.8rem; }
+  .hand.tiny { font-size: 0.6rem; }
 }
 
 /* side projects and downplayed school list */
@@ -326,3 +339,12 @@ main.wide { max-width: 1040px; }
 .community .polaroids { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
 .community .polaroid { max-width: none; }
 #community .grid { align-items: start; }
+
+/* easter egg: pixel Afif talks back when tapped */
+.pixel-canvas { cursor: pointer; }
+.speech { position: absolute; top: 12%; left: 50%; transform: translateX(-50%); background: #fff; color: #1b1b1b; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 0.3rem 0.8rem; font-family: ui-monospace, monospace; font-weight: 800; font-size: 0.95rem; white-space: nowrap; animation: speechPop 1.9s ease-out forwards; pointer-events: none; }
+.speech::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 12px; height: 12px; background: #fff; border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
+@keyframes speechPop { 0% { opacity: 0; transform: translateX(-50%) scale(0.6); } 10% { opacity: 1; transform: translateX(-50%) scale(1.05); } 18% { transform: translateX(-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .speech { animation: none; } }
+
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } .polaroid { transition: none; } }
