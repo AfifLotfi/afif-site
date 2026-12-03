@@ -274,13 +274,22 @@ export default function Pets({ owlOk }) {
     }
 
     // =================== owl ===================
-    const o = { mode: 'wait', t: 0, until: rand(25, 45), x: -100, y: -100, sx: 0, sy: 0, ex: 0, ey: 0, dur: 2.4, target: null, fx: 0.5, flap: 0, last: null, pressed: false, met: false, hop: 0, heartT: -1 }
+    const o = { mode: 'wait', t: 0, until: rand(25, 45), x: -100, y: -100, sx: 0, sy: 0, ex: 0, ey: 0, dur: 2.4, target: null, fx: 0.5, flap: 0, last: null, pressed: false, met: false, hop: 0, heartT: -1, summoned: false, summon: false }
     owlState.current = o
 
-    const visibleEls = () =>
-      [...document.querySelectorAll('main h2, main .card')]
+    // the terminal's "owl" command: the only way the owl shows up on Home (or ahead of its timer elsewhere)
+    const onSummon = () => {
+      if (o.mode === 'wait') o.summon = true
+    }
+    window.addEventListener('owl-summon', onSummon)
+
+    const visibleEls = (ignoreTerm) => {
+      // while the terminal is open it covers the bottom of the screen, so keep the owl above it
+      const bottom = H() - 100 - (!ignoreTerm && document.querySelector('.term') ? Math.min(H() * 0.48, 380) : 0)
+      return [...document.querySelectorAll('main h2, main .card')]
         .map((el) => ({ el, r: el.getBoundingClientRect() }))
-        .filter(({ r }) => r.width > 100 && r.top > 70 && r.top < H() - 100)
+        .filter(({ r }) => r.width > 100 && r.top > 70 && r.top < bottom)
+    }
     const perchSpot = () => {
       if (o.target?.isConnected) {
         const r = o.target.getBoundingClientRect()
@@ -376,12 +385,15 @@ export default function Pets({ owlOk }) {
       const w = W()
       o.t += dt
       if (o.mode === 'wait') {
-        if (o.t > o.until) {
-          const list = document.hidden || !owlOkRef.current ? [] : visibleEls()
+        if (o.summon || o.t > o.until) {
+          let list = document.hidden || (!owlOkRef.current && !o.summon) ? [] : visibleEls()
+          if (!list.length && o.summon && !document.hidden) list = visibleEls(true)
           if (!list.length) {
             o.t = 0
-            o.until = rand(4, 8)
+            o.until = o.summon ? 1 : rand(4, 8)
           } else {
+            o.summoned = o.summon
+            o.summon = false
             const pal = list.find(({ el }) => el === c.el && c.surf === 'ledge')
             if (pal && Math.random() < 0.55) {
               // land next to the cat
@@ -423,7 +435,7 @@ export default function Pets({ owlOk }) {
         }
       } else if (o.mode === 'perch') {
         const spot = perchSpot()
-        if (!spot || !owlOkRef.current || o.t > o.until) leave(1.8)
+        if (!spot || (!owlOkRef.current && !o.summoned) || o.t > o.until) leave(1.8)
         else {
           o.x = spot.x
           o.y = spot.y
@@ -450,6 +462,8 @@ export default function Pets({ owlOk }) {
           o.t = 0
           o.until = o.pressed ? rand(110, 170) : rand(45, 90)
           o.pressed = false
+          // a summoned visit counts as the owl having left: Home stays owl-free, other tabs go back to their timer
+          o.summoned = false
           ow.style.visibility = 'hidden'
         }
       }
@@ -476,6 +490,7 @@ export default function Pets({ owlOk }) {
 
     return () => {
       cancelAnimationFrame(raf)
+      window.removeEventListener('owl-summon', onSummon)
     }
   }, [])
 

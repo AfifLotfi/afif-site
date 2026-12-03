@@ -75,7 +75,7 @@ export default function Terminal({ tab, go, dark, setDark }) {
       out('  links, projects                      what I am up to online'),
       out('  theme [dark|light]                   switch the theme'),
       out('  whoami, neofetch                     about me, in terminal style'),
-      out('  meow                                 you will see'),
+      out('  meow, owl                            call the cat rain, or the owl'),
       out('  clear, history, exit                 housekeeping'),
       out('Tab completes, the arrow keys walk through your history.'),
     ],
@@ -133,6 +133,10 @@ export default function Terminal({ tab, go, dark, setDark }) {
     meow: () => {
       window.dispatchEvent(new Event('cat-rain'))
       return [out('Meow.')]
+    },
+    owl: () => {
+      window.dispatchEvent(new Event('owl-summon'))
+      return [out('Hoo. Look up, it is on its way.')]
     },
     echo: (args) => [out(args.join(' '))],
     date: () => [out(new Date().toString())],
