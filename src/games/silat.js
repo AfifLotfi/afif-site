@@ -268,8 +268,11 @@ export function createSilat() {
       px(c, 0, 88, W, H - 88, '#2f6fd1')
       for (let x = 0; x < W; x += 30) px(c, x, 88, 1, H - 88, 'rgba(0,0,40,0.18)')
       for (let y = 104; y < H; y += 16) px(c, 0, y, W, 1, 'rgba(0,0,40,0.14)')
-      px(c, 208, 88, 32, 16, '#f2cf3c') // yellow mat patch
-      px(c, 208, 103, 32, 1, 'rgba(0,0,0,0.2)')
+      // yellow mat patches in both top corners
+      for (const x of [0, 208]) {
+        px(c, x, 88, 32, 16, '#f2cf3c')
+        px(c, x, 103, 32, 1, 'rgba(0,0,0,0.2)')
+      }
       // the white fighting ring, seen from a low angle so it is a wide oval
       for (let a = 0; a < 360; a += 1) {
         const r = (a * Math.PI) / 180

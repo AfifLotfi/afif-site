@@ -239,6 +239,7 @@ const SCENES = {
       <rect y="40" width="160" height="14" fill="#c4262e" />
       <rect y="54" width="160" height="46" fill="#2f6fd1" />
       <rect x="138" y="54" width="22" height="10" fill="#f2cf3c" />
+      <rect x="0" y="54" width="22" height="10" fill="#f2cf3c" />
       <ellipse cx="80" cy="76" rx="74" ry="18" fill="none" stroke="#fff" strokeWidth="2" />
       <rect x="52" y="30" width="14" height="34" fill="#1a1a1a" />
       <rect x="54" y="20" width="10" height="10" fill="#e0b080" />
