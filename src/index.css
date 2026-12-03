@@ -338,7 +338,13 @@ main.wide { max-width: 1040px; }
 /* community photo wall: two per row so four photos sit in a tidy 2x2 */
 .community .polaroids { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
 .community .polaroid { max-width: none; }
-#community .grid { align-items: start; }
+#community .grid { align-items: stretch; }
+.community { display: flex; flex-direction: column; }
+.community .polaroids { margin-top: auto; padding-top: 0.6rem; }
+.ig-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; align-self: center; margin-top: 1.1rem; padding: 0.5rem 1.1rem; background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); font-weight: 800; font-size: 0.9rem; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+.ig-btn:hover, .ig-btn:focus-visible { transform: translate(-1px, -2px) rotate(-1.5deg); box-shadow: 5px 5px 0 var(--ink); }
+.ig-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+@media (prefers-reduced-motion: reduce) { .ig-btn { transition: none; } .ig-btn:hover, .ig-btn:focus-visible { transform: none; } }
 
 /* easter egg: pixel Afif talks back when tapped */
 .pixel-canvas { cursor: pointer; }

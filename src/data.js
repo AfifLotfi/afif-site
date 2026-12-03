@@ -226,6 +226,7 @@ export const links = [
 export const community = [
   {
     id: 'fitwah',
+    ig: { url: 'https://www.instagram.com/fitwah.almawaddah/', handle: '@fitwah.almawaddah' },
     title: 'Fitwah Al-Mawaddah',
     where: "Youth wing of Al-Mawaddah Mosque, 2021 to now",
     years: '2021 to now',
@@ -242,6 +243,7 @@ export const community = [
   },
   {
     id: 'sitta',
+    ig: { url: 'https://www.instagram.com/sittasociety/', handle: '@sittasociety' },
     title: 'SITTA Society',
     where: 'Singapore Institute of Technology, 2025 to now',
     years: '2025 to now',
