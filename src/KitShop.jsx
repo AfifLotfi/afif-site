@@ -423,7 +423,7 @@ function Drawer({ items, onClose, onQty, onRemove, onClear }) {
 }
 
 const FILTERS = ['all', 'football', 'basketball', 'man city', 'custom']
-const FIRST = 6
+const ROWS = 2 // rows of kits shown before "See all"
 
 function KitRoom() {
   const [filter, setFilter] = useState('all')
@@ -433,6 +433,19 @@ function KitRoom() {
   const [bump, setBump] = useState(false)
   const count = cart.reduce((n, it) => n + it.qty, 0)
   const list = kits.filter((k) => filter === 'all' || (filter === 'man city' ? k.city : k.tag === filter))
+  // Show two full rows whatever the screen width, so the last row is never left half empty.
+  const gridRef = useRef(null)
+  const [cols, setCols] = useState(4)
+  useEffect(() => {
+    const el = gridRef.current
+    if (!el) return
+    const count = () => setCols(Math.max(1, getComputedStyle(el).gridTemplateColumns.split(' ').length))
+    count()
+    const ro = new ResizeObserver(count)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const FIRST = Math.max(cols * ROWS, 4)
   const shown = more || filter !== 'all' ? list : list.slice(0, FIRST)
 
   const add = (item) => {
@@ -465,7 +478,7 @@ function KitRoom() {
         </button>
       </div>
       <p className="kit-lead">{'A very "official" online shop for the shirts I love. Nothing is for sale, but the cart works.'}</p>
-      <div className="kit-grid">
+      <div className="kit-grid" ref={gridRef}>
         {shown.map((k) => (
           <Card key={k.id} kit={k} onAdd={add} />
         ))}
