@@ -88,12 +88,16 @@ export function makeGame(id, impl) {
   }
   g.peek = () => impl.peek?.()
   g.pop = (text, x, y, col = '#ffd23f') => g.popups.push({ text, x, y, col, t: 0 })
-  g.input = (name) => {
+  g.hover = (x, y) => impl.hover?.(g, x, y)
+  // `arg` is optional extra data from the caller (a click position for board games).
+  // `fresh` tells the game this input just started a new round, so it can ignore plain clicks.
+  g.input = (name, arg) => {
     if (g.phase === 'ready') {
       g.phase = 'play'
       g.score = 0
       g.popups.length = 0
       impl.start(g)
+      impl.input(g, name, arg, true)
       return
     }
     if (g.phase === 'over') {
@@ -102,10 +106,11 @@ export function makeGame(id, impl) {
         g.score = 0
         g.popups.length = 0
         impl.start(g)
+        impl.input(g, name, arg, true)
       }
       return
     }
-    impl.input(g, name)
+    impl.input(g, name, arg, false)
   }
   g.finish = (summary) => {
     g.phase = 'over'
@@ -123,7 +128,7 @@ export function makeGame(id, impl) {
     impl.draw(c, g)
     g.popups.forEach((p) => txt(c, p.text, p.x, p.y - p.t * 14, p.col, { align: 'center', size: 9 }))
     if (g.phase === 'ready') overlay(c, impl.title, impl.intro, 'TAP OR PRESS SPACE', g.clock)
-    if (g.phase === 'over') overlay(c, 'FULL TIME', g.summary, g.clock - g.overAt > 0.6 ? 'TAP TO PLAY AGAIN' : '', g.clock)
+    if (g.phase === 'over' && !impl.ownOver) overlay(c, 'FULL TIME', g.summary, g.clock - g.overAt > 0.6 ? 'TAP TO PLAY AGAIN' : '', g.clock)
   }
   impl.start(g) // initial state so the ready screen can draw a scene behind the overlay
   g.score = 0

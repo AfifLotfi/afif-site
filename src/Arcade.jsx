@@ -3,6 +3,7 @@ import { createFloorball } from './games/floorball.js'
 import { createBasketball } from './games/basketball.js'
 import { createFootball } from './games/football.js'
 import { createSilat } from './games/silat.js'
+import { createTicTacToe } from './games/tictactoe.js'
 import { W, H } from './games/engine.js'
 
 const SPACE = { ' ': 'action', Enter: 'action' }
@@ -55,6 +56,26 @@ const GAMES = [
       ] },
     ],
   },
+  {
+    id: 'tictactoe',
+    emoji: '⭕',
+    name: 'Tic-Tac-Toe',
+    make: createTicTacToe,
+    blurb: 'A group project from uni that I built with my teammates, rebuilt here. You are X and the algorithm is O. Easy and Medium use a Naive Bayes model trained on all 958 finished boards, Hard is minimax with a few random slips, and Impossible is pure minimax. Score is your win streak, draws keep it alive.',
+    keys: {
+      ' ': 'action', Enter: 'action',
+      1: 'c0', 2: 'c1', 3: 'c2', 4: 'c3', 5: 'c4', 6: 'c5', 7: 'c6', 8: 'c7', 9: 'c8',
+      e: 'd0', m: 'd1', h: 'd2', i: 'd3',
+    },
+    rows: [
+      { label: 'Level', buttons: [
+        { label: 'Easy', name: 'd0', hint: 'E' },
+        { label: 'Medium', name: 'd1', hint: 'M' },
+        { label: 'Hard', name: 'd2', hint: 'H' },
+        { label: 'Impossible', name: 'd3', hint: 'I' },
+      ] },
+    ],
+  },
 ]
 
 const bestKey = (id) => `afif-best-${id}`
@@ -70,6 +91,11 @@ function Stage({ def, onBest }) {
   const canvasRef = useRef(null)
   const wrapRef = useRef(null)
   const gameRef = useRef(null)
+  // keep the latest callback without restarting the game whenever the page re-renders
+  const onBestRef = useRef(onBest)
+  useEffect(() => {
+    onBestRef.current = onBest
+  })
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -95,7 +121,7 @@ function Stage({ def, onBest }) {
       game.update(dt)
       game.draw(ctx)
       const over = game.phase === 'over'
-      if (over && !wasOver) onBest(def.id, game.score)
+      if (over && !wasOver) onBestRef.current(def.id, game.score)
       wasOver = over
     }
     raf = requestAnimationFrame(loop)
@@ -103,9 +129,14 @@ function Stage({ def, onBest }) {
       cancelAnimationFrame(raf)
       io.disconnect()
     }
-  }, [def, onBest])
+  }, [def])
 
-  const press = (name) => gameRef.current?.input(name)
+  const press = (name, arg) => gameRef.current?.input(name, arg)
+  // canvas position in game pixels, for games that need to know where you clicked
+  const spot = (e) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }
+  }
 
   return (
     <div
@@ -125,7 +156,9 @@ function Stage({ def, onBest }) {
         width={W}
         height={H}
         className="arcade-canvas"
-        onPointerDown={() => press('action')}
+        onPointerDown={(e) => press('action', spot(e))}
+        onPointerMove={(e) => gameRef.current?.hover(...Object.values(spot(e)))}
+        onPointerLeave={() => gameRef.current?.hover(-1, -1)}
         aria-label={`${def.name} mini game`}
       />
       {def.rows.map((row, i) => (
@@ -162,7 +195,7 @@ export default function Arcade() {
   return (
     <section id="arcade">
       <h2>Arcade</h2>
-      <p className="lead">Sports I actually play and watch, as tiny games. Click a game, then use the button or your keyboard.</p>
+      <p className="lead">Sports I actually play and watch, plus one uni project, as tiny games. Click a game, then use the button or your keyboard.</p>
       <div className="tabs" role="tablist">
         {GAMES.map((g, i) => (
           <button key={g.id} role="tab" aria-selected={i === tab} className={`tab ${i === tab ? 'on' : ''}`} onClick={() => setTab(i)}>
