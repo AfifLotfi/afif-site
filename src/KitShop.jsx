@@ -423,6 +423,16 @@ function Drawer({ items, onClose, onQty, onRemove, onClear }) {
 }
 
 const FILTERS = ['all', 'football', 'basketball', 'man city', 'custom']
+// A small original shopping bag icon (drawn here, so it looks the same on every device)
+function BagIcon() {
+  return (
+    <svg className="bag-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M5 8h14l-1 12H6L5 8z" />
+      <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+    </svg>
+  )
+}
+
 const ROWS = 2 // rows of kits shown before "See all"
 
 function KitRoom() {
@@ -446,6 +456,16 @@ function KitRoom() {
     return () => ro.disconnect()
   }, [])
   const FIRST = Math.max(cols * ROWS, 4)
+  const cartRef = useRef(null)
+  const [floatCart, setFloatCart] = useState(false)
+  useEffect(() => {
+    const el = cartRef.current
+    if (!el) return
+    const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64
+    const io = new IntersectionObserver(([e]) => setFloatCart(!e.isIntersecting), { rootMargin: `-${navH}px 0px 0px 0px` })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   const shown = more || filter !== 'all' ? list : list.slice(0, FIRST)
 
   const add = (item) => {
@@ -473,10 +493,16 @@ function KitRoom() {
             </button>
           ))}
         </div>
-        <button className={`cart-btn ${bump ? 'bump' : ''}`} onClick={() => setOpen(true)} aria-label={`Open cart, ${count} items`}>
-          🛍 Cart <span className="badge">{count}</span>
+        <button ref={cartRef} className={`cart-btn ${bump ? 'bump' : ''}`} onClick={() => setOpen(true)} aria-label={`Open cart, ${count} items`}>
+          <BagIcon /> Cart <span className="badge">{count}</span>
         </button>
       </div>
+      {/* The same button floats at the corner once the real one has scrolled out of view */}
+      {floatCart && !open && (
+        <button className={`cart-btn float ${bump ? 'bump' : ''}`} onClick={() => setOpen(true)} aria-label={`Open cart, ${count} items`}>
+          <BagIcon /> Cart <span className="badge">{count}</span>
+        </button>
+      )}
       <p className="kit-lead">{'A very "official" online shop for the shirts I love. Nothing is for sale, but the cart works.'}</p>
       <div className="kit-grid" ref={gridRef}>
         {shown.map((k) => (
