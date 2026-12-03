@@ -374,6 +374,113 @@ function Links() {
 
 const YEAR = new Date().getFullYear()
 
+const NAV_SECTIONS = [
+  ['story', 'my story'],
+  ['community', 'community'],
+  ['arcade', 'arcade'],
+  ['projects', 'projects'],
+  ['notes', 'notes'],
+  ['links', 'say hi'],
+]
+const STAGE_LABELS = { baby: 'Baby', kindergarten: 'Kinder', primary: 'Primary', secondary: 'Secondary', poly: 'Poly', ns: 'NS', uni: 'Uni' }
+
+// Sticky bar that slides in after the hero: jump between sections, and between life stages while in the story.
+function TopNav() {
+  const [show, setShow] = useState(false)
+  const [section, setSection] = useState('')
+  const [stageIdx, setStageIdx] = useState(0)
+  const barRef = useRef(null)
+  const stageRowRef = useRef(null)
+
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 360)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Tell the rest of the page how tall the bar is, so the sticky character and anchor jumps clear it.
+  useEffect(() => {
+    const root = document.documentElement
+    const bar = barRef.current
+    if (!bar) return
+    const apply = () => root.style.setProperty('--nav-h', show ? `${bar.offsetHeight}px` : '0px')
+    apply()
+    const ro = new ResizeObserver(apply)
+    ro.observe(bar)
+    return () => ro.disconnect()
+  }, [show])
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id)),
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 },
+    )
+    NAV_SECTIONS.forEach(([id]) => {
+      const el = document.getElementById(id)
+      if (el) obs.observe(el)
+    })
+    const stageObs = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setStageIdx(Number(e.target.dataset.idx))),
+      { rootMargin: '-42% 0px -42% 0px', threshold: 0 },
+    )
+    document.querySelectorAll('.stage').forEach((el) => stageObs.observe(el))
+    return () => {
+      obs.disconnect()
+      stageObs.disconnect()
+    }
+  }, [])
+
+  // Keep the active stage chip visible inside the scrollable row on small screens.
+  useEffect(() => {
+    const row = stageRowRef.current
+    const chip = row?.children[stageIdx]
+    if (row && chip) row.scrollTo({ left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' })
+  }, [stageIdx, section])
+
+  const goStage = (e, id) => {
+    e.preventDefault()
+    document.getElementById(`stage-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }
+
+  return (
+    <nav className={`topbar ${show ? 'show' : ''}`} ref={barRef} aria-label="Quick navigation" aria-hidden={!show}>
+      <div className="bar-row">
+        <a
+          href="#top"
+          className="brand"
+          tabIndex={show ? 0 : -1}
+          onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: 'smooth' }))}
+        >
+          &apos;Afif
+        </a>
+        <div className="bar-links">
+          {NAV_SECTIONS.map(([id, label]) => (
+            <a key={id} href={`#${id}`} tabIndex={show ? 0 : -1} className={section === id ? 'on' : ''}>
+              {label}
+            </a>
+          ))}
+        </div>
+      </div>
+      {section === 'story' && (
+        <div className="bar-row stages" ref={stageRowRef}>
+          {stages.map((s, i) => (
+            <a
+              key={s.id}
+              href={`#stage-${s.id}`}
+              tabIndex={show ? 0 : -1}
+              className={stageIdx === i ? 'on' : ''}
+              onClick={(e) => goStage(e, s.id)}
+            >
+              {STAGE_LABELS[s.id] ?? s.title}
+            </a>
+          ))}
+        </div>
+      )}
+    </nav>
+  )
+}
+
 export default function App() {
   const [dark, setDark] = useState(
     () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
@@ -387,6 +494,7 @@ export default function App() {
       <button className="theme" onClick={() => setDark((d) => !d)} aria-label="Toggle theme">
         {dark ? '☀️' : '🌙'}
       </button>
+      <TopNav />
       <main className="wide">
         <Hero />
         <Story />
