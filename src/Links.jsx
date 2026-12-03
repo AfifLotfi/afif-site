@@ -100,7 +100,7 @@ function Tape({ words, back }) {
 export default function Links() {
   return (
     <section id="links" className="page-section">
-      <PageHead title="Let's connect" />
+      <PageHead title="Let's connect" mood="links" />
       <p className="lead">Come say hi, follow along, or just see what I get up to. Pick a place.</p>
       <div className="tapes" aria-hidden="true">
         <Tape words={['say hi', 'come hang', 'follow along', 'let\'s chat']} />

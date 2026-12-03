@@ -491,7 +491,7 @@ export default function KitShop() {
   const cur = DEPARTMENTS.find((d) => d.id === dept) ?? DEPARTMENTS[0]
   return (
     <section id="kits" className="page-section">
-      <PageHead title="Kit room" />
+      <PageHead title="Kit room" mood="kits" />
       {DEPARTMENTS.length > 1 && (
         <div className="tabs" role="tablist">
           {DEPARTMENTS.map((d) => (

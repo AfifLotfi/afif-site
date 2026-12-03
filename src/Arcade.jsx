@@ -325,7 +325,7 @@ export default function Arcade() {
 
   return (
     <section id="arcade" className="page-section">
-      <PageHead title="Arcade" />
+      <PageHead title="Arcade" mood="arcade" />
 
       {loading ? (
         <div className="loading-screen" role="status" aria-live="polite">

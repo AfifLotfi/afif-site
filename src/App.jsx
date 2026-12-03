@@ -339,7 +339,7 @@ function Notes() {
   const [open, setOpen] = useState(0)
   return (
     <section id="notes" className="page-section">
-      <PageHead title="Notes" />
+      <PageHead title="Notes" mood="notes" />
       <div className="notes">
         {notes.map((n, idx) => (
           <article className={`card note ${open === idx ? 'open' : ''}`} key={n.title}>

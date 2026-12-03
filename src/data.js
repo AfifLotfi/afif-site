@@ -485,11 +485,28 @@ export const customInks = [
   { name: 'Navy', hex: '#1f2a5c' },
 ]
 
-// Music card. Fill in picks for a hand-picked "on repeat" list, or add a Last.fm user and
-// public API key to show what is actually playing. With neither, it links to Spotify.
+// The music chip at the top of each page (except Home) opens a Spotify player with that page's playlists.
+// Each playlist is { name, id } where id is the bit after open.spotify.com/playlist/ in the share link.
+// Visitors who are not signed in to Spotify get 30 second previews, which then move on to the next track.
 export const music = {
-  lastfmUser: '',
-  lastfmKey: '',
-  picks: [], // { title, artist, url }
   spotify: 'https://open.spotify.com/user/t8dz00baqpzd9fe7iyz125rlf',
+  playlists: {
+    arcade: [
+      { name: '1980s Retrogamer', id: '2oDqLRHlBAJ1QhR33HFZug' },
+      { name: 'Retro game tunes', id: '6Xm1bdPu56EErvBSDvYUly' },
+    ],
+    kits: [
+      { name: 'EA SPORTS FC 27', id: '37i9dQZF1DX4vgOVqe6BJn' },
+      { name: 'FIFA / FC classics', id: '37i9dQZF1DWTMWIpgAlsRJ' },
+      { name: 'NBA 2K26', id: '2X7EFe9u9O2V4dEdXTGvSe' },
+    ],
+    notes: [
+      { name: 'lofi beats', id: '37i9dQZF1DWWQRwui0ExPn' },
+      { name: 'chill lofi study', id: '37i9dQZF1DX8Uebhn9wzrS' },
+    ],
+    links: [
+      { name: 'Elevator music', id: '0NUtHPgeWm833NU14csQZi' },
+      { name: 'Easy listening and lounge', id: '7j11Ci9gxeSMEWJzVs6Hjh' },
+    ],
+  },
 }
