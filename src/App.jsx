@@ -382,15 +382,12 @@ const NAV_SECTIONS = [
   ['notes', 'notes'],
   ['links', 'say hi'],
 ]
-const STAGE_LABELS = { baby: 'Baby', kindergarten: 'Kinder', primary: 'Primary', secondary: 'Secondary', poly: 'Poly', ns: 'NS', uni: 'Uni' }
 
-// Sticky bar that slides in after the hero: jump between sections, and between life stages while in the story.
+// Sticky bar that slides in after the hero, with jump links and the current section highlighted.
 function TopNav() {
   const [show, setShow] = useState(false)
   const [section, setSection] = useState('')
-  const [stageIdx, setStageIdx] = useState(0)
   const barRef = useRef(null)
-  const stageRowRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 360)
@@ -420,28 +417,8 @@ function TopNav() {
       const el = document.getElementById(id)
       if (el) obs.observe(el)
     })
-    const stageObs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setStageIdx(Number(e.target.dataset.idx))),
-      { rootMargin: '-42% 0px -42% 0px', threshold: 0 },
-    )
-    document.querySelectorAll('.stage').forEach((el) => stageObs.observe(el))
-    return () => {
-      obs.disconnect()
-      stageObs.disconnect()
-    }
+    return () => obs.disconnect()
   }, [])
-
-  // Keep the active stage chip visible inside the scrollable row on small screens.
-  useEffect(() => {
-    const row = stageRowRef.current
-    const chip = row?.children[stageIdx]
-    if (row && chip) row.scrollTo({ left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2, behavior: 'smooth' })
-  }, [stageIdx, section])
-
-  const goStage = (e, id) => {
-    e.preventDefault()
-    document.getElementById(`stage-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-  }
 
   return (
     <nav className={`topbar ${show ? 'show' : ''}`} ref={barRef} aria-label="Quick navigation" aria-hidden={!show}>
@@ -462,21 +439,6 @@ function TopNav() {
           ))}
         </div>
       </div>
-      {section === 'story' && (
-        <div className="bar-row stages" ref={stageRowRef}>
-          {stages.map((s, i) => (
-            <a
-              key={s.id}
-              href={`#stage-${s.id}`}
-              tabIndex={show ? 0 : -1}
-              className={stageIdx === i ? 'on' : ''}
-              onClick={(e) => goStage(e, s.id)}
-            >
-              {STAGE_LABELS[s.id] ?? s.title}
-            </a>
-          ))}
-        </div>
-      )}
     </nav>
   )
 }

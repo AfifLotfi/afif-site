@@ -354,15 +354,12 @@ section, .stage { scroll-margin-top: calc(var(--nav-h, 0px) + 1rem); }
 .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 9; background: var(--paper); border-bottom: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); transform: translateY(-115%); visibility: hidden; transition: transform 0.3s ease, visibility 0s linear 0.3s; padding: 0.45rem 4.2rem 0.45rem 1rem; }
 .topbar.show { transform: translateY(0); visibility: visible; transition: transform 0.3s ease; }
 .bar-row { display: flex; align-items: center; gap: 0.5rem; max-width: 1040px; margin: 0 auto; }
-.bar-row + .bar-row { margin-top: 0.4rem; padding-top: 0.4rem; border-top: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
-.bar-links, .bar-row.stages { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; }
-.bar-links::-webkit-scrollbar, .bar-row.stages::-webkit-scrollbar { display: none; }
-.bar-row.stages { justify-content: flex-start; }
+.bar-links { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; }
+.bar-links::-webkit-scrollbar { display: none; }
 .topbar a { white-space: nowrap; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 0.85rem; padding: 0.15rem 0.7rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); transition: background 0.15s, transform 0.15s; }
 .topbar a:hover { background: var(--accent); color: #1b1b1b; transform: translateY(-1px); }
 .topbar a.on { background: var(--accent); color: #1b1b1b; box-shadow: 2px 2px 0 var(--ink); }
 .topbar .brand { font-size: 1rem; font-weight: 800; border-color: transparent; background: transparent; padding-left: 0; flex: none; }
 .topbar .brand:hover { background: transparent; transform: none; }
-.bar-row.stages a { font-size: 0.78rem; }
 html:has(.topbar.show) .theme { top: 0.55rem; }
 @media (prefers-reduced-motion: reduce) { .topbar, .topbar.show { transition: none; } }

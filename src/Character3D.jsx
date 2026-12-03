@@ -28,7 +28,7 @@ const REACTS = {
   primary: { dur: 1.6, say: 'catch!' },
   secondary: { dur: 1.6, say: 'shoot!' },
   poly: { dur: 1.6, say: 'testing...' },
-  ns: { dur: 1.9, say: 'sir, yes sir!' },
+  ns: { dur: 3.0, say: 'pew pew pew!' },
   uni: { dur: 1.9, say: 'compiling...' },
 }
 
@@ -236,6 +236,10 @@ function buildRig(tartan, facePaintMaterial) {
     box(0.7, 1.5, 0.9, rd, 0, -1.2, -1.6),
     box(0.6, 1.0, 0.6, rd, 0, -0.9, 0.6),
   )
+  const flash = group(box(0.9, 0.9, 0.9, '#ffd43b', 0, 0.15, 5.0), box(0.4, 0.4, 0.9, '#fff9db', 0, 0.15, 5.7))
+  flash.visible = false
+  rifle.add(flash)
+  rifle.userData.flash = flash
   rifle.position.set(0, 7.0, 3.4)
   rifle.rotation.set(0, 0.6, -0.25)
   rifle.scale.setScalar(1.15)
@@ -474,12 +478,17 @@ export default function Character3D({ stages, index }) {
       applyFlags(L)
       pop = 1
     }
+    let proneT = 0
     const endReact = () => {
       if (!react) return
       react = null
       rig.pacifier.scale.setScalar(1)
-      rig.body.rotation.y = 0
+      rig.body.rotation.set(0, 0, 0)
       rig.head.rotation.set(0, 0, 0)
+      rig.props.rifle.position.set(0, 7.0, 3.4)
+      rig.props.rifle.rotation.set(0, 0.6, -0.25)
+      rig.props.rifle.userData.flash.visible = false
+      proneT = 0
       rig.shotBall.visible = false
       rig.props.rifle.visible = tgt.prop === 'rifle'
     }
@@ -581,9 +590,23 @@ export default function Character3D({ stages, index }) {
         } else if (react.id === 'poly') {
           aim(armL, -2.0 + Math.sin(a * 18) * 0.08, 0, 0.15)
         } else if (react.id === 'ns') {
-          rig.props.rifle.visible = false
-          aim(armL, -2.2, 0, 0.5)
-          aim(armR, 0, 0, -0.1)
+          // drop prone, fire three bursts with recoil and muzzle flash, then stand back up
+          const sm = Math.max(0, Math.min(1, a / 0.45, (d - a) / 0.45))
+          proneT = sm * sm * (3 - 2 * sm)
+          const rf = rig.props.rifle
+          rig.body.rotation.x = 1.5 * proneT
+          rf.rotation.set(-1.5708 * proneT, 0.6 * (1 - proneT), -0.25 * (1 - proneT))
+          rf.position.set(0, 7 + 7 * proneT, 3.4 - 0.4 * proneT)
+          aim(armL, -2.75, 0, 0.3)
+          aim(armR, -2.9, 0, -0.35)
+          rig.head.rotation.x = 0.25 * proneT
+          const shooting = a > 0.7 && a < d - 0.55
+          const beat = (a - 0.7) * 7
+          const kick = shooting ? Math.max(0, 1 - ((beat % 1) * 4)) : 0
+          rf.userData.flash.visible = shooting && kick > 0.45 && Math.floor(beat) % 4 !== 3
+          rf.position.z -= kick * 0.5 * proneT
+          rig.legs[0].rotation.x = 0
+          rig.legs[1].rotation.x = 0
         } else if (react.id === 'uni') {
           aim(armL, -1.1 + Math.sin(a * 30) * 0.22, 0, 0.3)
           aim(armR, -1.15 + Math.sin(a * 30 + Math.PI) * 0.22, 0, -0.3)
@@ -594,14 +617,22 @@ export default function Character3D({ stages, index }) {
       const an = rig.arms[0].userData.anchor
       an.rotation.set(-rig.arms[0].rotation.x, 0, -rig.arms[0].rotation.z)
       rig.kendamaBall.rotation.z = react?.id === 'primary' ? Math.sin(react.age * 13) * 1.5 : reduce ? 0.2 : Math.sin(t * 3.2) * 0.55
-      const bob = reduce ? 0 : Math.abs(Math.sin(t * 5)) * 0.25
-      rig.body.position.y = bob
+      const bob = reduce ? 0 : Math.abs(Math.sin(t * 5)) * 0.25 * (1 - proneT)
+      rig.body.position.y = bob + proneT * 2.0
+      rig.body.position.z = -10 * proneT
       rig.head.position.y += bob
-      rig.root.rotation.y = reduce ? 0.3 : Math.sin(t * 0.7) * 0.5
+      {
+        // the head is not a child of the body, so carry it along when the body tips over
+        const th = 1.5 * proneT
+        const hy = rig.head.position.y
+        rig.head.position.y = proneT * 2.0 + hy * Math.cos(th)
+        rig.head.position.z = hy * Math.sin(th) - 6 * proneT
+      }
+      rig.root.rotation.y = (reduce ? 0.3 : Math.sin(t * 0.7) * 0.5) * (1 - proneT) + 1.2 * proneT
 
       pop = Math.max(0, pop - dt * 2.2)
       const bounce = Math.sin(pop * Math.PI)
-      rig.root.scale.setScalar(1 + bounce * 0.15)
+      rig.root.scale.setScalar((1 + bounce * 0.15) * (1 - 0.18 * proneT))
       rig.root.position.y = bounce * 1.6
 
       renderer.render(scene, camera)
