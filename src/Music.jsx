@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { music } from './data'
 
 // ---------- music card ----------
@@ -96,15 +96,40 @@ export function NowPlaying() {
 }
 
 
-// A small "music" chip. Tap it to open the vinyl player, tap again to put it away.
-export default function MusicToggle() {
+// A small "music" chip. Tap it to open the vinyl player in a popover (it floats, so nothing on the page
+// moves), tap the chip again, press Escape or click anywhere else to put it away.
+function MusicToggle() {
   const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (!open) return
+    const away = (e) => !ref.current?.contains(e.target) && setOpen(false)
+    const esc = (e) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('pointerdown', away)
+      document.removeEventListener('keydown', esc)
+    }
+  }, [open])
+
   return (
-    <div className="music-toggle">
+    <div className="music-toggle" ref={ref}>
       <button className={`music-chip ${open ? 'on' : ''}`} onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        <span className="vinyl tiny" aria-hidden="true"><span /></span> {open ? 'hide music' : 'music'}
+        <span className="vinyl tiny" aria-hidden="true"><span /></span> music
       </button>
       {open && <NowPlaying />}
+    </div>
+  )
+}
+
+// The heading row at the top of every page except Home: the title on the left, the music chip on the right.
+export default function PageHead({ title }) {
+  return (
+    <div className="page-head">
+      <h2>{title}</h2>
+      <MusicToggle />
     </div>
   )
 }

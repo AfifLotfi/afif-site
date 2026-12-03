@@ -1,3 +1,4 @@
+import PageHead from './Music'
 import { links } from './data'
 
 // Original little icons, drawn for this site. They hint at each place without copying its logo.
@@ -75,15 +76,36 @@ function Icon({ name }) {
   )
 }
 
+// Two crossing strips of tape, each word on a different colour. They slide in opposite directions.
+const TAPE_COLOURS = ['#ffd23f', '#ff8fab', '#8ce99a', '#74c0fc', '#d0bfff']
+
+function Tape({ words, back }) {
+  const row = Array.from({ length: 12 }, (_, i) => words[i % words.length])
+  return (
+    <div className={`tape ${back ? 'back' : ''}`}>
+      <div className="tape-run">
+        {[0, 1].map((k) => (
+          <span key={k} className="tape-set">
+            {row.map((w, i) => (
+              <b key={i} style={{ background: TAPE_COLOURS[(i + (back ? 2 : 0)) % TAPE_COLOURS.length] }}>
+                {w} <i>✦</i>
+              </b>
+            ))}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function Links() {
   return (
     <section id="links" className="page-section">
-      <div className="page-head">
-        <h2>Let&apos;s connect</h2>
-      </div>
+      <PageHead title="Let's connect" />
       <p className="lead">Come say hi, follow along, or just see what I get up to. Pick a place.</p>
-      <div className="ribbon" aria-hidden="true">
-        <div>{Array.from({ length: 8 }, (_, i) => <span key={i}>say hi ✦ </span>)}</div>
+      <div className="tapes" aria-hidden="true">
+        <Tape words={['say hi', 'come hang', 'follow along', 'let\'s chat']} />
+        <Tape words={['collab?', 'dm me', 'new here?', 'hello!']} back />
       </div>
       <div className="link-wall">
         {links.map((l, i) => (

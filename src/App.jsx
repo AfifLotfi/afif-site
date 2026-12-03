@@ -4,6 +4,7 @@ import Character3D from './Character3D'
 import Arcade from './Arcade'
 import KitShop from './KitShop'
 import Links from './Links'
+import PageHead from './Music'
 import Eggs from './Eggs'
 import Pets from './Pets'
 import MoonSplit from './MoonSplit'
@@ -338,9 +339,7 @@ function Notes() {
   const [open, setOpen] = useState(0)
   return (
     <section id="notes" className="page-section">
-      <div className="page-head">
-        <h2>Notes</h2>
-      </div>
+      <PageHead title="Notes" />
       <div className="notes">
         {notes.map((n, idx) => (
           <article className={`card note ${open === idx ? 'open' : ''}`} key={n.title}>
@@ -360,7 +359,7 @@ function Notes() {
 const YEAR = new Date().getFullYear()
 
 const TABS = [
-  ['', 'professional', 'work'],
+  ['', 'home'],
   ['arcade', 'arcade'],
   ['kits', 'kit room'],
   ['notes', 'notes'],
@@ -390,11 +389,20 @@ function TopNav({ tab, go, dark, toggle }) {
   return (
     <nav className="topbar" ref={barRef} aria-label="Main navigation">
       <div className="bar-row">
-        <a href="#/" className="brand" onClick={(e) => (e.preventDefault(), go(''))}>
+        <a
+          href="#/"
+          className="brand"
+          title={tab === '' ? 'Back to the top' : 'Back home'}
+          onClick={(e) => {
+            e.preventDefault()
+            if (tab === '') window.scrollTo({ top: 0, behavior: 'smooth' })
+            else go('')
+          }}
+        >
           &apos;Afif
         </a>
         <div className="bar-links" role="tablist">
-          {TABS.map(([id, label, short]) => (
+          {TABS.map(([id, label]) => (
             <a
               key={id}
               href={`#/${id}`}
@@ -403,14 +411,7 @@ function TopNav({ tab, go, dark, toggle }) {
               className={tab === id ? 'on' : ''}
               onClick={(e) => (e.preventDefault(), go(id))}
             >
-              {short ? (
-                <>
-                  <span className="lab-long">{label}</span>
-                  <span className="lab-short">{short}</span>
-                </>
-              ) : (
-                label
-              )}
+              {label}
             </a>
           ))}
         </div>
@@ -476,7 +477,7 @@ export default function App() {
       </main>
       <footer>Made by &apos;Afif, mostly for fun. {YEAR}</footer>
       <Eggs />
-      <Pets />
+      <Pets owlOk={tab !== ''} />
     </>
   )
 }

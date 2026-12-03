@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { kits, customColours, customInks } from './data'
 import { REDUCE } from './sprites'
-import { ART } from './frontArt'
-import MusicToggle from './Music'
+import { ART, LABELS } from './frontArt'
+import PageHead from './Music'
 
 // ---------- kit room (a tiny, completely fake online shop) ----------
 
@@ -30,7 +30,7 @@ function FrontArt({ id, name, dy }) {
       <>
         <rect x="8" y="9" width="16" height="12" fill="#fff7e6" stroke="#1b1b1b" strokeWidth="0.5" />
         <text x="16" y="16" textAnchor="middle" fontSize="7" fontWeight="700" fontFamily={font} fill="#e03a3e">404</text>
-        <text x="16" y="19.5" textAnchor="middle" fontSize="2.3" fontWeight="700" fontFamily={font} fill="#1b1b1b">design not found</text>
+        <text x="16" y="19.5" textAnchor="middle" fontSize="2.3" fontWeight="700" fontFamily={font} textLength="13" lengthAdjust="spacingAndGlyphs" fill="#1b1b1b">design not found</text>
       </>
     )
   } else if (id === 'tag') {
@@ -41,14 +41,14 @@ function FrontArt({ id, name, dy }) {
         <rect x="8" y="8" width="16" height="3.4" fill="#e03a3e" />
         <text x="16" y="10.8" textAnchor="middle" fontSize="2.6" fontWeight="700" fontFamily={font} fill="#fff">HELLO</text>
         <text x="16" y="13.8" textAnchor="middle" fontSize="1.9" fontFamily={font} fill="#1b1b1b">my name is</text>
-        <text x="16" y="18.6" textAnchor="middle" fontSize={Math.min(3.8, 14 / (n.length * 0.62))} fontWeight="700" fontFamily={font} fill="#1b1b1b">{n}</text>
+        <text x="16" y="18.6" textAnchor="middle" fontSize={Math.min(3.8, 13 / (n.length * 0.62))} fontWeight="700" fontFamily={font} fill="#1b1b1b">{n}</text>
       </>
     )
   } else {
     body = (
       <>
         <rect x="7.5" y="10" width="17" height="9" fill="#fff7e6" stroke="#1b1b1b" strokeWidth="0.5" />
-        <text x="16" y="16" textAnchor="middle" fontSize="3.2" fontWeight="700" fontFamily={font} fill="#1b1b1b">¯\_(~_~)_/¯</text>
+        <text x="16" y="16" textAnchor="middle" fontSize="3.2" fontWeight="700" fontFamily={font} textLength="14.5" lengthAdjust="spacingAndGlyphs" fill="#1b1b1b">¯\_(~_~)_/¯</text>
       </>
     )
   }
@@ -135,7 +135,7 @@ function Shirt({ kit, print, side = 'back', art }) {
           </text>
         </>
       ) : art ? (
-        <FrontArt id={art} name={name} dy={tank ? 2.5 : 0} />
+        <FrontArt id={art} name={name} dy={tank ? 3 : 0} />
       ) : tank ? (
         <>
           {word && (
@@ -180,6 +180,7 @@ function Card({ kit, onAdd }) {
   const [cut, setCut] = useState(kit.cut)
   const [side, setSide] = useState('back')
   const [artIdx, setArtIdx] = useState(0)
+  const [design, setDesign] = useState('random') // 'random' or the id of a front design
   const [added, setAdded] = useState(false)
   const [nudge, setNudge] = useState(false)
 
@@ -187,13 +188,21 @@ function Card({ kit, onAdd }) {
   const look = kit.custom ? { ...kit, body: bodyHex, trim: inkHex, ink: inkHex, cut } : kit
   const print = { name: name.trim().toUpperCase(), num: String(num).trim() }
 
-  // the custom shirt gets a different quirky front every time you flip to it
+  // The custom shirt shows a quirky sticker on the front. By default it is a different one every flip,
+  // or you can pick one from the list.
+  const shuffle = () => {
+    const next = Math.floor(Math.random() * (ART.length - 1))
+    setArtIdx((i) => (next >= i ? next + 1 : next))
+  }
   const flip = () => {
-    if (side === 'back') {
-      const next = Math.floor(Math.random() * (ART.length - 1))
-      setArtIdx((i) => (next >= i ? next + 1 : next))
-    }
+    if (side === 'back' && design === 'random') shuffle()
     setSide((s) => (s === 'back' ? 'front' : 'back'))
+  }
+  const chooseDesign = (v) => {
+    setDesign(v)
+    if (v === 'random') shuffle()
+    else setArtIdx(Math.max(0, ART.findIndex((a) => a.id === v)))
+    setSide('front')
   }
 
   const add = () => {
@@ -240,13 +249,27 @@ function Card({ kit, onAdd }) {
             {customInks.map((c) => (
               <button key={c.hex} role="radio" aria-checked={inkHex === c.hex} aria-label={`${c.name} print`} title={c.name} className={`sw small ${inkHex === c.hex ? 'on' : ''}`} style={{ background: c.hex }} onClick={() => setInkHex(c.hex)} />
             ))}
-            <span className="cuts" role="radiogroup" aria-label="Cut">
+          </div>
+          <div className="swatches" role="radiogroup" aria-label="Cut">
+            <span className="sw-label">Cut</span>
+            <span className="cuts">
               {['tee', 'tank'].map((c) => (
                 <button key={c} role="radio" aria-checked={cut === c} className={cut === c ? 'on' : ''} onClick={() => setCut(c)}>
                   {c}
                 </button>
               ))}
             </span>
+          </div>
+          <div className="swatches">
+            <label className="sw-label" htmlFor={`front-${kit.id}`}>Front</label>
+            <select id={`front-${kit.id}`} className="front-pick" value={design} onChange={(e) => chooseDesign(e.target.value)}>
+              <option value="random">Surprise me</option>
+              {ART.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {LABELS[a.id]}
+                </option>
+              ))}
+            </select>
           </div>
         </>
       )}
@@ -468,10 +491,7 @@ export default function KitShop() {
   const cur = DEPARTMENTS.find((d) => d.id === dept) ?? DEPARTMENTS[0]
   return (
     <section id="kits" className="page-section">
-      <div className="page-head">
-        <h2>Kit room</h2>
-        <MusicToggle />
-      </div>
+      <PageHead title="Kit room" />
       {DEPARTMENTS.length > 1 && (
         <div className="tabs" role="tablist">
           {DEPARTMENTS.map((d) => (

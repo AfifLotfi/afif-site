@@ -100,3 +100,19 @@ export const ART = [
   { id: 'tag' },
   { id: 'shrug' },
 ]
+
+// Names for the design picker on the custom shirt.
+export const LABELS = {
+  smiley: 'Smiley',
+  heart: 'Heart',
+  bolt: 'Lightning bolt',
+  pizza: 'Pizza',
+  star: 'Star',
+  football: 'Football',
+  basketball: 'Basketball',
+  cat: 'Cat',
+  owl: 'Owl',
+  e404: '404 note',
+  tag: 'Hello tag',
+  shrug: 'Shrug',
+}

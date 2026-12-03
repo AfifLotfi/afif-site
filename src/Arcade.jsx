@@ -5,7 +5,7 @@ import { createFootball } from './games/football.js'
 import { createSilat } from './games/silat.js'
 import { createTicTacToe } from './games/tictactoe.js'
 import { W, H } from './games/engine.js'
-import MusicToggle from './Music'
+import PageHead from './Music'
 
 const SPACE = { ' ': 'action', Enter: 'action' }
 
@@ -181,6 +181,100 @@ function Stage({ def, onBest }) {
   )
 }
 
+
+// Little pixel scenes for the game select tiles. Plain shapes, drawn for this site.
+const SCENES = {
+  floorball: (
+    <>
+      <rect width="160" height="100" fill="#243b63" />
+      <rect y="62" width="160" height="38" fill="#c08a52" />
+      {[70, 78, 86, 94].map((y) => <rect key={y} y={y} width="160" height="1" fill="#a87340" />)}
+      <rect x="52" y="22" width="56" height="40" fill="#14161c" />
+      <rect x="52" y="22" width="56" height="4" fill="#d9413f" />
+      <rect x="52" y="22" width="4" height="40" fill="#d9413f" />
+      <rect x="104" y="22" width="4" height="40" fill="#d9413f" />
+      {[34, 42, 50].map((y) => <rect key={y} x="56" y={y} width="48" height="1" fill="#4a4f5c" />)}
+      {[66, 78, 90].map((x) => <rect key={x} x={x} y="26" width="1" height="36" fill="#4a4f5c" />)}
+      <rect x="74" y="40" width="12" height="22" fill="#ffd23f" />
+      <rect x="76" y="34" width="8" height="8" fill="#e0b080" />
+      <rect x="30" y="74" width="34" height="3" fill="#2b2b2b" />
+      <rect x="62" y="70" width="3" height="8" fill="#2b2b2b" />
+      <rect x="66" y="76" width="6" height="6" fill="#fff" />
+    </>
+  ),
+  basketball: (
+    <>
+      <rect width="160" height="100" fill="#2b2f4a" />
+      <rect y="58" width="160" height="42" fill="#d98a3d" />
+      <rect y="58" width="160" height="2" fill="#fff" opacity="0.7" />
+      <rect x="62" y="18" width="40" height="26" fill="#f2f2f2" />
+      <rect x="62" y="18" width="40" height="2" fill="#1b1b1b" />
+      <rect x="62" y="42" width="40" height="2" fill="#1b1b1b" />
+      <rect x="62" y="18" width="2" height="26" fill="#1b1b1b" />
+      <rect x="100" y="18" width="2" height="26" fill="#1b1b1b" />
+      <rect x="74" y="30" width="16" height="2" fill="#e8472b" />
+      <rect x="74" y="32" width="2" height="10" fill="#e8472b" />
+      <rect x="88" y="32" width="2" height="10" fill="#e8472b" />
+      {[34, 37, 40].map((y) => <rect key={y} x="76" y={y} width="12" height="1" fill="#fff" opacity="0.8" />)}
+      <rect x="76" y="62" width="14" height="14" rx="7" fill="#f08a24" stroke="#1b1b1b" strokeWidth="2" />
+      <rect x="82" y="62" width="2" height="14" fill="#1b1b1b" />
+    </>
+  ),
+  football: (
+    <>
+      <rect width="160" height="100" fill="#7fd0f0" />
+      <rect y="50" width="160" height="50" fill="#3f9e48" />
+      {[0, 40, 80, 120].map((x) => <rect key={x} x={x} y="50" width="20" height="50" fill="#368c40" />)}
+      <rect x="40" y="26" width="80" height="3" fill="#fff" />
+      <rect x="40" y="26" width="3" height="30" fill="#fff" />
+      <rect x="117" y="26" width="3" height="30" fill="#fff" />
+      {[34, 42, 50].map((y) => <rect key={y} x="43" y={y} width="74" height="1" fill="#fff" opacity="0.5" />)}
+      <rect x="68" y="66" width="22" height="22" rx="11" fill="#fff" stroke="#1b1b1b" strokeWidth="2" />
+      <rect x="76" y="72" width="6" height="6" fill="#1b1b1b" />
+    </>
+  ),
+  silat: (
+    <>
+      <rect width="160" height="100" fill="#2a1d24" />
+      <rect x="10" y="8" width="28" height="44" fill="#a9322f" />
+      <rect x="122" y="8" width="28" height="44" fill="#a9322f" />
+      <rect y="66" width="160" height="34" fill="#5a3a2a" />
+      <rect y="66" width="160" height="2" fill="#8a5d3f" />
+      <rect x="40" y="32" width="14" height="34" fill="#1b1b1b" />
+      <rect x="42" y="22" width="10" height="10" fill="#e0b080" />
+      <rect x="40" y="18" width="14" height="5" fill="#1b1b1b" />
+      <rect x="54" y="40" width="16" height="5" fill="#1b1b1b" />
+      <rect x="106" y="32" width="14" height="34" fill="#f2f2f2" />
+      <rect x="108" y="22" width="10" height="10" fill="#e0b080" />
+      <rect x="106" y="18" width="14" height="5" fill="#2b2b2b" />
+      <rect x="90" y="52" width="16" height="5" fill="#f2f2f2" />
+      <rect x="40" y="66" width="6" height="12" fill="#1b1b1b" />
+      <rect x="48" y="66" width="6" height="12" fill="#1b1b1b" />
+      <rect x="108" y="66" width="6" height="12" fill="#f2f2f2" />
+      <rect x="116" y="66" width="6" height="12" fill="#f2f2f2" />
+    </>
+  ),
+  tictactoe: (
+    <>
+      <rect width="160" height="100" fill="#173a40" />
+      {[62, 98].map((x) => <rect key={x} x={x} y="12" width="4" height="76" fill="#d9f2ee" />)}
+      {[36, 62].map((y) => <rect key={y} x="30" y={y} width="100" height="4" fill="#d9f2ee" />)}
+      <path d="M38 18l16 14M54 18L38 32" stroke="#ff8fab" strokeWidth="4" fill="none" />
+      <circle cx="80" cy="50" r="9" stroke="#ffd23f" strokeWidth="4" fill="none" />
+      <path d="M106 66l16 14M122 66l-16 14" stroke="#ff8fab" strokeWidth="4" fill="none" />
+      <circle cx="46" cy="75" r="9" stroke="#ffd23f" strokeWidth="4" fill="none" />
+    </>
+  ),
+}
+
+function Scene({ id }) {
+  return (
+    <svg className="cab-scene" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" shapeRendering="crispEdges" aria-hidden="true">
+      {SCENES[id]}
+    </svg>
+  )
+}
+
 const LOAD_MS = 650
 
 // Game select, then a short loading screen, then the game. Switching games from inside also loads.
@@ -231,10 +325,7 @@ export default function Arcade() {
 
   return (
     <section id="arcade" className="page-section">
-      <div className="page-head">
-        <h2>Arcade</h2>
-        <MusicToggle />
-      </div>
+      <PageHead title="Arcade" />
 
       {loading ? (
         <div className="loading-screen" role="status" aria-live="polite">
@@ -264,22 +355,29 @@ export default function Arcade() {
         </div>
       ) : (
         <div className="select">
-          <p className="lead">Pick a game. Each one is a bit of me, as a tiny game.</p>
-          <div className="select-grid">
-            {GAMES.map((g) => (
-              <button
-                key={g.id}
-                className={`cab ${hi === g.id ? 'on' : ''}`}
-                onMouseEnter={() => setHi(g.id)}
-                onFocus={() => setHi(g.id)}
-                onClick={() => pick(g.id)}
-                aria-label={`${g.name}. ${g.story}`}
-              >
-                <span className="cab-emoji">{g.emoji}</span>
-                <span className="cab-name">{g.name}</span>
-                <span className="cab-best">best {best[g.id] || 0}</span>
-              </button>
-            ))}
+          <div className="select-stage">
+            <div className="select-title">
+              <span>Select Game</span>
+              <b className="select-count">{GAMES.length}</b>
+            </div>
+            <div className="select-grid">
+              {GAMES.map((g) => (
+                <button
+                  key={g.id}
+                  className={`cab ${hi === g.id ? 'on' : ''}`}
+                  onMouseEnter={() => setHi(g.id)}
+                  onFocus={() => setHi(g.id)}
+                  onClick={() => pick(g.id)}
+                  aria-label={`${g.name}. ${g.story}`}
+                >
+                  <span className="cab-plaque">{g.name}</span>
+                  <span className="cab-screen">
+                    <Scene id={g.id} />
+                    <span className="cab-best">best {best[g.id] || 0}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
           <div className="select-info" aria-live="polite">
             <strong>{hiDef.emoji} {hiDef.name}</strong>

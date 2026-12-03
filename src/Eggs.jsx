@@ -3,8 +3,7 @@ import { CAT_FRONT, catPal, sprite, REDUCE } from './sprites'
 
 // Easter eggs that live on the whole page.
 //  * press the little cat (or type "meow") and it rains cats you can click to catch
-//  * press the owl (or type "hoot") and the lights go out for 10 seconds. The owl hides and you find it with a lantern
-// The cat and the owl themselves live in Pets.jsx and just fire the events below.
+// The cat and the owl themselves live in Pets.jsx. The owl handles its own press (it dances and flies away).
 
 const GREYS = [
   ['#3d3d42', '#26262a'],
@@ -135,37 +134,8 @@ function Rain({ onDone }) {
   return <canvas ref={ref} className="rain" aria-hidden="true" />
 }
 
-// lights out, with a lantern that follows the pointer
-function Night({ onDone }) {
-  const ref = useRef(null)
-  useEffect(() => {
-    const el = ref.current
-    const set = (x, y) => {
-      el.style.setProperty('--mx', `${x}px`)
-      el.style.setProperty('--my', `${y}px`)
-    }
-    set(window.innerWidth / 2, window.innerHeight / 2)
-    const move = (e) => set(e.clientX, e.clientY)
-    const key = (e) => e.key === 'Escape' && onDone('esc')
-    window.addEventListener('pointermove', move)
-    window.addEventListener('keydown', key)
-    const fade = requestAnimationFrame(() => el.classList.add('on'))
-    const end = setTimeout(() => onDone('timeout'), 10000)
-    return () => {
-      cancelAnimationFrame(fade)
-      clearTimeout(end)
-      window.removeEventListener('pointermove', move)
-      window.removeEventListener('keydown', key)
-    }
-  }, [onDone])
-  return <div ref={ref} className="night" aria-hidden="true" />
-}
-
-const WORDS = { meow: 'rain', hoot: 'night' }
-
 export default function Eggs() {
   const [raining, setRaining] = useState(false)
-  const [night, setNight] = useState(false)
   const [toast, setToast] = useState('')
   const timer = useRef(0)
 
@@ -183,27 +153,6 @@ export default function Eggs() {
     setRaining(true)
   }, [say])
 
-  const nightRef = useRef(false)
-  const startNight = useCallback(() => {
-    if (nightRef.current) return
-    nightRef.current = true
-    setNight(true)
-    say('hoot! The owl is hiding. Find it in 10 seconds, move your cursor or finger to light the way.')
-    window.dispatchEvent(new Event('night-start'))
-  }, [say])
-
-  const stopNight = useCallback(
-    (why) => {
-      if (!nightRef.current) return
-      nightRef.current = false
-      setNight(false)
-      window.dispatchEvent(new Event('night-end'))
-      if (why === 'found') say('You found the owl!')
-      else if (why === 'timeout') say('The owl got away. Press it again to retry.')
-    },
-    [say],
-  )
-
   useEffect(() => {
     let buf = ''
     const onKey = (e) => {
@@ -211,27 +160,19 @@ export default function Eggs() {
       const el = e.target
       if (el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return
       buf = (buf + e.key.toLowerCase()).slice(-8)
-      for (const [word, what] of Object.entries(WORDS)) {
-        if (!buf.endsWith(word)) continue
+      if (buf.endsWith('meow')) {
         buf = ''
-        if (what === 'rain') startRain()
-        else startNight()
-        return
+        startRain()
       }
     }
     window.addEventListener('keydown', onKey)
     window.addEventListener('cat-rain', startRain)
-    window.addEventListener('owl-night', startNight)
-    const found = () => stopNight('found')
-    window.addEventListener('owl-found', found)
     return () => {
-      window.removeEventListener('owl-found', found)
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('cat-rain', startRain)
-      window.removeEventListener('owl-night', startNight)
       clearTimeout(timer.current)
     }
-  }, [startRain, startNight, stopNight])
+  }, [startRain])
 
   const done = (caught) => {
     setRaining(false)
@@ -246,7 +187,6 @@ export default function Eggs() {
           stop
         </button>
       )}
-      {night && <Night onDone={stopNight} />}
       <div className={`toast ${toast ? 'show' : ''}`} role="status" aria-live="polite">
         {toast}
       </div>

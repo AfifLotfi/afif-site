@@ -4,9 +4,10 @@ import { CAT_WALK_A, CAT_WALK_B, CAT_IDLE, CAT_SLEEP, OWL_PERCH, OWL_FLY_A, OWL_
 // A small black cat and a brown owl that live on the page.
 //  * The cat sleeps on the top edge of a card or heading (somewhere you may have to scroll to find),
 //    and now and then wakes up, walks along it, jumps to a nearby ledge, or climbs the screen borders.
-//  * The owl now and then flies in and perches on a heading or card.
-// Press the cat for a rain of cats. Press the owl for night mode, where it hides and you have to find it
-// with a lantern (see Eggs.jsx). Add ?petspeed=8 to the address to fast forward them while testing.
+//  * The owl now and then flies in and perches on a heading or card, but only on the other tabs (not Home).
+//    Sometimes it lands next to the cat, and they have a little moment.
+// Press the cat for a rain of cats. Press the owl and it dances, then flies away. It stays away for a good while
+// after that. Add ?petspeed=8 to the address to fast forward them while testing.
 
 const rand = (a, b) => a + Math.random() * (b - a)
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
@@ -21,12 +22,17 @@ function setImg(img, s) {
   }
 }
 
-export default function Pets() {
+export default function Pets({ owlOk }) {
   const catWrap = useRef(null)
   const catImg = useRef(null)
   const owlWrap = useRef(null)
   const owlImg = useRef(null)
   const owlState = useRef(null)
+  const heartRef = useRef(null)
+  const owlOkRef = useRef(owlOk)
+  useEffect(() => {
+    owlOkRef.current = owlOk
+  }, [owlOk])
 
   useEffect(() => {
     const still = REDUCE()
@@ -47,6 +53,7 @@ export default function Pets() {
     const oi = owlImg.current
     const cw = catWrap.current
     const ow = owlWrap.current
+    const heart = heartRef.current
     const W = () => window.innerWidth
     const H = () => window.innerHeight
     const ledgeEls = () => [...document.querySelectorAll(LEDGES)].filter((el) => el.getBoundingClientRect().width > 90)
@@ -203,6 +210,12 @@ export default function Pets() {
             c.mode = 'sit'
             c.t = 0
             c.until = 0.4
+          } else if (c.after === 'friend') {
+            c.mode = 'sit'
+            c.t = 0
+            c.until = 3.2
+            c.dir = o.x >= c.x ? 1 : -1
+            c.after = ''
           } else if (Math.random() < 0.35 || !decideJump()) sleep()
         }
       } else if (c.mode === 'climb') {
@@ -259,9 +272,8 @@ export default function Pets() {
     }
 
     // =================== owl ===================
-    const o = { mode: 'wait', t: 0, until: rand(5, 9), x: -100, y: -100, sx: 0, sy: 0, ex: 0, ey: 0, dur: 2.4, target: null, fx: 0.5, flap: 0, hide: false, night: false, last: null, found: () => {} }
+    const o = { mode: 'wait', t: 0, until: rand(25, 45), x: -100, y: -100, sx: 0, sy: 0, ex: 0, ey: 0, dur: 2.4, target: null, fx: 0.5, flap: 0, last: null, pressed: false, met: false, hop: 0, heartT: -1 }
     owlState.current = o
-    const ptr = { x: W() / 2, y: H() / 2 }
 
     const visibleEls = () =>
       [...document.querySelectorAll('main h2, main .card')]
@@ -276,7 +288,7 @@ export default function Pets() {
           return o.last
         }
       }
-      return o.hide || o.mode === 'hide' ? o.last : null
+      return null
     }
     const place = (x, y) => {
       ow.style.transform = `translate(${x}px, ${y}px)`
@@ -295,61 +307,70 @@ export default function Pets() {
       o.dur = dur
     }
 
-    // night mode: the owl hides somewhere you are not looking
-    const startHide = () => {
-      o.night = true
-      const far = visibleEls().filter(({ r }) => Math.hypot(r.left + r.width / 2 - ptr.x, r.top - ptr.y) > 260)
-      const list = far.length ? far : visibleEls()
-      if (o.mode === 'wait') {
-        o.sx = Math.random() < 0.5 ? -60 : W() + 60
-        o.sy = rand(H() * 0.1, H() * 0.4)
-        ow.style.visibility = 'visible'
-      } else {
-        o.sx = o.x
-        o.sy = o.y
-      }
-      if (list.length) {
-        o.target = pick(list).el
-        o.fx = rand(0.15, 0.85)
-        o.last = null
-      } else {
-        o.target = null
-        o.last = { x: rand(60, W() - 60), y: rand(120, H() - 60) }
-      }
-      o.hide = true
-      o.mode = 'fly'
-      o.t = 0
-      o.dur = 1.0
-    }
-    const endNight = () => {
-      o.night = false
-      o.hide = false
-      if (o.mode === 'hide') leave(1.4)
-    }
-    o.found = () => {
-      if (o.mode !== 'hide') return
+    // pressed: dance on the spot, then fly away and stay away for a long while
+    const press = () => {
+      if (o.mode !== 'perch' && o.mode !== 'fly') return
       o.mode = 'dance'
       o.t = 0
-      window.dispatchEvent(new Event('owl-found'))
+      o.pressed = true
     }
-    const onMove = (e) => {
-      ptr.x = e.clientX
-      ptr.y = e.clientY
-      if (o.mode === 'hide' && Math.hypot(ptr.x - o.x, ptr.y - (o.y - owl.perch.h / 2)) < 80) o.found()
+    o.press = press
+
+    // the owl and the cat on the same ledge: the cat wakes up and wanders over, then a heart floats up
+    const meet = (dt) => {
+      if (o.heartT >= 0) {
+        o.heartT += dt
+        const hx = (o.x + c.x) / 2
+        const hy = o.y - owl.perch.h - 6 - o.heartT * 14
+        heart.style.transform = `translate(${hx}px, ${hy}px)`
+        heart.style.opacity = String(Math.max(0, 1 - Math.max(0, o.heartT - 1.6) / 0.8))
+        if (o.heartT > 2.4) {
+          o.heartT = -1
+          heart.style.opacity = '0'
+        }
+      }
+      if (o.mode !== 'perch' || o.met || o.hop > 0 || c.surf !== 'ledge' || !o.target || c.el !== o.target || c.mode === 'jump') return
+      const gap = Math.abs(c.x - o.x)
+      if (gap < 54) {
+        o.met = true
+        o.hop = 1.4
+        o.heartT = 0
+        o.until = Math.max(o.until, o.t + 5)
+        c.mode = 'sit'
+        c.t = 0
+        c.until = 3.2
+        c.dir = o.x >= c.x ? 1 : -1
+      } else if (c.mode === 'sleep' || c.mode === 'sit') {
+        // wake up and wander over (only the first time, after a short pause)
+        if (c.mode === 'sleep' && c.t < 1.5) return
+        c.mode = 'walk'
+        c.t = 0
+        c.walkTo = o.x - Math.sign(o.x - c.x) * 30
+        c.after = 'friend'
+      }
     }
 
     const stepOwl = (dt) => {
       const w = W()
       o.t += dt
       if (o.mode === 'wait') {
-        if (!o.night && o.t > o.until) {
-          const list = document.hidden ? [] : visibleEls()
+        if (o.t > o.until) {
+          const list = document.hidden || !owlOkRef.current ? [] : visibleEls()
           if (!list.length) {
             o.t = 0
             o.until = rand(4, 8)
           } else {
-            o.target = pick(list).el
-            o.fx = rand(0.2, 0.8)
+            const pal = list.find(({ el }) => el === c.el && c.surf === 'ledge')
+            if (pal && Math.random() < 0.55) {
+              // land next to the cat
+              o.target = pal.el
+              const side = Math.random() < 0.5 ? -1 : 1
+              o.fx = Math.min(0.9, Math.max(0.1, (c.x - pal.r.left + side * 40) / pal.r.width))
+            } else {
+              o.target = pick(list).el
+              o.fx = rand(0.2, 0.8)
+            }
+            o.met = false
             o.sx = Math.random() < 0.5 ? -60 : w + 60
             o.sy = rand(H() * 0.1, H() * 0.4)
             o.mode = 'fly'
@@ -374,29 +395,22 @@ export default function Pets() {
           if (p >= 1) {
             o.t = 0
             setImg(oi, owl.perch)
-            if (o.hide) {
-              o.mode = 'hide'
-              o.hide = false
-            } else {
-              o.mode = 'perch'
-              o.until = rand(7, 14)
-            }
+            o.mode = 'perch'
+            o.until = rand(9, 16)
           }
         }
       } else if (o.mode === 'perch') {
         const spot = perchSpot()
-        if (!spot || o.t > o.until) leave(1.8)
+        if (!spot || !owlOkRef.current || o.t > o.until) leave(1.8)
         else {
           o.x = spot.x
           o.y = spot.y
-          place(o.x, o.y)
-        }
-      } else if (o.mode === 'hide') {
-        const spot = perchSpot()
-        if (spot) {
-          o.x = spot.x
-          o.y = spot.y
-          place(o.x, o.y)
+          let hopY = 0
+          if (o.hop > 0) {
+            o.hop -= dt
+            hopY = Math.abs(Math.sin(o.hop * 9)) * 8
+          }
+          place(o.x, o.y - hopY)
         }
       } else if (o.mode === 'dance') {
         flyAnim(dt)
@@ -412,7 +426,8 @@ export default function Pets() {
         if (p >= 1) {
           o.mode = 'wait'
           o.t = 0
-          o.until = rand(18, 40)
+          o.until = o.pressed ? rand(110, 170) : rand(45, 90)
+          o.pressed = false
           ow.style.visibility = 'hidden'
         }
       }
@@ -430,30 +445,20 @@ export default function Pets() {
       last = now
       if (!still) stepCat(dt)
       drawCat()
-      if (!still) stepOwl(dt)
+      if (!still) {
+        stepOwl(dt)
+        meet(dt)
+      }
     }
     raf = requestAnimationFrame(loop)
 
-    window.addEventListener('pointermove', onMove)
-    window.addEventListener('pointerdown', onMove)
-    if (!still) {
-      window.addEventListener('night-start', startHide)
-      window.addEventListener('night-end', endNight)
-    }
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerdown', onMove)
-      window.removeEventListener('night-start', startHide)
-      window.removeEventListener('night-end', endNight)
     }
   }, [])
 
   const rain = () => window.dispatchEvent(new Event('cat-rain'))
-  const owlClick = () => {
-    if (owlState.current?.mode === 'hide') owlState.current.found()
-    else window.dispatchEvent(new Event('owl-night'))
-  }
+  const owlClick = () => owlState.current?.press?.()
 
   return (
     <div className="pets" aria-hidden="true">
@@ -463,6 +468,7 @@ export default function Pets() {
           <span className="zzz">z</span>
         </button>
       </div>
+      <span className="pet-heart" ref={heartRef}>♥</span>
       <div className="pet-owl" ref={owlWrap}>
         <button className="pet-btn" tabIndex={-1} onClick={owlClick}>
           <img ref={owlImg} alt="" draggable="false" />
