@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { kits, music, customColours, customInks } from './data'
 import { REDUCE } from './sprites'
+import { ART } from './frontArt'
 
 // ---------- music card ----------
 
@@ -98,13 +99,60 @@ function NowPlaying() {
 
 // ---------- kit room (a tiny, completely fake online shop) ----------
 
-const SPOTIFY_BLUE_MOON = 'https://open.spotify.com/search/blue%20moon%20man%20city'
+// A little sticker on the chest of the custom shirt (a random one each time you flip to the front).
+function FrontArt({ id, name, dy }) {
+  const font = "'Courier New', monospace"
+  const art = ART.find((x) => x.id === id)
+  let body = null
+  if (art?.rows) {
+    const w = art.rows[0].length
+    const h = art.rows.length
+    const u = Math.min(1, 11 / Math.max(w, h))
+    const x0 = 16 - (w * u) / 2
+    const y0 = 15 - (h * u) / 2
+    body = (
+      <>
+        <rect x="8.5" y="8" width="15" height="14" fill="#fff7e6" stroke="#1b1b1b" strokeWidth="0.5" />
+        {art.rows.flatMap((r, j) =>
+          [...r].map((ch, i) => (art.pal[ch] ? <rect key={`${i}-${j}`} x={x0 + i * u} y={y0 + j * u} width={u + 0.02} height={u + 0.02} fill={art.pal[ch]} /> : null)),
+        )}
+      </>
+    )
+  } else if (id === 'e404') {
+    body = (
+      <>
+        <rect x="8" y="9" width="16" height="12" fill="#fff7e6" stroke="#1b1b1b" strokeWidth="0.5" />
+        <text x="16" y="16" textAnchor="middle" fontSize="7" fontWeight="700" fontFamily={font} fill="#e03a3e">404</text>
+        <text x="16" y="19.5" textAnchor="middle" fontSize="2.3" fontWeight="700" fontFamily={font} fill="#1b1b1b">design not found</text>
+      </>
+    )
+  } else if (id === 'tag') {
+    const n = (name || 'YOU').slice(0, 9)
+    body = (
+      <>
+        <rect x="8" y="8" width="16" height="13" fill="#fff7e6" stroke="#1b1b1b" strokeWidth="0.5" />
+        <rect x="8" y="8" width="16" height="3.4" fill="#e03a3e" />
+        <text x="16" y="10.8" textAnchor="middle" fontSize="2.6" fontWeight="700" fontFamily={font} fill="#fff">HELLO</text>
+        <text x="16" y="13.8" textAnchor="middle" fontSize="1.9" fontFamily={font} fill="#1b1b1b">my name is</text>
+        <text x="16" y="18.6" textAnchor="middle" fontSize={Math.min(3.8, 14 / (n.length * 0.62))} fontWeight="700" fontFamily={font} fill="#1b1b1b">{n}</text>
+      </>
+    )
+  } else {
+    body = (
+      <>
+        <rect x="7.5" y="10" width="17" height="9" fill="#fff7e6" stroke="#1b1b1b" strokeWidth="0.5" />
+        <text x="16" y="16" textAnchor="middle" fontSize="3.2" fontWeight="700" fontFamily={font} fill="#1b1b1b">¯\_(~_~)_/¯</text>
+      </>
+    )
+  }
+  return <g transform={`translate(0 ${dy})`}>{body}</g>
+}
 
-// A pixel shirt. Back view shows the name and number, front view shows the chest.
-// On City kits the badge and the sleeve patch are secret buttons.
-function Shirt({ kit, print, side = 'back', onBadge }) {
+// A pixel shirt. The back shows the name and number. The front shows the chest: a band, chevron
+// or sash, and a plain wordmark. No badges or logos, just colours and words.
+function Shirt({ kit, print, side = 'back', art }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
-  const { body, trim, ink = trim, stripe, fade, cut = 'tee', city } = kit
+  const { body, trim, ink = trim, stripe, fade, cut = 'tee', front } = kit
   const fill = fade ? `url(#g${uid})` : body
   const name = (print?.name ?? '').toUpperCase()
   const num = print?.num ?? ''
@@ -123,12 +171,9 @@ function Shirt({ kit, print, side = 'back', onBadge }) {
       ]
   const fs = name.length > 7 ? 3 : 3.6
   const font = "'Courier New', monospace"
-  const key = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      onBadge?.()
-    }
-  }
+  const word = front?.word
+  const design = front?.design ?? 'plain'
+  const wordSize = word ? Math.min(3.6, 17 / (word.length * 0.62)) : 3.6
 
   return (
     <svg className="shirt" viewBox="0 0 32 30" shapeRendering="crispEdges" role="img" aria-label={`${kit.name}, ${side} of the shirt`}>
@@ -182,29 +227,34 @@ function Shirt({ kit, print, side = 'back', onBadge }) {
             {num}
           </text>
         </>
-      ) : (
+      ) : art ? (
+        <FrontArt id={art} name={name} dy={tank ? 2.5 : 0} />
+      ) : tank ? (
         <>
-          {tank && (
-            <text x="16" y="23" textAnchor="middle" fontSize="11" fontWeight="700" fontFamily={font} fill={ink}>
-              {num}
+          {word && (
+            <text x="16" y="17" textAnchor="middle" fontSize={Math.min(3.4, 15 / (word.length * 0.62))} fontWeight="700" fontFamily={font} fill={ink}>
+              {word}
             </text>
           )}
-          {city && (
-            <>
-              <g className="badge-hit" role="button" tabIndex={0} aria-label="Club badge" onClick={onBadge} onKeyDown={key}>
-                <rect x="17" y="6" width="9" height="9" fill="transparent" />
-                <rect x="20" y="7" width="3" height="1" fill={ink} />
-                <rect x="19" y="8" width="5" height="5" fill={ink} />
-                <rect x="20" y="13" width="3" height="1" fill={ink} />
-                <rect x="21" y="9" width="1" height="3" fill={body} />
-                <rect x="20" y="10" width="3" height="1" fill={body} />
+          <text x="16" y="25" textAnchor="middle" fontSize="9" fontWeight="700" fontFamily={font} fill={ink}>
+            {num}
+          </text>
+        </>
+      ) : (
+        <>
+          {design === 'band' && <rect x="6" y="8" width="20" height="3" fill={trim} />}
+          {design === 'chevron' &&
+            [0, 1, 2, 3, 4, 5].map((i) => (
+              <g key={i}>
+                <rect x={6 + i * 2} y={7 + i} width="3" height="1" fill={trim} />
+                <rect x={23 - i * 2} y={7 + i} width="3" height="1" fill={trim} />
               </g>
-              <g className="badge-hit" role="button" tabIndex={0} aria-label="Sleeve patch" onClick={onBadge} onKeyDown={key}>
-                <rect x="0" y="5" width="7" height="7" fill="transparent" />
-                <rect x="1" y="6" width="5" height="4" fill={ink} />
-                <rect x="2" y="7" width="3" height="2" fill={body} />
-              </g>
-            </>
+            ))}
+          {design === 'sash' && Array.from({ length: 9 }, (_, i) => <rect key={i} x={6 + i * 2} y={5 + i * 2} width="4" height="3" fill={trim} />)}
+          {word && design !== 'sash' && (
+            <text x="16" y={design === 'band' ? 18 : design === 'chevron' ? 20 : 15} textAnchor="middle" fontSize={wordSize} fontWeight="700" fontFamily={font} fill={ink}>
+              {word}
+            </text>
           )}
         </>
       )}
@@ -214,7 +264,7 @@ function Shirt({ kit, print, side = 'back', onBadge }) {
 
 const SIZES = ['S', 'M', 'L', 'XL']
 
-function Card({ kit, onAdd, onCity }) {
+function Card({ kit, onAdd }) {
   const [size, setSize] = useState('')
   const [name, setName] = useState(kit.print.name)
   const [num, setNum] = useState(kit.print.num)
@@ -222,12 +272,22 @@ function Card({ kit, onAdd, onCity }) {
   const [inkHex, setInkHex] = useState(kit.ink)
   const [cut, setCut] = useState(kit.cut)
   const [side, setSide] = useState('back')
+  const [artIdx, setArtIdx] = useState(0)
   const [added, setAdded] = useState(false)
   const [nudge, setNudge] = useState(false)
 
   // the shirt as it is right now (the custom one changes with the pickers)
   const look = kit.custom ? { ...kit, body: bodyHex, trim: inkHex, ink: inkHex, cut } : kit
   const print = { name: name.trim().toUpperCase(), num: String(num).trim() }
+
+  // the custom shirt gets a different quirky front every time you flip to it
+  const flip = () => {
+    if (side === 'back') {
+      const next = Math.floor(Math.random() * (ART.length - 1))
+      setArtIdx((i) => (next >= i ? next + 1 : next))
+    }
+    setSide((s) => (s === 'back' ? 'front' : 'back'))
+  }
 
   const add = () => {
     if (!size) {
@@ -243,9 +303,9 @@ function Card({ kit, onAdd, onCity }) {
   return (
     <article className="card kit">
       <div className="kit-art" style={{ background: `color-mix(in srgb, ${look.body} 22%, var(--paper))` }}>
-        <Shirt kit={look} print={print} side={side} onBadge={onCity} />
+        <Shirt kit={look} print={print} side={side} art={kit.custom ? ART[artIdx].id : undefined} />
         <span className="kit-tag">{kit.wish ? 'wishlist' : kit.tag}</span>
-        <button className="flip" onClick={() => setSide((s) => (s === 'back' ? 'front' : 'back'))} aria-label={`Show the ${side === 'back' ? 'front' : 'back'}`}>
+        <button className="flip" onClick={flip} aria-label={`Show the ${side === 'back' ? 'front' : 'back'}`}>
           ↻ {side === 'back' ? 'front' : 'back'}
         </button>
       </div>
@@ -432,48 +492,10 @@ function Drawer({ items, onClose, onQty, onRemove, onClear }) {
   )
 }
 
-// The sticky mini player that shows up for a moment when the City badge is clicked.
-// It never plays anything on its own. With a clip in data.js it plays that, otherwise it links to Spotify.
-function CityPlayer({ onClose }) {
-  const closeRef = useRef(onClose)
-  useEffect(() => {
-    closeRef.current = onClose
-  })
-  useEffect(() => {
-    const t = setTimeout(() => closeRef.current(), 30000)
-    return () => clearTimeout(t)
-  }, [])
-
-  return (
-    <div className="city-player" role="region" aria-label="Now playing">
-      <div className="vinyl spin small" aria-hidden="true">
-        <span />
-      </div>
-      <div className="player-text">
-        <span className="player-label">
-          <Equaliser live /> Now playing
-        </span>
-        <strong className="player-title">Blue Moon</strong>
-        <span className="player-artist">The City anthem</span>
-      </div>
-      {music.cityAudio ? (
-        <audio controls autoPlay src={music.cityAudio} />
-      ) : (
-        <a className="mini open" href={SPOTIFY_BLUE_MOON} target="_blank" rel="noopener noreferrer">
-          Play on Spotify
-        </a>
-      )}
-      <button className="mini" onClick={onClose} aria-label="Close player">
-        ✕
-      </button>
-    </div>
-  )
-}
-
 const FILTERS = ['all', 'football', 'basketball', 'man city', 'custom']
 const FIRST = 6
 
-function KitRoom({ onCity }) {
+function KitRoom() {
   const [filter, setFilter] = useState('all')
   const [more, setMore] = useState(false)
   const [cart, setCart] = useState([])
@@ -515,7 +537,7 @@ function KitRoom({ onCity }) {
       <p className="kit-lead">{'A very "official" online shop for the shirts I love. Nothing is for sale, but the cart works.'}</p>
       <div className="kit-grid">
         {shown.map((k) => (
-          <Card key={k.id} kit={k} onAdd={add} onCity={onCity} />
+          <Card key={k.id} kit={k} onAdd={add} />
         ))}
       </div>
       {filter === 'all' && list.length > FIRST && (
@@ -531,22 +553,12 @@ function KitRoom({ onCity }) {
 }
 
 export default function MoreMe() {
-  const [player, setPlayer] = useState(false)
-
-  // Clicking a City badge flips the whole site to sky blue and shows the player for a moment.
-  // Clicking it again switches back.
-  const toggleCity = () => {
-    const on = document.documentElement.toggleAttribute('data-city')
-    setPlayer(on)
-  }
-
   return (
     <section id="more">
       <h2>More me</h2>
       <p className="lead">What is on repeat, and a few shirts I love.</p>
       <NowPlaying />
-      <KitRoom onCity={toggleCity} />
-      {player && <CityPlayer onClose={() => setPlayer(false)} />}
+      <KitRoom />
     </section>
   )
 }

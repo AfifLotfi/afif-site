@@ -261,10 +261,12 @@ export const community = [
 // Kit room: shirts, drawn in pixel style with colours and names only (no crests or sponsors).
 // Kit room. cut: 'tee' (football) or 'tank' (basketball). body is the shirt colour, trim the edges,
 // ink the name and number. stripe adds vertical stripes, fade turns the body into a top to bottom
-// gradient. city: true marks the shirts whose badge and sleeve patch hide an easter egg.
+// gradient. front sets what the front of the shirt shows (a plain wordmark and a band, chevron or sash).
+// city: true is only used by the Man City filter.
 export const kits = [
   {
     id: 'luka-lakers',
+    front: { word: 'LAKERS' },
     name: 'Doncic Lakers White',
     tag: 'basketball',
     cut: 'tank',
@@ -276,6 +278,7 @@ export const kits = [
   },
   {
     id: 'yamal-coldplay',
+    front: { word: 'BARCA', design: 'plain' },
     name: 'Yamal x Coldplay Clasico',
     tag: 'football',
     cut: 'tee',
@@ -288,6 +291,7 @@ export const kits = [
   },
   {
     id: 'city-home-aguero',
+    front: { word: 'CITY', design: 'band' },
     name: 'City 2019 Home',
     tag: 'football',
     cut: 'tee',
@@ -300,6 +304,7 @@ export const kits = [
   },
   {
     id: 'jordan-bulls-black',
+    front: { word: 'BULLS' },
     name: 'Jordan Bulls Black',
     tag: 'basketball',
     cut: 'tank',
@@ -311,6 +316,7 @@ export const kits = [
   },
   {
     id: 'spain-away-rodri',
+    front: { word: 'ESPANA', design: 'band' },
     name: 'Spain 2026 Away',
     tag: 'football',
     cut: 'tee',
@@ -334,6 +340,7 @@ export const kits = [
   },
   {
     id: 'city-away-kdb',
+    front: { word: 'CITY', design: 'chevron' },
     name: 'City 2019 Away',
     tag: 'football',
     cut: 'tee',
@@ -346,6 +353,7 @@ export const kits = [
   },
   {
     id: 'city-third-silva',
+    front: { word: 'CITY', design: 'plain' },
     name: 'City 2019 Third',
     tag: 'football',
     cut: 'tee',
@@ -359,6 +367,7 @@ export const kits = [
   },
   {
     id: 'argentina-messi',
+    front: { word: 'ARGENTINA', design: 'plain' },
     name: 'Argentina Home',
     tag: 'football',
     cut: 'tee',
@@ -371,6 +380,7 @@ export const kits = [
   },
   {
     id: 'carter-raptors',
+    front: { word: 'RAPTORS' },
     name: 'Carter Raptors Retro',
     tag: 'basketball',
     cut: 'tank',
@@ -382,6 +392,7 @@ export const kits = [
   },
   {
     id: 'turkey-retro',
+    front: { word: 'TURKIYE', design: 'chevron' },
     name: 'Turkey Retro',
     tag: 'football',
     cut: 'tee',
@@ -393,6 +404,7 @@ export const kits = [
   },
   {
     id: 'guler-turkey-away',
+    front: { word: 'TURKIYE', design: 'band' },
     name: 'Turkey 2026 Away',
     tag: 'football',
     cut: 'tee',
@@ -404,6 +416,7 @@ export const kits = [
   },
   {
     id: 'luka-allstar-2020',
+    front: { word: 'ALL-STAR' },
     name: 'Doncic All-Star 2020',
     tag: 'basketball',
     cut: 'tank',
@@ -415,6 +428,7 @@ export const kits = [
   },
   {
     id: 'germany-retro',
+    front: { word: 'GERMANY', design: 'chevron' },
     name: 'Germany Retro Green',
     tag: 'football',
     cut: 'tee',
@@ -426,6 +440,7 @@ export const kits = [
   },
   {
     id: 'curry-warriors',
+    front: { word: 'WARRIORS' },
     name: 'Curry Warriors',
     tag: 'basketball',
     cut: 'tank',
@@ -463,8 +478,5 @@ export const music = {
   lastfmUser: '',
   lastfmKey: '',
   picks: [], // { title, artist, url }
-  // Optional: put a clip you have the rights to in public/ and set its path here (for example
-  // '/afif-site/blue-moon.mp3'). The City badge easter egg will play it. Left empty it links to Spotify.
-  cityAudio: '',
   spotify: 'https://open.spotify.com/user/t8dz00baqpzd9fe7iyz125rlf',
 }
