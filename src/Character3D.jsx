@@ -27,7 +27,7 @@ const REACTS = {
   kindergarten: { dur: 1.7, say: 'vroom vroom!' },
   primary: { dur: 1.6, say: 'catch!' },
   secondary: { dur: 1.6, say: 'shoot!' },
-  poly: { dur: 1.6, say: 'beep beep' },
+  poly: { dur: 1.6, say: 'testing...' },
   ns: { dur: 1.9, say: 'sir, yes sir!' },
   uni: { dur: 1.9, say: 'compiling...' },
 }
@@ -580,7 +580,6 @@ export default function Character3D({ stages, index }) {
           }
         } else if (react.id === 'poly') {
           aim(armL, -2.0 + Math.sin(a * 18) * 0.08, 0, 0.15)
-          rig.head.rotation.z = Math.sin(a * 10) * 0.18 * e
         } else if (react.id === 'ns') {
           rig.props.rifle.visible = false
           aim(armL, -2.2, 0, 0.5)
