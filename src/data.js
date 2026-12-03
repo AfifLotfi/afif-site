@@ -247,11 +247,12 @@ export const community = [
     title: 'SITTA Society',
     where: 'Singapore Institute of Technology, 2025 to now',
     years: '2025 to now',
-    blurb: 'On the EXCO at SIT, first looking after members as Welfare Officer and now running the Public Relations side.',
+    blurb: 'A student-led Muslim community started by SIT students in 2019, with a vision to cultivate People of the Heart. We create spaces for connection, reflection and service through dialogue sessions, community initiatives and collaborations with external partners.',
     roles: [
       { when: 'Sep 2025 to Aug 2026', what: 'Welfare Officer' },
       { when: 'Sep 2026 to now', what: 'Public Relations Officer' },
     ],
+    extra: 'As PRO I look after how SITTA communicates, from our posts and messaging to our relationships with partners and the wider community. Before that, as Welfare Officer, I took care of the internal wellbeing of the EXCO.',
     color: '#ffc9de',
     photos: ['./photos/sitta-1.jpg', './photos/sitta-2.jpg', './photos/sitta-3.jpg', './photos/sitta-4.jpg'].map((p) => `${p}?v=${PHOTO_VERSION}`),
   },
