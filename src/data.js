@@ -123,7 +123,7 @@ const stageList = [
 
 // Photos get a version tag so browsers fetch a replaced photo instead of showing a cached old one.
 // Bump PHOTO_VERSION whenever a photo is swapped for a new image with the same file name.
-const PHOTO_VERSION = 4
+const PHOTO_VERSION = 5
 export const stages = stageList.map((s) => ({ ...s, photos: s.photos.map((p) => `${p}?v=${PHOTO_VERSION}`) }))
 
 // The lead project. The team is credited by name in the photo caption, with their consent via Afif.
