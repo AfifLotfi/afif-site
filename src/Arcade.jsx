@@ -292,6 +292,7 @@ export default function Arcade() {
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
+
   const launch = (id) => {
     clearTimeout(timer.current)
     setLoading(id)
@@ -306,6 +307,26 @@ export default function Arcade() {
     setLoading(null)
     setView(null)
   }
+
+  // the terminal's "play <game>" command: it leaves the id here, or sends an event if the arcade is already open
+  useEffect(() => {
+    const start = (id) => {
+      if (!GAMES.some((g) => g.id === id)) return
+      setHi(id)
+      launch(id)
+    }
+    if (window.afifPlay) {
+      const id = window.afifPlay
+      window.afifPlay = null
+      start(id)
+    }
+    const on = (e) => {
+      window.afifPlay = null
+      start(e.detail)
+    }
+    window.addEventListener('afif-play', on)
+    return () => window.removeEventListener('afif-play', on)
+  }, []) // eslint-disable-line
 
   const onBest = (id, score) => {
     setBest((b) => {

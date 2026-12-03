@@ -6,6 +6,7 @@ import KitShop from './KitShop'
 import Links from './Links'
 import PageHead from './Music'
 import PlacesMap from './PlacesMap'
+import Terminal from './Terminal'
 import Eggs from './Eggs'
 import Pets from './Pets'
 import MoonSplit from './MoonSplit'
@@ -477,9 +478,13 @@ export default function App() {
           {tab === 'links' && <Links />}
         </div>
       </main>
-      <footer className="site-foot">Made by &apos;Afif, mostly for fun. {YEAR}</footer>
+      <footer className="site-foot">
+        Made by &apos;Afif, mostly for fun. {YEAR}
+        <span className="term-hint"> · press <kbd>/</kbd> for the terminal</span>
+      </footer>
       <Eggs />
       <Pets owlOk={tab !== ''} />
+      <Terminal tab={tab} go={go} dark={dark} setDark={setDark} />
     </>
   )
 }
