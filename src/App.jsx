@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { profile, stages, featuredProject, sideProjects, schoolWork, community, notes, links } from './data'
 import Character3D from './Character3D'
 import Arcade from './Arcade'
-import OffClock from './OffClock'
-import Eggs, { FooterCritters } from './Eggs'
+import MoreMe from './MoreMe'
+import Eggs from './Eggs'
+import Pets from './Pets'
 import MoonSplit from './MoonSplit'
 
 function useTypewriter(words, speed = 70, pause = 1400) {
@@ -75,10 +76,10 @@ function Hero() {
       <p className="hint">Scroll down to watch me grow up ↓</p>
       <nav className="chips">
         <a href="#story">timeline</a>
-        <a href="#projects">projects</a>
         <a href="#community">community</a>
+        <a href="#projects">projects</a>
         <a href="#arcade">arcade</a>
-        <a href="#offclock">off the clock</a>
+        <a href="#more">more me</a>
         <a href="#notes">notes</a>
         <a href="#links">say hi</a>
       </nav>
@@ -389,10 +390,10 @@ const YEAR = new Date().getFullYear()
 
 const NAV_SECTIONS = [
   ['story', 'timeline'],
-  ['projects', 'projects'],
   ['community', 'community'],
+  ['projects', 'projects'],
   ['arcade', 'arcade'],
-  ['offclock', 'off the clock'],
+  ['more', 'more me'],
   ['notes', 'notes'],
   ['links', 'say hi'],
 ]
@@ -474,18 +475,16 @@ export default function App() {
       <main className="wide">
         <Hero />
         <Story />
-        <Projects />
         <Community />
+        <Projects />
         <Arcade />
-        <OffClock />
+        <MoreMe />
         <Notes />
         <Links />
       </main>
-      <footer>
-        <FooterCritters />
-        Made by &apos;Afif, mostly for fun. {YEAR}
-      </footer>
+      <footer>Made by &apos;Afif, mostly for fun. {YEAR}</footer>
       <Eggs />
+      <Pets />
     </>
   )
 }
