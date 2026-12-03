@@ -573,7 +573,7 @@ main.wide { padding-top: calc(var(--nav-h, 56px) + 1.5rem); }
 .pin-wrap.sel { z-index: 900 !important; }
 .pin-wrap.sel .pin { transform: scale(1.35); box-shadow: 3px 3px 0 #1b1b1b, 0 0 0 4px rgba(255, 210, 63, 0.7); }
 .map-main { display: flex; flex-direction: column; gap: 0.9rem; min-width: 0; }
-.map-wrap { position: relative; }
+.map-wrap { position: relative; isolation: isolate; }
 .map-all { position: absolute; left: 0.7rem; bottom: 1.9rem; z-index: 500; font: inherit; font-weight: 800; font-size: 0.78rem; padding: 0.2rem 0.8rem; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
 .map-box { height: min(52vh, 460px); min-height: 300px; border: 3px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; background: #e8eef3; z-index: 0; }
 html[data-theme='dark'] .map-box .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9); }
@@ -588,7 +588,7 @@ html[data-theme='dark'] .map-box { background: #1b2230; }
 @media (prefers-reduced-motion: reduce) { .place-card, .stage[data-flash] .card, #community[data-flash] { animation: none; } }
 
 /* Mini terminal (press / on a computer) */
-.term { position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; height: min(48vh, 380px); display: flex; flex-direction: column; background: #0e1016; color: #d7dae0; border-top: 4px solid var(--accent); font: 0.86rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; animation: termUp 0.18s ease-out; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35); }
+.term { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10000; height: min(48vh, 380px); display: flex; flex-direction: column; background: #0e1016; color: #d7dae0; border-top: 4px solid var(--accent); font: 0.86rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; animation: termUp 0.18s ease-out; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35); }
 @keyframes termUp { from { transform: translateY(40%); opacity: 0; } }
 .term-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0.9rem; background: #1a1d27; color: #9aa0ad; font-size: 0.78rem; }
 .term-bar button { font: inherit; color: #d7dae0; background: transparent; border: 1px solid #4a4f5e; border-radius: 6px; padding: 0 0.5rem; cursor: pointer; }
