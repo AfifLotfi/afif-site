@@ -59,7 +59,7 @@ a { color: inherit; }
   animation: wiggle 3.5s ease-in-out infinite;
 }
 .avatar:active { transform: scale(0.94); }
-.face { font-size: 4rem; line-height: 1; }
+.face { font-size: 4rem; line-height: 1; color: #1b1b1b; }
 .bubble {
   position: absolute; top: -14px; right: -64px;
   background: var(--paper); color: var(--ink);
@@ -109,7 +109,7 @@ a { color: inherit; }
 .project h3 { margin-bottom: 0.5rem; }
 .project p { margin: 0 0 1rem; }
 /* featured project */
-.team-photo { margin: 0.5rem auto 1rem; max-width: 640px; background: #fff; padding: 0.5rem 0.5rem 0.6rem; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-1deg); }
+.team-photo { margin: 0.5rem auto 1rem; max-width: 640px; background: #fff; padding: 0.5rem 0.5rem 0.6rem; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-1deg); color: #1b1b1b; }
 .team-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .team-photo figcaption { margin-top: 0.5rem; font-size: 0.85rem; font-weight: 700; text-align: center; }
 .featured { background: #a5d8ff; color: #1b1b1b; margin-top: 1rem; padding: 1.5rem; }
@@ -120,7 +120,7 @@ a { color: inherit; }
 .path, .role { margin: 0; padding-left: 1.2rem; }
 .path li, .role li { margin: 0.35rem 0; }
 .path { list-style: none; padding-left: 0; }
-.path b { display: inline-block; background: #fff; border: 2px solid #1b1b1b; border-radius: 6px; padding: 0 0.4rem; margin-right: 0.3rem; font-family: ui-monospace, monospace; }
+.path b { display: inline-block; background: #fff; border: 2px solid #1b1b1b; border-radius: 6px; padding: 0 0.4rem; margin-right: 0.3rem; font-family: ui-monospace, monospace; color: #1b1b1b; }
 .featured-cols { display: grid; gap: 1.2rem; margin: 0.5rem 0 1rem; }
 .feat-polaroids { margin: 0; justify-content: center; }
 .featured-link { display: inline-block; margin-top: 1rem; font-weight: 800; color: #1b1b1b; }
@@ -128,7 +128,7 @@ a { color: inherit; }
   .featured-cols { grid-template-columns: 1.4fr 1fr; align-items: center; }
 }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tags span { font-size: 0.78rem; font-weight: 700; background: #fff; border: 2px solid #1b1b1b; border-radius: 999px; padding: 0.05rem 0.6rem; }
+.tags span { font-size: 0.78rem; font-weight: 700; background: #fff; border: 2px solid #1b1b1b; border-radius: 999px; padding: 0.05rem 0.6rem; color: #1b1b1b; }
 
 .notes { display: grid; gap: 1rem; margin-top: 1rem; }
 .note { padding: 0; overflow: hidden; }
@@ -328,12 +328,12 @@ main.wide { max-width: 1040px; }
 
 /* timeline extras and community */
 .extras { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.88rem; line-height: 1.35; opacity: 0.85; }
-.extras b { display: inline-block; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 0.5rem; margin-right: 0.3rem; font-size: 0.75rem; }
+.extras b { display: inline-block; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 0 0.5rem; margin-right: 0.3rem; font-size: 0.75rem; color: #1b1b1b; }
 .community { background: var(--c); color: #1b1b1b; transform: rotate(var(--r)); }
 .community h3 { margin: 0 0 0.2rem; font-size: 1.35rem; }
 .community .where { margin: 0 0 0.6rem; font-weight: 700; opacity: 0.8; }
 .roles { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; gap: 0.4rem; }
-.roles b { display: inline-block; background: #fff; border: 2px solid #1b1b1b; border-radius: 6px; padding: 0 0.4rem; margin-right: 0.3rem; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+.roles b { display: inline-block; background: #fff; border: 2px solid #1b1b1b; border-radius: 6px; padding: 0 0.4rem; margin-right: 0.3rem; font-family: ui-monospace, monospace; font-size: 0.85rem; color: #1b1b1b; }
 
 /* community photo wall: two per row so four photos sit in a tidy 2x2 */
 .community .polaroids { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
