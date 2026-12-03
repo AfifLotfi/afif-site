@@ -235,23 +235,27 @@ const SCENES = {
   ),
   silat: (
     <>
-      <rect width="160" height="100" fill="#2a1d24" />
-      <rect x="10" y="8" width="28" height="44" fill="#a9322f" />
-      <rect x="122" y="8" width="28" height="44" fill="#a9322f" />
-      <rect y="66" width="160" height="34" fill="#5a3a2a" />
-      <rect y="66" width="160" height="2" fill="#8a5d3f" />
-      <rect x="40" y="32" width="14" height="34" fill="#1b1b1b" />
-      <rect x="42" y="22" width="10" height="10" fill="#e0b080" />
-      <rect x="40" y="18" width="14" height="5" fill="#1b1b1b" />
-      <rect x="54" y="40" width="16" height="5" fill="#1b1b1b" />
-      <rect x="106" y="32" width="14" height="34" fill="#f2f2f2" />
-      <rect x="108" y="22" width="10" height="10" fill="#e0b080" />
-      <rect x="106" y="18" width="14" height="5" fill="#2b2b2b" />
-      <rect x="90" y="52" width="16" height="5" fill="#f2f2f2" />
-      <rect x="40" y="66" width="6" height="12" fill="#1b1b1b" />
-      <rect x="48" y="66" width="6" height="12" fill="#1b1b1b" />
-      <rect x="108" y="66" width="6" height="12" fill="#f2f2f2" />
-      <rect x="116" y="66" width="6" height="12" fill="#f2f2f2" />
+      <rect width="160" height="100" fill="#ecebe8" />
+      <rect y="40" width="160" height="14" fill="#c4262e" />
+      <rect y="54" width="160" height="46" fill="#2f6fd1" />
+      <rect x="138" y="54" width="22" height="10" fill="#f2cf3c" />
+      <ellipse cx="80" cy="76" rx="74" ry="18" fill="none" stroke="#fff" strokeWidth="2" />
+      <rect x="52" y="30" width="14" height="34" fill="#1a1a1a" />
+      <rect x="54" y="20" width="10" height="10" fill="#e0b080" />
+      <rect x="52" y="16" width="14" height="5" fill="#1a1a1a" />
+      <rect x="52" y="36" width="14" height="18" fill="#2c62e0" />
+      {[40, 44, 48, 52].map((y) => <rect key={y} x="52" y={y} width="14" height="1.5" fill="#173c99" />)}
+      <rect x="66" y="40" width="14" height="5" fill="#1a1a1a" />
+      <rect x="94" y="30" width="14" height="34" fill="#1a1a1a" />
+      <rect x="96" y="20" width="10" height="10" fill="#d8a273" />
+      <rect x="94" y="16" width="14" height="5" fill="#222" />
+      <rect x="94" y="36" width="14" height="18" fill="#d62828" />
+      {[40, 44, 48, 52].map((y) => <rect key={y} x="94" y={y} width="14" height="1.5" fill="#8f1717" />)}
+      <rect x="80" y="44" width="14" height="5" fill="#1a1a1a" />
+      <rect x="52" y="64" width="6" height="12" fill="#1a1a1a" />
+      <rect x="60" y="64" width="6" height="12" fill="#1a1a1a" />
+      <rect x="94" y="64" width="6" height="12" fill="#1a1a1a" />
+      <rect x="102" y="64" width="6" height="12" fill="#1a1a1a" />
     </>
   ),
   tictactoe: (

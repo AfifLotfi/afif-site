@@ -10,21 +10,29 @@ const FLOOR = 118
 const PX = 78
 const OX = 162
 const HOLD = 5
-const SASHES = ['#c1121f', '#2a9d8f', '#7b2cbf', '#f4a300']
+// Competition look: both fighters in black with a striped protective vest, one red and one blue,
+// on a blue mat inside a white ring, with a yellow mat patch and a red board behind.
+const VEST_RED = ['#d62828', '#8f1717']
+const VEST_BLUE = ['#2c62e0', '#173c99']
 const K = 2
 
 function fighter(c, x, y, o) {
-  const { dir = 1, pose = 'idle', suit, sash, skin, hair, hurt = false } = o
+  const { dir = 1, pose = 'idle', suit, vest, skin, hair, hurt = false } = o
   const body = hurt ? '#ff8a8a' : suit
   // rectangle in the fighter's own units, mirrored by facing direction
   const R = (dx, w, ry, h, col) => {
     const ww = w * K
     px(c, dir > 0 ? x + dx * K : x - dx * K - ww, y + ry * K, ww, h * K, col)
   }
+  // protective vest: a solid block with darker bands across it, like the real thing
+  const V = (dx, w, ry, h) => {
+    R(dx, w, ry, h, hurt ? '#ffc4c4' : vest[0])
+    for (let r = 1; r < h; r += 3) R(dx, w, ry + r, 1, hurt ? '#ff9a9a' : vest[1])
+  }
   if (pose === 'down') {
     R(0, 12, -5, 5, body)
     R(-13, 14, -8, 8, body)
-    R(-13, 14, -4, 2, sash)
+    V(-12, 12, -8, 8)
     R(-21, 8, -9, 8, skin)
     R(-22, 4, -10, 4, hair)
     return
@@ -49,10 +57,10 @@ function fighter(c, x, y, o) {
   }
   // torso, sash, head
   R(L(-4), 9, -25, 13, body)
-  R(L(-4), 9, -15, 2, sash)
+  V(L(-4), 9, -24, 11)
   R(L(-3), 7, -33, 8, skin)
   R(L(-3), 7, -34, 3, hair)
-  R(L(-4), 9, -31, 1, sash)
+  R(L(-4), 9, -31, 1, '#fff') // headband
   R(L(2), 1, -30, 1, '#111')
   // arms
   if (pose === 'punch') {
@@ -248,19 +256,28 @@ export function createSilat() {
       }
     },
     draw(c, g) {
-      px(c, 0, 0, W, H, '#2a1810')
-      for (let x = 0; x < W; x += 20) px(c, x, 0, 1, 100, 'rgba(0,0,0,0.25)')
-      px(c, 84, 4, 72, 14, '#b3202a')
-      px(c, 84, 4, 72, 1, '#ffd23f')
-      px(c, 84, 17, 72, 1, '#ffd23f')
-      txt(c, 'SILAT', 120, 7, '#ffd23f', { align: 'center', size: 8, shadow: '#5a0d12' })
-      px(c, 0, 106, W, 44, '#8a5a33')
-      for (let y = 112; y < H; y += 10) px(c, 0, y, W, 1, 'rgba(0,0,0,0.15)')
-      px(c, 0, 106, W, 2, '#c99a62')
-      const pal = SASHES[(s.round - 1) % SASHES.length]
+      // backdrop: white banner wall, red boards, then the blue mat
+      px(c, 0, 0, W, 66, '#ecebe8')
+      px(c, 118, 0, 2, 66, 'rgba(0,0,0,0.08)')
+      px(c, 0, 66, W, 22, '#c4262e')
+      px(c, 0, 66, W, 2, 'rgba(255,255,255,0.25)')
+      px(c, 84, 8, 72, 14, '#1f3f8f')
+      px(c, 84, 8, 72, 1, '#ffd23f')
+      px(c, 84, 21, 72, 1, '#ffd23f')
+      txt(c, 'SILAT', 120, 11, '#ffffff', { align: 'center', size: 8, shadow: '#0e2358' })
+      px(c, 0, 88, W, H - 88, '#2f6fd1')
+      for (let x = 0; x < W; x += 30) px(c, x, 88, 1, H - 88, 'rgba(0,0,40,0.18)')
+      for (let y = 104; y < H; y += 16) px(c, 0, y, W, 1, 'rgba(0,0,40,0.14)')
+      px(c, 208, 88, 32, 16, '#f2cf3c') // yellow mat patch
+      px(c, 208, 103, 32, 1, 'rgba(0,0,0,0.2)')
+      // the white fighting ring, seen from a low angle so it is a wide oval
+      for (let a = 0; a < 360; a += 1) {
+        const r = (a * Math.PI) / 180
+        px(c, Math.round(120 + 112 * Math.cos(r)), Math.round(116 + 30 * Math.sin(r)), 2, 2, '#ffffff')
+      }
       const lx = s.lunge > 0 ? 12 * Math.sin((s.lunge / 0.35) * Math.PI) : 0
-      fighter(c, OX, FLOOR, { dir: -1, pose: s.oPose, suit: '#ececec', sash: pal, skin: '#d8a273', hair: '#222', hurt: s.oFlash > 0 })
-      fighter(c, PX + lx, FLOOR, { dir: 1, pose: s.pPose, suit: '#171717', sash: '#d4a017', skin: SKIN, hair: '#17120f', hurt: s.pFlash > 0 })
+      fighter(c, OX, FLOOR, { dir: -1, pose: s.oPose, suit: '#1a1a1a', vest: VEST_RED, skin: '#d8a273', hair: '#222', hurt: s.oFlash > 0 })
+      fighter(c, PX + lx, FLOOR, { dir: 1, pose: s.pPose, suit: '#1a1a1a', vest: VEST_BLUE, skin: SKIN, hair: '#17120f', hurt: s.pFlash > 0 })
       // prompts
       const bar = (x, u, col) => {
         px(c, x - 20, 36, 40, 6, '#1b1b1b')
@@ -280,7 +297,7 @@ export function createSilat() {
       // score
       txt(c, `YOU ${s.me}`, 6, 4, '#fff')
       txt(c, `CPU ${s.cpu}`, 234, 4, '#fff', { align: 'right' })
-      txt(c, `ROUND ${s.round}`, 120, 20, 'rgba(255,255,255,0.7)', { align: 'center', size: 6, shadow: null })
+      txt(c, `ROUND ${s.round}`, 120, 24, 'rgba(20,20,50,0.75)', { align: 'center', size: 6, shadow: null })
       void g
     },
   }
