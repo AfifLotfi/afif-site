@@ -475,7 +475,7 @@ export default function App() {
           {tab === 'links' && <Links />}
         </div>
       </main>
-      <footer>Made by &apos;Afif, mostly for fun. {YEAR}</footer>
+      <footer className="site-foot">Made by &apos;Afif, mostly for fun. {YEAR}</footer>
       <Eggs />
       <Pets owlOk={tab !== ''} />
     </>
