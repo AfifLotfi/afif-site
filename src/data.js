@@ -212,14 +212,14 @@ export const notes = [
 
 // Fill in the real URLs. Anything left as '#' still renders but goes nowhere.
 export const links = [
-  { label: 'GitHub', handle: '@AfifLotfi', href: 'https://github.com/AfifLotfi', emoji: '🐙' },
-  { label: 'LinkedIn', handle: 'muhammad-afif-jarhom', href: 'https://www.linkedin.com/in/muhammad-afif-jarhom', emoji: '💼' },
-  { label: 'Instagram', handle: '@afif.jarhom', href: 'https://www.instagram.com/afif.jarhom/', emoji: '📸' },
-  { label: 'TikTok', handle: '@hickbubs', href: 'https://www.tiktok.com/@hickbubs', emoji: '🎵' },
-  { label: 'X', handle: '@its_afiffff', href: 'https://twitter.com/its_afiffff', emoji: '🍃' },
-  { label: 'Spotify', handle: 'what I am listening to', href: 'https://open.spotify.com/user/t8dz00baqpzd9fe7iyz125rlf', emoji: '🎼' },
-  { label: 'Email', handle: 'afif.jarhom@gmail.com', href: 'mailto:afif.jarhom@gmail.com', emoji: '✉️' },
-  { label: 'Linktree', handle: 'linktr.ee/itsafif', href: 'https://linktr.ee/itsafif', emoji: '🌳' },
+  { label: 'GitHub', handle: '@AfifLotfi', href: 'https://github.com/AfifLotfi', icon: 'code', color: '#c5f6fa' },
+  { label: 'LinkedIn', handle: 'muhammad-afif-jarhom', href: 'https://www.linkedin.com/in/muhammad-afif-jarhom', icon: 'case', color: '#a5d8ff' },
+  { label: 'Instagram', handle: '@afif.jarhom', href: 'https://www.instagram.com/afif.jarhom/', icon: 'camera', color: '#ffc9de' },
+  { label: 'TikTok', handle: '@hickbubs', href: 'https://www.tiktok.com/@hickbubs', icon: 'phone', color: '#d0bfff' },
+  { label: 'X', handle: '@its_afiffff', href: 'https://twitter.com/its_afiffff', icon: 'chat', color: '#e9ecef' },
+  { label: 'Spotify', handle: 'what I am listening to', href: 'https://open.spotify.com/user/t8dz00baqpzd9fe7iyz125rlf', icon: 'phones', color: '#b2f2bb' },
+  { label: 'Email', handle: 'afif.jarhom@gmail.com', href: 'mailto:afif.jarhom@gmail.com', icon: 'mail', color: '#ffec99' },
+  { label: 'Linktree', handle: 'linktr.ee/itsafif', href: 'https://linktr.ee/itsafif', icon: 'tree', color: '#d8f5a2' },
 ]
 
 // Community and leadership. Photos go in the photos array of each entry (public/photos/...).

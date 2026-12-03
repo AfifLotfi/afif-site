@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { profile, stages, featuredProject, sideProjects, schoolWork, community, notes, links } from './data'
+import { profile, stages, featuredProject, sideProjects, schoolWork, community, notes } from './data'
 import Character3D from './Character3D'
 import Arcade from './Arcade'
-import MoreMe from './MoreMe'
+import KitShop from './KitShop'
+import Links from './Links'
 import Eggs from './Eggs'
 import Pets from './Pets'
 import MoonSplit from './MoonSplit'
@@ -74,15 +75,6 @@ function Hero() {
         <span className="caret" />
       </p>
       <p className="hint">Scroll down to watch me grow up ↓</p>
-      <nav className="chips">
-        <a href="#story">timeline</a>
-        <a href="#community">community</a>
-        <a href="#projects">projects</a>
-        <a href="#arcade">arcade</a>
-        <a href="#more">more me</a>
-        <a href="#notes">notes</a>
-        <a href="#links">say hi</a>
-      </nav>
     </header>
   )
 }
@@ -345,8 +337,10 @@ function Projects() {
 function Notes() {
   const [open, setOpen] = useState(0)
   return (
-    <section id="notes">
-      <h2>Notes</h2>
+    <section id="notes" className="page-section">
+      <div className="page-head">
+        <h2>Notes</h2>
+      </div>
       <div className="notes">
         {notes.map((n, idx) => (
           <article className={`card note ${open === idx ? 'open' : ''}`} key={n.title}>
@@ -363,98 +357,79 @@ function Notes() {
   )
 }
 
-function Links() {
-  return (
-    <section id="links">
-      <h2>Say hi</h2>
-      <div className="links">
-        {links.map((l) => (
-          <a
-            key={l.label}
-            className="card link"
-            href={l.href}
-            target={l.href.startsWith('http') ? '_blank' : undefined}
-            rel="noreferrer"
-          >
-            <span className="emoji">{l.emoji}</span>
-            <strong>{l.label}</strong>
-            <small>{l.handle}</small>
-          </a>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 const YEAR = new Date().getFullYear()
 
-const NAV_SECTIONS = [
-  ['story', 'timeline'],
-  ['community', 'community'],
-  ['projects', 'projects'],
+const TABS = [
+  ['', 'professional', 'work'],
   ['arcade', 'arcade'],
-  ['more', 'more me'],
+  ['kits', 'kit room'],
   ['notes', 'notes'],
-  ['links', 'say hi'],
+  ['links', 'links'],
 ]
 
-// Sticky bar that slides in after the hero, with jump links and the current section highlighted.
-function TopNav() {
-  const [show, setShow] = useState(false)
-  const [section, setSection] = useState('')
-  const barRef = useRef(null)
+const tabFromHash = () => {
+  const h = window.location.hash.replace(/^#\/?/, '')
+  return TABS.some(([id]) => id === h) ? h : ''
+}
 
-  useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 360)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+// The main bar: always on screen, one tab per page, with the theme switch tucked in at the end.
+function TopNav({ tab, go, dark, toggle }) {
+  const barRef = useRef(null)
 
   // Tell the rest of the page how tall the bar is, so the sticky character and anchor jumps clear it.
   useEffect(() => {
     const root = document.documentElement
     const bar = barRef.current
-    if (!bar) return
-    const apply = () => root.style.setProperty('--nav-h', show ? `${bar.offsetHeight}px` : '0px')
+    const apply = () => root.style.setProperty('--nav-h', `${bar.offsetHeight}px`)
     apply()
     const ro = new ResizeObserver(apply)
     ro.observe(bar)
     return () => ro.disconnect()
-  }, [show])
-
-  useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id)),
-      { rootMargin: '-30% 0px -60% 0px', threshold: 0 },
-    )
-    NAV_SECTIONS.forEach(([id]) => {
-      const el = document.getElementById(id)
-      if (el) obs.observe(el)
-    })
-    return () => obs.disconnect()
   }, [])
 
   return (
-    <nav className={`topbar ${show ? 'show' : ''}`} ref={barRef} aria-label="Quick navigation" aria-hidden={!show}>
+    <nav className="topbar" ref={barRef} aria-label="Main navigation">
       <div className="bar-row">
-        <a
-          href="#top"
-          className="brand"
-          tabIndex={show ? 0 : -1}
-          onClick={(e) => (e.preventDefault(), window.scrollTo({ top: 0, behavior: 'smooth' }))}
-        >
+        <a href="#/" className="brand" onClick={(e) => (e.preventDefault(), go(''))}>
           &apos;Afif
         </a>
-        <div className="bar-links">
-          {NAV_SECTIONS.map(([id, label]) => (
-            <a key={id} href={`#${id}`} tabIndex={show ? 0 : -1} className={section === id ? 'on' : ''}>
-              {label}
+        <div className="bar-links" role="tablist">
+          {TABS.map(([id, label, short]) => (
+            <a
+              key={id}
+              href={`#/${id}`}
+              role="tab"
+              aria-selected={tab === id}
+              className={tab === id ? 'on' : ''}
+              onClick={(e) => (e.preventDefault(), go(id))}
+            >
+              {short ? (
+                <>
+                  <span className="lab-long">{label}</span>
+                  <span className="lab-short">{short}</span>
+                </>
+              ) : (
+                label
+              )}
             </a>
           ))}
         </div>
+        <button className="theme" onClick={toggle} aria-label="Toggle theme">
+          {dark ? '☀️' : '🌙'}
+        </button>
       </div>
     </nav>
+  )
+}
+
+function Professional() {
+  return (
+    <>
+      <Hero />
+      <Story />
+      <Community />
+      <Projects />
+    </>
   )
 }
 
@@ -462,25 +437,42 @@ export default function App() {
   const [dark, setDark] = useState(
     () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
   )
+  const [tab, setTab] = useState(tabFromHash)
+
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   }, [dark])
 
+  useEffect(() => {
+    const onHash = () => setTab(tabFromHash())
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  // every tab opens at the top
+  useEffect(() => {
+    const root = document.documentElement
+    const prev = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
+    window.scrollTo(0, 0)
+    root.style.scrollBehavior = prev
+  }, [tab])
+
+  const go = useCallback((id) => {
+    window.location.hash = id ? `#/${id}` : '#/'
+  }, [])
+
   return (
     <>
-      <button className="theme" onClick={() => setDark((d) => !d)} aria-label="Toggle theme">
-        {dark ? '☀️' : '🌙'}
-      </button>
-      <TopNav />
+      <TopNav tab={tab} go={go} dark={dark} toggle={() => setDark((d) => !d)} />
       <main className="wide">
-        <Hero />
-        <Story />
-        <Community />
-        <Projects />
-        <Arcade />
-        <MoreMe />
-        <Notes />
-        <Links />
+        <div className="page" key={tab}>
+          {tab === '' && <Professional />}
+          {tab === 'arcade' && <Arcade />}
+          {tab === 'kits' && <KitShop />}
+          {tab === 'notes' && <Notes />}
+          {tab === 'links' && <Links />}
+        </div>
       </main>
       <footer>Made by &apos;Afif, mostly for fun. {YEAR}</footer>
       <Eggs />

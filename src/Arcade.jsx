@@ -5,6 +5,7 @@ import { createFootball } from './games/football.js'
 import { createSilat } from './games/silat.js'
 import { createTicTacToe } from './games/tictactoe.js'
 import { W, H } from './games/engine.js'
+import MusicToggle from './Music'
 
 const SPACE = { ' ': 'action', Enter: 'action' }
 
@@ -14,7 +15,8 @@ const GAMES = [
     emoji: '🏑',
     name: 'Floorball',
     make: createFloorball,
-    blurb: 'Played this from Primary 3 to Poly year 1. Shoot when the cross is away from the goalie. 5 shots.',
+    story: 'Played this from Primary 3 all the way to Poly Year 1.',
+    how: 'Shoot when the cross is away from the goalie. 5 shots.',
     keys: SPACE,
     rows: [{ buttons: [{ label: 'Shoot', name: 'action', hint: 'Space' }] }],
   },
@@ -23,7 +25,8 @@ const GAMES = [
     emoji: '🏀',
     name: 'Basketball',
     make: createBasketball,
-    blurb: 'Big Luka Doncic fan, so it is stepback threes. Stop the meter in the green. 10 shots.',
+    story: 'My comfort sport. Big Luka Doncic fan, so it is stepback threes.',
+    how: 'Stop the meter in the green. 10 shots.',
     keys: SPACE,
     rows: [{ buttons: [{ label: 'Release', name: 'action', hint: 'Space' }] }],
   },
@@ -32,7 +35,8 @@ const GAMES = [
     emoji: '⚽',
     name: 'Football',
     make: createFootball,
-    blurb: 'Man City all day. Keepy uppy: press as the ball reaches your boots. 3 misses and it is over.',
+    story: 'I love watching it and playing it for fun. Man City all day.',
+    how: 'Keepy uppy: press as the ball reaches your boots. 3 misses and it is over.',
     keys: SPACE,
     rows: [{ buttons: [{ label: 'Touch', name: 'action', hint: 'Space' }] }],
   },
@@ -41,7 +45,8 @@ const GAMES = [
     emoji: '🥋',
     name: 'Silat',
     make: createSilat,
-    blurb: 'What I train now. First to 10. Punch is 1, kick is 2, takedown is 3 but only after you catch a kick. Block or catch the CPU kicks, and resist its takedowns.',
+    story: 'Newly picked up, and I am training to compete in it.',
+    how: 'First to 10. Punch is 1, kick is 2, takedown is 3 but only after you catch a kick. Block or catch the CPU kicks, and resist its takedowns.',
     keys: { j: 'punch', k: 'kick', l: 'takedown', a: 'block', s: 'catch', d: 'resist', ' ': 'action', Enter: 'action' },
     rows: [
       { label: 'Attack', buttons: [
@@ -61,7 +66,8 @@ const GAMES = [
     emoji: '⭕',
     name: 'Tic-Tac-Toe',
     make: createTicTacToe,
-    blurb: 'A group project from uni that I built with my teammates, rebuilt here. You are X and the algorithm is O. Easy and Medium use a Naive Bayes model trained on all 958 finished boards, Hard is minimax with a few random slips, and Impossible is pure minimax. Score is your win streak, draws keep it alive.',
+    story: 'A group project from uni that I built with my teammates, rebuilt here.',
+    how: 'You are X and the algorithm is O. Easy and Medium use a Naive Bayes model trained on all 958 finished boards, Hard is minimax with a few random slips, and Impossible is pure minimax. Score is your win streak, draws keep it alive.',
     keys: {
       ' ': 'action', Enter: 'action',
       1: 'c0', 2: 'c1', 3: 'c2', 4: 'c3', 5: 'c4', 6: 'c5', 7: 'c6', 8: 'c7', 9: 'c8',
@@ -175,10 +181,32 @@ function Stage({ def, onBest }) {
   )
 }
 
+const LOAD_MS = 650
+
+// Game select, then a short loading screen, then the game. Switching games from inside also loads.
 export default function Arcade() {
-  const [tab, setTab] = useState(0)
+  const [view, setView] = useState(null) // id of the game on screen, or null for the select screen
+  const [loading, setLoading] = useState(null) // id of the game that is loading
+  const [hi, setHi] = useState(GAMES[0].id) // the highlighted tile on the select screen
   const [best, setBest] = useState(() => Object.fromEntries(GAMES.map((g) => [g.id, loadBest(g.id)])))
-  const def = GAMES[tab]
+  const timer = useRef(0)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const launch = (id) => {
+    clearTimeout(timer.current)
+    setLoading(id)
+    const ms = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 150 : LOAD_MS
+    timer.current = setTimeout(() => {
+      setView(id)
+      setLoading(null)
+    }, ms)
+  }
+  const back = () => {
+    clearTimeout(timer.current)
+    setLoading(null)
+    setView(null)
+  }
 
   const onBest = (id, score) => {
     setBest((b) => {
@@ -192,22 +220,74 @@ export default function Arcade() {
     })
   }
 
+  const pick = (id) => {
+    // on touch screens there is no hover, so the first tap shows the story and the second starts the game
+    if (window.matchMedia?.('(hover: none)').matches && hi !== id) setHi(id)
+    else launch(id)
+  }
+
+  const shown = GAMES.find((g) => g.id === (loading ?? view))
+  const hiDef = GAMES.find((g) => g.id === hi)
+
   return (
-    <section id="arcade">
-      <h2>Arcade</h2>
-      <p className="lead">Sports I actually play and watch, plus one uni project, as tiny games. Click a game, then use the button or your keyboard.</p>
-      <div className="tabs" role="tablist">
-        {GAMES.map((g, i) => (
-          <button key={g.id} role="tab" aria-selected={i === tab} className={`tab ${i === tab ? 'on' : ''}`} onClick={() => setTab(i)}>
-            <span>{g.emoji}</span> {g.name}
-          </button>
-        ))}
+    <section id="arcade" className="page-section">
+      <div className="page-head">
+        <h2>Arcade</h2>
+        <MusicToggle />
       </div>
-      <div className="arcade-card">
-        <Stage key={def.id} def={def} onBest={onBest} />
-        <p className="arcade-blurb">{def.blurb}</p>
-        <p className="arcade-best">Your best: <strong>{best[def.id] || 0}</strong></p>
-      </div>
+
+      {loading ? (
+        <div className="loading-screen" role="status" aria-live="polite">
+          <span className="loading-emoji">{shown.emoji}</span>
+          <p className="loading-name">Loading {shown.name}</p>
+          <div className="loading-bar"><i style={{ animationDuration: `${LOAD_MS}ms` }} /></div>
+          <p className="loading-tip">{shown.how}</p>
+        </div>
+      ) : view ? (
+        <div className="arcade-play">
+          <div className="arcade-top">
+            <button className="arcade-back" onClick={back}>← All games</button>
+            <div className="tabs mini-tabs" role="tablist">
+              {GAMES.map((g) => (
+                <button key={g.id} role="tab" aria-selected={g.id === view} aria-label={g.name} title={g.name} className={`tab ${g.id === view ? 'on' : ''}`} onClick={() => g.id !== view && launch(g.id)}>
+                  {g.emoji}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="arcade-card">
+            <h3 className="arcade-title">{shown.emoji} {shown.name}</h3>
+            <Stage key={shown.id} def={shown} onBest={onBest} />
+            <p className="arcade-blurb">{shown.how}</p>
+            <p className="arcade-best">Your best: <strong>{best[shown.id] || 0}</strong></p>
+          </div>
+        </div>
+      ) : (
+        <div className="select">
+          <p className="lead">Pick a game. Each one is a bit of me, as a tiny game.</p>
+          <div className="select-grid">
+            {GAMES.map((g) => (
+              <button
+                key={g.id}
+                className={`cab ${hi === g.id ? 'on' : ''}`}
+                onMouseEnter={() => setHi(g.id)}
+                onFocus={() => setHi(g.id)}
+                onClick={() => pick(g.id)}
+                aria-label={`${g.name}. ${g.story}`}
+              >
+                <span className="cab-emoji">{g.emoji}</span>
+                <span className="cab-name">{g.name}</span>
+                <span className="cab-best">best {best[g.id] || 0}</span>
+              </button>
+            ))}
+          </div>
+          <div className="select-info" aria-live="polite">
+            <strong>{hiDef.emoji} {hiDef.name}</strong>
+            <p>{hiDef.story}</p>
+            <button className="add" onClick={() => launch(hi)}>Play {hiDef.name}</button>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

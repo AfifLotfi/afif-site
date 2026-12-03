@@ -1,101 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { kits, music, customColours, customInks } from './data'
+import { kits, customColours, customInks } from './data'
 import { REDUCE } from './sprites'
 import { ART } from './frontArt'
-
-// ---------- music card ----------
-
-function Equaliser({ live }) {
-  return (
-    <span className={`eq ${live ? 'live' : ''}`} aria-hidden="true">
-      <i /><i /><i /><i /><i />
-    </span>
-  )
-}
-
-function NowPlaying() {
-  const [live, setLive] = useState(null) // { title, artist, playing, url }
-  const [i, setI] = useState(0)
-  const hasLive = Boolean(music.lastfmUser && music.lastfmKey)
-
-  useEffect(() => {
-    if (!hasLive) return
-    let off = false
-    const q = new URLSearchParams({
-      method: 'user.getrecenttracks',
-      user: music.lastfmUser,
-      api_key: music.lastfmKey,
-      format: 'json',
-      limit: '1',
-    })
-    fetch(`https://ws.audioscrobbler.com/2.0/?${q}`)
-      .then((r) => r.json())
-      .then((d) => {
-        const t = d?.recenttracks?.track
-        const tr = Array.isArray(t) ? t[0] : t
-        if (!off && tr) {
-          setLive({
-            title: tr.name,
-            artist: tr.artist?.['#text'] ?? '',
-            playing: tr['@attr']?.nowplaying === 'true',
-            url: tr.url,
-          })
-        }
-      })
-      .catch(() => {})
-    return () => {
-      off = true
-    }
-  }, [hasLive])
-
-  const picks = music.picks
-  let label = 'Listening'
-  let title = "What's on my Spotify"
-  let artist = 'Come and see'
-  let url = music.spotify
-  let playing = true
-
-  if (live) {
-    label = live.playing ? 'Now playing' : 'Last played'
-    ;({ title, artist, url, playing } = live)
-  } else if (picks.length) {
-    const p = picks[i % picks.length]
-    label = 'On repeat'
-    title = p.title
-    artist = p.artist
-    url = p.url || music.spotify
-  }
-
-  return (
-    <div className="card player">
-      <div className={`vinyl ${playing ? 'spin' : ''}`} aria-hidden="true">
-        <span />
-      </div>
-      <div className="player-text">
-        <span className="player-label">
-          <Equaliser live={playing} /> {label}
-        </span>
-        <strong className="player-title">{title}</strong>
-        <span className="player-artist">{artist}</span>
-      </div>
-      <div className="player-actions">
-        {!live && picks.length > 1 && (
-          <>
-            <button className="mini" onClick={() => setI((n) => (n + picks.length - 1) % picks.length)} aria-label="Previous song">
-              ◀
-            </button>
-            <button className="mini" onClick={() => setI((n) => (n + 1) % picks.length)} aria-label="Next song">
-              ▶
-            </button>
-          </>
-        )}
-        <a className="mini open" href={url} target="_blank" rel="noopener noreferrer">
-          Open in Spotify
-        </a>
-      </div>
-    </div>
-  )
-}
+import MusicToggle from './Music'
 
 // ---------- kit room (a tiny, completely fake online shop) ----------
 
@@ -522,7 +429,7 @@ function KitRoom() {
   return (
     <div className="kitroom">
       <div className="kit-bar">
-        <h3>Kit room</h3>
+        <h3>Shirts</h3>
         <div className="filters" role="group" aria-label="Filter shirts">
           {FILTERS.map((f) => (
             <button key={f} className={filter === f ? 'on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>
@@ -552,13 +459,29 @@ function KitRoom() {
   )
 }
 
-export default function MoreMe() {
+// The shop is its own page. Add more departments here later (scarves, boots, posters) and the
+// department tabs appear by themselves once there is more than one.
+const DEPARTMENTS = [{ id: 'kits', label: 'Kits', node: <KitRoom /> }]
+
+export default function KitShop() {
+  const [dept, setDept] = useState(DEPARTMENTS[0].id)
+  const cur = DEPARTMENTS.find((d) => d.id === dept) ?? DEPARTMENTS[0]
   return (
-    <section id="more">
-      <h2>More me</h2>
-      <p className="lead">What is on repeat, and a few shirts I love.</p>
-      <NowPlaying />
-      <KitRoom />
+    <section id="kits" className="page-section">
+      <div className="page-head">
+        <h2>Kit room</h2>
+        <MusicToggle />
+      </div>
+      {DEPARTMENTS.length > 1 && (
+        <div className="tabs" role="tablist">
+          {DEPARTMENTS.map((d) => (
+            <button key={d.id} role="tab" aria-selected={d.id === dept} className={`tab ${d.id === dept ? 'on' : ''}`} onClick={() => setDept(d.id)}>
+              {d.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {cur.node}
     </section>
   )
 }
