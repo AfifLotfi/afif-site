@@ -1,45 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { music } from './data'
-import { PLAY_EVENT } from './musicBus'
 
 // The music chip. Each page has its own Spotify playlists (see music.playlists in data.js).
 // Tap the chip to open the player as a floating popover, so nothing on the page moves. Tap it again, press
 // Escape or tap elsewhere to hide it. Once opened the player stays loaded, so the music keeps going.
-// Other parts of a page can ask it to play something with playOnPage (musicBus.js), for example the Man City
-// filter in the kit room. That call should come straight from a tap, because browsers only allow sound after one.
-
-
-let apiPromise
-const loadApi = () => {
-  apiPromise ??= new Promise((resolve) => {
-    if (window.SpotifyIframeApi) return resolve(window.SpotifyIframeApi)
-    window.onSpotifyIframeApiReady = (api) => {
-      window.SpotifyIframeApi = api
-      resolve(api)
-    }
-    const s = document.createElement('script')
-    s.src = 'https://open.spotify.com/embed/iframe-api/v1'
-    s.async = true
-    s.onerror = () => resolve(null)
-    document.body.appendChild(s)
-    setTimeout(() => resolve(window.SpotifyIframeApi ?? null), 8000)
-  })
-  return apiPromise
-}
-
-const embedUrl = (uri) => `https://open.spotify.com/embed/${uri.split(':')[1]}/${uri.split(':')[2]}?utm_source=generator&theme=0`
-const openUrl = (uri) => `https://open.spotify.com/${uri.split(':')[1]}/${uri.split(':')[2]}`
+const part = (uri, n) => uri.split(':')[n]
 
 function MusicPlayer({ mood }) {
   const lists = music.playlists[mood] ?? []
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [i, setI] = useState(0)
-  const [api, setApi] = useState(undefined) // undefined while loading, null if Spotify's script could not load
   const ref = useRef(null)
-  const host = useRef(null)
-  const ctl = useRef(null)
-  const want = useRef(false)
   const cur = lists[i] ?? null
 
   useEffect(() => {
@@ -53,54 +25,6 @@ function MusicPlayer({ mood }) {
       document.removeEventListener('keydown', esc)
     }
   }, [open])
-
-  useEffect(() => {
-    if (!loaded) return
-    let live = true
-    loadApi().then((a) => live && setApi(a))
-    return () => {
-      live = false
-    }
-  }, [loaded])
-
-  // Create Spotify's controller once, then just point it at other playlists.
-  useEffect(() => {
-    if (!api || !cur || !host.current || ctl.current) return
-    ctl.current = 'pending'
-    api.createController(host.current, { uri: cur.uri, width: '100%', height: 352 }, (c) => {
-      ctl.current = c
-      c.addListener('ready', () => {
-        if (want.current) {
-          want.current = false
-          c.play()
-        }
-      })
-    })
-  }, [api, cur])
-
-  useEffect(() => {
-    const c = ctl.current
-    if (!c || c === 'pending' || !cur) return
-    c.loadUri(cur.uri)
-    if (want.current) {
-      want.current = false
-      c.play()
-    }
-  }, [i]) // eslint-disable-line
-
-  useEffect(() => {
-    const on = (e) => {
-      if (e.detail.mood !== mood) return
-      const n = lists.findIndex((l) => l.uri === e.detail.uri)
-      if (n < 0) return
-      want.current = true
-      setLoaded(true)
-      setOpen(true)
-      setI(n)
-    }
-    window.addEventListener(PLAY_EVENT, on)
-    return () => window.removeEventListener(PLAY_EVENT, on)
-  }, [mood]) // eslint-disable-line
 
   const toggle = () => {
     setOpen((o) => !o)
@@ -123,25 +47,20 @@ function MusicPlayer({ mood }) {
               ))}
             </div>
           )}
-          {cur && api !== null && (
-            <div className="embed-wrap">
-              <div ref={host} />
-            </div>
-          )}
-          {cur && api === null && (
+          {cur ? (
             <iframe
               key={cur.uri}
               title={`${cur.name} on Spotify`}
-              src={embedUrl(cur.uri)}
+              src={`https://open.spotify.com/embed/${part(cur.uri, 1)}/${part(cur.uri, 2)}?utm_source=generator&theme=0`}
               width="100%"
               height="352"
               frameBorder="0"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
             />
-          )}
+          ) : null}
           {cur ? (
-            <a className="pl-open" href={openUrl(cur.uri)} target="_blank" rel="noopener noreferrer">
+            <a className="pl-open" href={`https://open.spotify.com/${part(cur.uri, 1)}/${part(cur.uri, 2)}`} target="_blank" rel="noopener noreferrer">
               Open in Spotify ↗
             </a>
           ) : (

@@ -1,9 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { kits, customColours, customInks, music } from './data'
+import { kits, customColours, customInks } from './data'
 import { REDUCE } from './sprites'
 import { ART, LABELS } from './frontArt'
 import PageHead from './Music'
-import { playOnPage } from './musicBus'
 
 // ---------- kit room (a tiny, completely fake online shop) ----------
 
@@ -456,11 +455,7 @@ function KitRoom() {
         <h3>Shirts</h3>
         <div className="filters" role="group" aria-label="Filter shirts">
           {FILTERS.map((f) => (
-            <button key={f} className={filter === f ? 'on' : ''} aria-pressed={filter === f} onClick={() => {
-                setFilter(f)
-                // The Man City filter plays the City anthem (this click is the tap browsers need to allow sound).
-                if (f === 'man city') playOnPage('kits', music.playlists.kits.find((m) => m.cityTrack)?.uri)
-              }}>
+            <button key={f} className={filter === f ? 'on' : ''} aria-pressed={filter === f} onClick={() => setFilter(f)}>
               {f}
             </button>
           ))}
