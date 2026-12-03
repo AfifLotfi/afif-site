@@ -475,6 +475,7 @@ main.wide { padding-top: calc(var(--nav-h, 56px) + 1.5rem); }
 .drawer-body.done { position: relative; overflow: hidden; }
 .breaking { margin: 0; font: 800 0.7rem 'Courier New', monospace; letter-spacing: 0.12em; text-transform: uppercase; background: var(--ink); color: var(--paper); padding: 0.15rem 0.6rem; border-radius: 4px; }
 .drawer .big { text-wrap: balance; }
+.drawer-body.done > p { max-width: 100%; text-wrap: balance; }
 .signed { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; display: grid; gap: 0.25rem; }
 .confetti { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
 .confetti i { position: absolute; top: -40px; opacity: 0.95; clip-path: polygon(0 22%, 26% 0, 38% 9%, 62% 9%, 74% 0, 100% 22%, 86% 42%, 75% 34%, 75% 100%, 25% 100%, 25% 34%, 14% 42%); animation: fall var(--t) linear var(--d) forwards; }

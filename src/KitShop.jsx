@@ -348,7 +348,7 @@ function Drawer({ items, onClose, onQty, onRemove, onClear }) {
             <ul className="signed">
               {items.map((it) => (
                 <li key={it.key}>
-                  {it.kit.name}
+                  {it.kit.custom ? (it.print.name ? `${it.print.name}'s custom shirt` : 'Custom shirt') : it.kit.name}
                   {it.qty > 1 ? ` x${it.qty}` : ''}: medical passed, fee priceless.
                 </li>
               ))}
