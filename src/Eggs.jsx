@@ -3,7 +3,7 @@ import { CAT_FRONT, catPal, sprite, REDUCE } from './sprites'
 
 // Easter eggs that live on the whole page.
 //  * press the little cat (or type "meow") and it rains cats you can click to catch
-//  * press the owl (or type "hoot") and the lights go out for a few seconds, with a lantern that follows you
+//  * press the owl (or type "hoot") and the lights go out for 10 seconds. The owl hides and you find it with a lantern
 // The cat and the owl themselves live in Pets.jsx and just fire the events below.
 
 const GREYS = [
@@ -146,11 +146,11 @@ function Night({ onDone }) {
     }
     set(window.innerWidth / 2, window.innerHeight / 2)
     const move = (e) => set(e.clientX, e.clientY)
-    const key = (e) => e.key === 'Escape' && onDone()
+    const key = (e) => e.key === 'Escape' && onDone('esc')
     window.addEventListener('pointermove', move)
     window.addEventListener('keydown', key)
     const fade = requestAnimationFrame(() => el.classList.add('on'))
-    const end = setTimeout(onDone, 10000)
+    const end = setTimeout(() => onDone('timeout'), 10000)
     return () => {
       cancelAnimationFrame(fade)
       clearTimeout(end)
@@ -183,12 +183,26 @@ export default function Eggs() {
     setRaining(true)
   }, [say])
 
+  const nightRef = useRef(false)
   const startNight = useCallback(() => {
+    if (nightRef.current) return
+    nightRef.current = true
     setNight(true)
-    say('hoot! Night owl mode. Move around with your cursor or finger.')
+    say('hoot! The owl is hiding. Find it in 10 seconds, move your cursor or finger to light the way.')
+    window.dispatchEvent(new Event('night-start'))
   }, [say])
 
-  const stopNight = useCallback(() => setNight(false), [])
+  const stopNight = useCallback(
+    (why) => {
+      if (!nightRef.current) return
+      nightRef.current = false
+      setNight(false)
+      window.dispatchEvent(new Event('night-end'))
+      if (why === 'found') say('You found the owl!')
+      else if (why === 'timeout') say('The owl got away. Press it again to retry.')
+    },
+    [say],
+  )
 
   useEffect(() => {
     let buf = ''
@@ -208,13 +222,16 @@ export default function Eggs() {
     window.addEventListener('keydown', onKey)
     window.addEventListener('cat-rain', startRain)
     window.addEventListener('owl-night', startNight)
+    const found = () => stopNight('found')
+    window.addEventListener('owl-found', found)
     return () => {
+      window.removeEventListener('owl-found', found)
       window.removeEventListener('keydown', onKey)
       window.removeEventListener('cat-rain', startRain)
       window.removeEventListener('owl-night', startNight)
       clearTimeout(timer.current)
     }
-  }, [startRain, startNight])
+  }, [startRain, startNight, stopNight])
 
   const done = (caught) => {
     setRaining(false)
