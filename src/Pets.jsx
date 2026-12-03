@@ -30,6 +30,7 @@ export default function Pets({ owlOk }) {
   const owlState = useRef(null)
   const heartRef = useRef(null)
   const owlOkRef = useRef(owlOk)
+  const catState = useRef(null)
   useEffect(() => {
     owlOkRef.current = owlOk
   }, [owlOk])
@@ -78,6 +79,7 @@ export default function Pets({ owlOk }) {
       }
     }
     if (still) c.until = Infinity
+    catState.current = c
 
     const feet = () => {
       if (c.surf === 'ledge') {
@@ -316,7 +318,8 @@ export default function Pets({ owlOk }) {
     }
     o.press = press
 
-    // the owl and the cat on the same ledge: the cat wakes up and wanders over, then a heart floats up
+    // When the owl lands anywhere near the cat, the cat wakes up and comes over (walking if they share a
+    // ledge, jumping if not). Once they are side by side the owl hops and a heart floats up.
     const meet = (dt) => {
       if (o.heartT >= 0) {
         o.heartT += dt
@@ -329,9 +332,9 @@ export default function Pets({ owlOk }) {
           heart.style.opacity = '0'
         }
       }
-      if (o.mode !== 'perch' || o.met || o.hop > 0 || c.surf !== 'ledge' || !o.target || c.el !== o.target || c.mode === 'jump') return
-      const gap = Math.abs(c.x - o.x)
-      if (gap < 54) {
+      if (o.mode !== 'perch' || o.met || o.hop > 0 || !o.target?.isConnected || c.mode === 'jump') return
+      const sameLedge = c.surf === 'ledge' && c.el === o.target
+      if (sameLedge && Math.abs(c.x - o.x) < 54) {
         o.met = true
         o.hop = 1.4
         o.heartT = 0
@@ -340,14 +343,33 @@ export default function Pets({ owlOk }) {
         c.t = 0
         c.until = 3.2
         c.dir = o.x >= c.x ? 1 : -1
-      } else if (c.mode === 'sleep' || c.mode === 'sit') {
-        // wake up and wander over (only the first time, after a short pause)
-        if (c.mode === 'sleep' && c.t < 1.5) return
+        return
+      }
+      if (o.t < 1) return
+      const side = Math.random() < 0.5 ? -1 : 1
+      if (sameLedge) {
+        if (c.mode === 'walk' && c.after === 'friend') return
+        o.until = Math.max(o.until, o.t + 7)
         c.mode = 'walk'
         c.t = 0
         c.walkTo = o.x - Math.sign(o.x - c.x) * 30
         c.after = 'friend'
+        return
       }
+      const f = feet()
+      if (Math.hypot(f.x - o.x, f.y - o.y) < 1600) {
+        o.until = Math.max(o.until, o.t + 7)
+        startJump(f, { surf: 'ledge', el: o.target, x: o.x + side * 34 })
+      }
+    }
+    // pressing the cat: it wakes up, and so does the owl if it is around
+    c.wake = () => {
+      if (c.mode === 'sleep') {
+        c.mode = 'sit'
+        c.t = 0
+        c.until = 1.5
+      }
+      o.press()
     }
 
     const stepOwl = (dt) => {
@@ -457,7 +479,10 @@ export default function Pets({ owlOk }) {
     }
   }, [])
 
-  const rain = () => window.dispatchEvent(new Event('cat-rain'))
+  const rain = () => {
+    catState.current?.wake?.()
+    window.dispatchEvent(new Event('cat-rain'))
+  }
   const owlClick = () => owlState.current?.press?.()
 
   return (
