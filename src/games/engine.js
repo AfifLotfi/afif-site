@@ -91,13 +91,18 @@ export function makeGame(id, impl) {
   g.hover = (x, y) => impl.hover?.(g, x, y)
   // `arg` is optional extra data from the caller (a click position for board games).
   // `fresh` tells the game this input just started a new round, so it can ignore plain clicks.
+  // The tap or key that starts a round only starts it, it does not also count as the first shot or move.
+  // The one exception is a difficulty button (d0 to d3), which sets the level and starts at once.
+  const starter = (name, arg) => {
+    if (/^d\d$/.test(name)) impl.input(g, name, arg, true)
+  }
   g.input = (name, arg) => {
     if (g.phase === 'ready') {
       g.phase = 'play'
       g.score = 0
       g.popups.length = 0
       impl.start(g)
-      impl.input(g, name, arg, true)
+      starter(name, arg)
       return
     }
     if (g.phase === 'over') {
@@ -106,7 +111,7 @@ export function makeGame(id, impl) {
         g.score = 0
         g.popups.length = 0
         impl.start(g)
-        impl.input(g, name, arg, true)
+        starter(name, arg)
       }
       return
     }
