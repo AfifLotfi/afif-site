@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { shuffle } from './rand'
 
 // Hadiah Rahsia: a halal-friendly secret gift draw for a group of friends. No occasion needed.
 //
@@ -33,22 +34,6 @@ const parseRoute = (hash) => {
 }
 
 // ---------- the draw ----------
-const rnd = (n) => {
-  const a = new Uint32Array(1)
-  const lim = Math.floor(2 ** 32 / n) * n
-  do crypto.getRandomValues(a)
-  while (a[0] >= lim)
-  return a[0] % n
-}
-const shuffle = (arr) => {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = rnd(i + 1)
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
 // Returns an array: giver index -> receiver index, or null if the rules cannot be satisfied.
 // Nobody gets themselves, nobody gets a banned name, and (when asked) nobody swaps with their giftee if avoidable.
 function makeDraw(n, bans, noSwap) {

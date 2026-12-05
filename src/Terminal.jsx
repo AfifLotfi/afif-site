@@ -8,7 +8,9 @@ const PAGES = [
   ['arcade', 'arcade'],
   ['kits', 'kits'],
   ['notes', 'notes'],
+  ['party', 'party'],
   ['hadiah', 'hadiah'],
+  ['imposter', 'imposter'],
   ['links', 'links'],
 ]
 const GAME_IDS = ['floorball', 'basketball', 'football', 'silat', 'tictactoe']
@@ -71,7 +73,7 @@ export default function Terminal({ tab, go, dark, setDark }) {
     help: () => [
       out('Commands:'),
       out('  ls [pages|games|kits|places|notes]   list things'),
-      out('  cd <page>                            go to a page (home, arcade, kits, notes, hadiah, links)'),
+      out('  cd <page>                            go to a page (home, arcade, kits, notes, party, hadiah, imposter, links)'),
       out('  play <game>                          start a game (floorball, basketball, football, silat, tictactoe)'),
       out('  open <name>                          open a link (github, linkedin, instagram ...)'),
       out('  links, projects                      what I am up to online'),
