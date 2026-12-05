@@ -186,6 +186,13 @@ function WishFields({ w, onChange }) {
 // ---------- the private reveal (link, or passing the phone around) ----------
 function Reveal({ data, inPerson, onDone }) {
   const [stage, setStage] = useState(inPerson ? 'cover' : 'closed')
+  // Esc backs out of the pass-the-phone screens (hiding the answer is always safe)
+  useEffect(() => {
+    if (!inPerson) return
+    const on = (e) => e.key === 'Escape' && onDone()
+    window.addEventListener('keydown', on)
+    return () => window.removeEventListener('keydown', on)
+  }, [inPerson, onDone])
   const w = data.w
   return (
     <div className="hd-reveal card">
@@ -194,7 +201,10 @@ function Reveal({ data, inPerson, onDone }) {
           <p className="hd-small">Pass the phone to</p>
           <h3 className="hd-big">{data.n}</h3>
           <p>Only {data.n} should look at the next screen.</p>
-          <button className="hd-btn" onClick={() => setStage('closed')}>I am {data.n}</button>
+          <div className="hd-actions" style={{ justifyContent: 'center' }}>
+            <button className="hd-btn" onClick={() => setStage('closed')}>I am {data.n}</button>
+            <button className="hd-btn ghost" onClick={onDone}>Cancel</button>
+          </div>
         </>
       )}
       {stage === 'closed' && (
@@ -368,7 +378,7 @@ function Organiser() {
     return (
       <>
         {showFor !== null && (
-          <div className="hd-over" role="dialog" aria-modal="true">
+          <div className="hd-over" role="dialog" aria-modal="true" onClick={(e) => e.target === e.currentTarget && setShowFor(null)}>
             <Reveal key={showFor} data={payloadFor(s.draw[showFor])} inPerson onDone={() => setShowFor(null)} />
           </div>
         )}
