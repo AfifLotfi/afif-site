@@ -8,12 +8,14 @@ const PAGES = [
   ['arcade', 'arcade'],
   ['kits', 'kits'],
   ['notes', 'notes'],
+  ['hadiah', 'hadiah'],
   ['links', 'links'],
 ]
 const GAME_IDS = ['floorball', 'basketball', 'football', 'silat', 'tictactoe']
 const pageId = (name) => {
   const n = (name || '').toLowerCase().replace(/^~?\/?/, '').replace(/\/$/, '')
   if (n === '' || n === '~' || n === '..' || n === 'home') return ''
+  if (n === 'gift' || n === 'gifts' || n === 'draw' || n === 'gift-draw') return 'hadiah'
   if (n === 'kit' || n === 'kitroom' || n === 'kit-room' || n === 'kit room') return 'kits'
   return PAGES.some(([, id]) => id === n) ? n : null
 }
@@ -69,7 +71,7 @@ export default function Terminal({ tab, go, dark, setDark }) {
     help: () => [
       out('Commands:'),
       out('  ls [pages|games|kits|places|notes]   list things'),
-      out('  cd <page>                            go to a page (home, arcade, kits, notes, links)'),
+      out('  cd <page>                            go to a page (home, arcade, kits, notes, hadiah, links)'),
       out('  play <game>                          start a game (floorball, basketball, football, silat, tictactoe)'),
       out('  open <name>                          open a link (github, linkedin, instagram ...)'),
       out('  links, projects                      what I am up to online'),

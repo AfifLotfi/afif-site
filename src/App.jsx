@@ -4,6 +4,7 @@ import Character3D from './Character3D'
 import Arcade from './Arcade'
 import KitShop from './KitShop'
 import Links from './Links'
+import Hadiah from './Hadiah'
 import PageHead from './Music'
 import PlacesMap from './PlacesMap'
 import Terminal from './Terminal'
@@ -365,11 +366,12 @@ const TABS = [
   ['arcade', 'arcade'],
   ['kits', 'kit room'],
   ['notes', 'notes'],
+  ['hadiah', 'gifts'],
   ['links', 'links'],
 ]
 
 const tabFromHash = () => {
-  const h = window.location.hash.replace(/^#\/?/, '')
+  const h = window.location.hash.replace(/^#\/?/, '').split('/')[0]
   return TABS.some(([id]) => id === h) ? h : ''
 }
 
@@ -475,6 +477,7 @@ export default function App() {
           {tab === 'arcade' && <Arcade />}
           {tab === 'kits' && <KitShop />}
           {tab === 'notes' && <Notes />}
+          {tab === 'hadiah' && <Hadiah />}
           {tab === 'links' && <Links />}
         </div>
       </main>
