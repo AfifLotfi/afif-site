@@ -473,7 +473,18 @@ function Organiser() {
           </label>
           <label className="hd-lab">
             Gift exchange date
-            <input type="date" value={s.date} onChange={(e) => upd({ date: e.target.value })} />
+            <input
+              type="date"
+              value={s.date}
+              onChange={(e) => upd({ date: e.target.value })}
+              onClick={(e) => {
+                try {
+                  e.currentTarget.showPicker()
+                } catch {
+                  /* older browsers: the typed fields still work */
+                }
+              }}
+            />
           </label>
         </div>
         <label className="hd-lab">

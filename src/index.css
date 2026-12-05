@@ -662,3 +662,7 @@ html[data-theme='dark'] .map-box { background: #1b2230; }
 .hd-over .hd-reveal { width: min(100%, 560px); }
 @media (max-width: 560px) { .hd-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .hd-env span, .hd-big.pop { animation: none; } }
+
+.hd input[type='date'] { cursor: pointer; color-scheme: light; }
+[data-theme='dark'] .hd input[type='date'] { color-scheme: dark; }
+.hd input[type='date']::-webkit-calendar-picker-indicator { cursor: pointer; width: 1.2rem; height: 1.2rem; }
