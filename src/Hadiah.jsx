@@ -198,7 +198,7 @@ function Reveal({ data, inPerson, onDone }) {
     <div className="hd-reveal card">
       {stage === 'cover' && (
         <>
-          <p className="hd-small">Pass the phone to</p>
+          <p className="hd-small">Pass the device to</p>
           <h3 className="hd-big">{data.n}</h3>
           <p>Only {data.n} should look at the next screen.</p>
           <div className="hd-actions" style={{ justifyContent: 'center' }}>
@@ -239,7 +239,7 @@ function Reveal({ data, inPerson, onDone }) {
           )}
           <p className="hd-small">Keep it a secret until the exchange. This link keeps working, so you can come back to it any time.</p>
           <button className="hd-btn ghost" onClick={() => (inPerson ? onDone() : setStage('closed'))}>
-            {inPerson ? 'Hide it and pass the phone back' : 'Hide it again'}
+            {inPerson ? 'Hide it and pass the device back' : 'Hide it again'}
           </button>
         </>
       )}
@@ -386,7 +386,7 @@ function Organiser() {
           <h3>The draw is done 🎉 ({s.draw.length} people)</h3>
           <p>
             Send each person <b>their own</b> link, one by one, in a private chat. Tap their name below to share it, or use
-            <b> Show on this phone</b> if you are all together and want to pass it around.
+            <b> Show on this device</b> if you are all together and want to pass it around.
           </p>
           <p className="hd-small">
             Links hold the answers, so please do not open anyone else&apos;s. Nothing is stored on any server. This page remembers your draw on this
@@ -400,7 +400,7 @@ function Organiser() {
                 <span className="hd-actions">
                   <a className="hd-btn" href={wa(msgFor(p))} target="_blank" rel="noopener noreferrer">WhatsApp</a>
                   <CopyBtn text={myLink(p)} label="Copy link" />
-                  <button className="hd-btn ghost" onClick={() => setShowFor(i)}>Show on this phone</button>
+                  <button className="hd-btn ghost" onClick={() => setShowFor(i)}>Show on this device</button>
                 </span>
               </li>
             ))}
@@ -591,7 +591,7 @@ export default function Hadiah() {
       {!route && (
         <p className="hd-lead">
           A halal-friendly secret gift draw for your friends. No occasion needed, just a budget and a little mystery. No sign-in, no emails, no
-          ads, and it works on any phone.
+          ads, and it works on any phone or computer.
         </p>
       )}
       {route?.kind === 'g' && dataOk && <Reveal data={route.data} />}
